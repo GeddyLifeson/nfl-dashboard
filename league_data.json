@@ -11041,7 +11041,7 @@
    "neutral": false,
    "home_margin": 0.6,
    "home_win": 0.52,
-   "line": -1.5,
+   "line": -2.5,
    "results_margin": 2.0,
    "lineup_margin": 0.3,
    "model": "SAM multi-factor",
@@ -11082,8 +11082,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": -1.2,
-    "win": 0.463,
+    "margin": -2.1,
+    "win": 0.437,
     "weight_on_sam": 0.14
    },
    "lineup": {
@@ -11119,11 +11119,11 @@
    "away": "DET",
    "home": "ATL",
    "neutral": false,
-   "home_margin": -3.9,
-   "home_win": 0.383,
-   "line": -4.5,
+   "home_margin": -4.5,
+   "home_win": 0.365,
+   "line": -5.5,
    "results_margin": -5.7,
-   "lineup_margin": -4.5,
+   "lineup_margin": -5.1,
    "model": "SAM multi-factor",
    "factors": {
     "base": -5.663,
@@ -11146,15 +11146,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": 0.551,
-    "miss_WR": 0.0,
+    "miss_OL": 1.295,
+    "miss_WR": 0.574,
     "miss_TE": 0.0,
     "miss_RB": 0.0,
     "miss_EDGE": -1.029,
     "miss_DL": 0.0,
-    "miss_LB": -0.061,
+    "miss_LB": -0.554,
     "miss_CB": 0.0,
-    "miss_S": -0.153,
+    "miss_S": -0.224,
     "rest": -3.0,
     "bye": 0.0,
     "tz_shift": 0.0,
@@ -11162,19 +11162,20 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -4.4,
-    "win": 0.366,
+    "margin": -5.4,
+    "win": 0.339,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "ATL": {
-     "points": -1.3,
+     "points": -1.9,
      "qb": 0.0,
-     "injuries": -1.3,
+     "injuries": -1.9,
      "notes": [
+      "Matthew Bergeron (OL, missed last game)",
       "Ryan Neuzil (OL, missed last game)",
       "Jessie Bates III (S, missed last game)",
-      "Divine Deablo (LB, missed last game)"
+      "Jahan Dotson (WR, missed last game)"
      ]
     },
     "DET": {
@@ -11198,11 +11199,11 @@
    "away": "JAX",
    "home": "CHI",
    "neutral": false,
-   "home_margin": 0.9,
-   "home_win": 0.528,
+   "home_margin": 1.7,
+   "home_win": 0.553,
    "line": 3.5,
    "results_margin": -1.9,
-   "lineup_margin": -0.2,
+   "lineup_margin": -0.3,
    "model": "SAM multi-factor",
    "factors": {
     "base": -1.901,
@@ -11225,15 +11226,15 @@
     "wt_early": 0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": -0.99,
-    "miss_WR": 0.0,
+    "miss_OL": -0.885,
+    "miss_WR": -0.615,
     "miss_TE": 0.352,
-    "miss_RB": 0.0,
+    "miss_RB": -0.435,
     "miss_EDGE": 0.0,
     "miss_DL": 0.231,
     "miss_LB": 0.0,
-    "miss_CB": -0.544,
-    "miss_S": 0.155,
+    "miss_CB": 0.0,
+    "miss_S": 0.578,
     "rest": 3.0,
     "bye": 0.0,
     "tz_shift": -1.0,
@@ -11241,8 +11242,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": 3.1,
-    "win": 0.596,
+    "margin": 3.3,
+    "win": 0.599,
     "weight_on_sam": 0.14
    },
    "lineup": {
@@ -11259,14 +11260,14 @@
      ]
     },
     "JAX": {
-     "points": -1.8,
+     "points": -1.7,
      "qb": 0.0,
-     "injuries": -1.8,
+     "injuries": -1.7,
      "notes": [
       "Robert Hainsey (OL, missed last game)",
-      "Jarrian Jones (CB, missed last game)",
+      "Parker Washington (WR, missed last game)",
+      "Bhayshul Tuten (RB, missed last game)",
       "Anton Harrison (OL, missed last game)",
-      "Rayuan Lane (S, missed last game)",
       "Eric Murray (S, missed last game)"
      ]
     }
@@ -11279,11 +11280,11 @@
    "away": "CIN",
    "home": "CLE",
    "neutral": false,
-   "home_margin": -6.9,
-   "home_win": 0.298,
-   "line": -8.5,
+   "home_margin": -7.4,
+   "home_win": 0.286,
+   "line": -7.0,
    "results_margin": -5.3,
-   "lineup_margin": -4.3,
+   "lineup_margin": -4.7,
    "model": "SAM multi-factor",
    "factors": {
     "base": -5.332,
@@ -11306,15 +11307,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": -0.758,
-    "miss_WR": -0.103,
+    "miss_OL": -0.689,
+    "miss_WR": 0.08,
     "miss_TE": 0.0,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
     "miss_DL": 0.0,
     "miss_LB": 0.0,
-    "miss_CB": -0.166,
-    "miss_S": 0.8,
+    "miss_CB": -0.151,
+    "miss_S": 0.0,
     "rest": 0.0,
     "bye": 0.0,
     "tz_shift": 0.0,
@@ -11322,27 +11323,27 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -8.3,
-    "win": 0.261,
+    "margin": -7.1,
+    "win": 0.293,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "CLE": {
-     "points": -0.0,
-     "qb": 0.0,
-     "injuries": -0.0,
-     "notes": [
-      "Ronnie Hickman (S, missed last game)"
-     ]
-    },
-    "CIN": {
      "points": -1.0,
      "qb": 0.0,
      "injuries": -1.0,
      "notes": [
+      "Denzel Boston (WR, missed last game)"
+     ]
+    },
+    "CIN": {
+     "points": -1.6,
+     "qb": 0.0,
+     "injuries": -1.6,
+     "notes": [
       "Dalton Risner (G, missed last game)",
-      "Jalen Davis (CB, missed last game)",
-      "Andrei Iosivas (WR, missed last game)"
+      "Tee Higgins (WR, missed last game)",
+      "Jalen Davis (CB, missed last game)"
      ]
     }
    }
@@ -11354,11 +11355,11 @@
    "away": "GB",
    "home": "NO",
    "neutral": false,
-   "home_margin": -2.6,
-   "home_win": 0.422,
-   "line": -6.5,
+   "home_margin": -0.8,
+   "home_win": 0.477,
+   "line": -7.0,
    "results_margin": -2.6,
-   "lineup_margin": -3.8,
+   "lineup_margin": -1.6,
    "model": "SAM multi-factor",
    "factors": {
     "base": -2.638,
@@ -11381,15 +11382,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": 1.026,
+    "miss_OL": 0.194,
     "miss_WR": 0.0,
-    "miss_TE": 0.0,
+    "miss_TE": 0.502,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
-    "miss_DL": 0.0,
-    "miss_LB": -0.152,
-    "miss_CB": 0.333,
-    "miss_S": 0.728,
+    "miss_DL": 0.317,
+    "miss_LB": -0.755,
+    "miss_CB": 0.0,
+    "miss_S": 0.662,
     "rest": -4.0,
     "bye": 0.0,
     "tz_shift": 0.0,
@@ -11397,21 +11398,21 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -6.0,
-    "win": 0.323,
+    "margin": -6.1,
+    "win": 0.318,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "NO": {
-     "points": -3.1,
+     "points": -0.9,
      "qb": 0.0,
-     "injuries": -3.1,
+     "injuries": -0.9,
      "notes": [
       "Justin Reid (S, missed last game)",
       "Taliese Fuaga (T, missed last game)",
-      "Erik McCoy (C, missed last game)",
-      "Pete Werner (LB, missed last game)",
-      "Asim Richards (OL, missed last game)"
+      "Juwan Johnson (TE, missed last game)",
+      "Asim Richards (OL, missed last game)",
+      "Nathan Shepherd (DL, missed last game)"
      ]
     },
     "GB": {
@@ -11435,11 +11436,11 @@
    "away": "SF",
    "home": "NYG",
    "neutral": false,
-   "home_margin": -8.0,
-   "home_win": 0.269,
+   "home_margin": -9.0,
+   "home_win": 0.246,
    "line": -6.0,
    "results_margin": -5.1,
-   "lineup_margin": -6.3,
+   "lineup_margin": -8.1,
    "model": "SAM multi-factor",
    "factors": {
     "base": -5.067,
@@ -11462,15 +11463,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": -2.131,
-    "miss_OL": 0.408,
-    "miss_WR": 0.0,
+    "miss_OL": -0.39,
+    "miss_WR": -0.37,
     "miss_TE": 0.0,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
-    "miss_DL": 0.186,
-    "miss_LB": 0.167,
-    "miss_CB": 0.0,
-    "miss_S": 0.296,
+    "miss_DL": 0.62,
+    "miss_LB": 0.65,
+    "miss_CB": 1.388,
+    "miss_S": 0.269,
     "rest": 0.0,
     "bye": 0.0,
     "tz_shift": 3.0,
@@ -11478,30 +11479,31 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -6.3,
-    "win": 0.314,
+    "margin": -6.4,
+    "win": 0.31,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "NYG": {
-     "points": -2.0,
+     "points": -4.0,
      "qb": -0.7,
-     "injuries": -1.3,
+     "injuries": -3.3,
      "notes": [
       "J.J. McCarthy starting instead of the usual QB (-0.7)",
+      "Greg Newsome II (CB, missed last game)",
+      "Andru Phillips (CB, missed last game)",
       "Tremaine Edmunds (LB, missed last game)",
-      "Jason Pinnock (S, missed last game)",
-      "John Michael Schmitz (C, missed last game)",
-      "Chauncey Golston (DL, missed last game)",
-      "Brian Burns (LB, missed last game)"
+      "Shelby Harris (DL, missed last game)",
+      "Jason Pinnock (S, missed last game)"
      ]
     },
     "SF": {
-     "points": -0.8,
+     "points": -1.0,
      "qb": 0.0,
-     "injuries": -0.8,
+     "injuries": -1.0,
      "notes": [
-      "Dre Greenlaw (LB, missed last game)"
+      "Colton McKivitz (OL, missed last game)",
+      "Jordan Watkins (WR, missed last game)"
      ]
     }
    }
@@ -11513,11 +11515,11 @@
    "away": "LAC",
    "home": "TB",
    "neutral": false,
-   "home_margin": 8.1,
-   "home_win": 0.734,
+   "home_margin": 8.0,
+   "home_win": 0.731,
    "line": 6.5,
    "results_margin": 8.8,
-   "lineup_margin": 12.2,
+   "lineup_margin": 12.0,
    "model": "SAM multi-factor",
    "factors": {
     "base": 8.783,
@@ -11540,15 +11542,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": -1.499,
+    "miss_OL": -0.674,
     "miss_WR": 0.0,
     "miss_TE": 0.0,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
     "miss_DL": 0.0,
-    "miss_LB": -0.705,
-    "miss_CB": -0.768,
-    "miss_S": 0.225,
+    "miss_LB": -1.078,
+    "miss_CB": -0.698,
+    "miss_S": 0.248,
     "rest": -1.0,
     "bye": 0.0,
     "tz_shift": 3.0,
@@ -11557,7 +11559,7 @@
    },
    "sam_market": {
     "margin": 6.7,
-    "win": 0.699,
+    "win": 0.698,
     "weight_on_sam": 0.14
    },
    "lineup": {
@@ -11570,13 +11572,13 @@
      ]
     },
     "LAC": {
-     "points": -3.4,
+     "points": -3.2,
      "qb": 0.0,
-     "injuries": -3.4,
+     "injuries": -3.2,
      "notes": [
       "Tarheeb Still (CB, missed last game)",
-      "Cole Strange (G, missed last game)",
       "Daiyan Henley (LB, missed last game)",
+      "Akheem Mesidor (LB, missed last game)",
       "Rashawn Slater (T, missed last game)",
       "Derwin James (S, missed last game)"
      ]
@@ -11590,11 +11592,11 @@
    "away": "WAS",
    "home": "TEN",
    "neutral": false,
-   "home_margin": -2.2,
-   "home_win": 0.433,
+   "home_margin": -2.5,
+   "home_win": 0.425,
    "line": -5.5,
    "results_margin": -4.0,
-   "lineup_margin": -4.4,
+   "lineup_margin": -4.9,
    "model": "SAM multi-factor",
    "factors": {
     "base": -4.003,
@@ -11617,15 +11619,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": 0.882,
-    "miss_WR": 0.259,
+    "miss_OL": 0.802,
+    "miss_WR": 0.236,
     "miss_TE": 0.0,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
-    "miss_DL": -0.177,
+    "miss_DL": -0.161,
     "miss_LB": 0.0,
-    "miss_CB": -0.394,
-    "miss_S": 0.626,
+    "miss_CB": -0.07,
+    "miss_S": 0.569,
     "rest": 0.0,
     "bye": 0.0,
     "tz_shift": -1.0,
@@ -11633,27 +11635,27 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -5.0,
-    "win": 0.348,
+    "margin": -5.1,
+    "win": 0.347,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "TEN": {
-     "points": -1.8,
+     "points": -2.2,
      "qb": 0.0,
-     "injuries": -1.8,
+     "injuries": -2.2,
      "notes": [
+      "Cordale Flott (CB, missed last game)",
       "Peter Skoronski (G, missed last game)",
       "Amani Hooker (S, missed last game)",
       "Jeffery Simmons (DT, missed last game)",
-      "Wan'Dale Robinson (WR, missed last game)",
-      "Marcus Harris (CB, missed last game)"
+      "Wan'Dale Robinson (WR, missed last game)"
      ]
     },
     "WAS": {
-     "points": -1.4,
+     "points": -1.3,
      "qb": 0.0,
-     "injuries": -1.4,
+     "injuries": -1.3,
      "notes": [
       "Amik Robertson (CB, missed last game)",
       "Daron Payne (DT, missed last game)",
@@ -11670,11 +11672,11 @@
    "away": "PHI",
    "home": "ARI",
    "neutral": false,
-   "home_margin": -5.5,
-   "home_win": 0.337,
-   "line": -3.5,
+   "home_margin": -4.9,
+   "home_win": 0.354,
+   "line": -4.5,
    "results_margin": -1.7,
-   "lineup_margin": -3.3,
+   "lineup_margin": -2.4,
    "model": "SAM multi-factor",
    "factors": {
     "base": -1.686,
@@ -11697,15 +11699,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": -1.138,
-    "miss_OL": 0.95,
-    "miss_WR": 0.209,
+    "miss_OL": 0.809,
+    "miss_WR": 0.159,
     "miss_TE": 0.0,
     "miss_RB": -0.193,
     "miss_EDGE": 0.0,
     "miss_DL": -0.385,
     "miss_LB": -0.605,
-    "miss_CB": 0.596,
-    "miss_S": 0.494,
+    "miss_CB": 0.134,
+    "miss_S": 0.453,
     "rest": -3.0,
     "bye": 0.0,
     "tz_shift": -2.0,
@@ -11713,22 +11715,22 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": -3.8,
-    "win": 0.385,
+    "margin": -4.6,
+    "win": 0.362,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "ARI": {
-     "points": -4.6,
+     "points": -3.7,
      "qb": -1.6,
-     "injuries": -3.0,
+     "injuries": -2.1,
      "notes": [
       "Carson Beck starting instead of the usual QB (-1.6)",
       "Elijah Wilkinson (OL, missed last game)",
       "Andrew Wingard (S, missed last game)",
-      "Max Melton (CB, missed last game)",
       "Kendrick Bourne (WR, missed last game)",
-      "Paris Johnson (OL, missed last game)"
+      "Paris Johnson (OL, missed last game)",
+      "Jon Gaines (OL, missed last game)"
      ]
     },
     "PHI": {
@@ -11753,11 +11755,11 @@
    "away": "MIA",
    "home": "DEN",
    "neutral": false,
-   "home_margin": 10.2,
-   "home_win": 0.784,
-   "line": 15.5,
+   "home_margin": 11.0,
+   "home_win": 0.8,
+   "line": 14.5,
    "results_margin": 9.7,
-   "lineup_margin": 10.6,
+   "lineup_margin": 11.6,
    "model": "SAM multi-factor",
    "factors": {
     "base": 9.722,
@@ -11783,12 +11785,12 @@
     "miss_OL": 0.0,
     "miss_WR": 0.0,
     "miss_TE": 0.0,
-    "miss_RB": -0.15,
+    "miss_RB": -0.137,
     "miss_EDGE": 0.0,
-    "miss_DL": -1.129,
+    "miss_DL": -0.995,
     "miss_LB": 0.286,
-    "miss_CB": 0.234,
-    "miss_S": -0.415,
+    "miss_CB": -0.338,
+    "miss_S": 0.275,
     "rest": 2.0,
     "bye": 0.0,
     "tz_shift": -2.0,
@@ -11796,8 +11798,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 14.8,
-    "win": 0.873,
+    "margin": 14.0,
+    "win": 0.861,
     "weight_on_sam": 0.14
    },
    "lineup": {
@@ -11813,12 +11815,12 @@
      ]
     },
     "MIA": {
-     "points": -1.6,
+     "points": -2.6,
      "qb": -2.1,
-     "injuries": 0.5,
+     "injuries": -0.5,
      "notes": [
       "Kyle McCord starting instead of the usual QB (-2.1)",
-      "Dante Trader (S, missed last game)",
+      "Julius Brents (CB, missed last game)",
       "Zach Sieler (DL, missed last game)",
       "Jordan Phillips (DL, missed last game)",
       "Zeek Biggers (DL, missed last game)",
@@ -11834,11 +11836,11 @@
    "away": "CAR",
    "home": "MIN",
    "neutral": false,
-   "home_margin": 4.7,
-   "home_win": 0.641,
-   "line": 5.5,
+   "home_margin": 3.8,
+   "home_win": 0.616,
+   "line": 6.5,
    "results_margin": 7.1,
-   "lineup_margin": 8.5,
+   "lineup_margin": 7.1,
    "model": "SAM multi-factor",
    "factors": {
     "base": 7.082,
@@ -11861,15 +11863,15 @@
     "wt_early": 0.0,
     "home": 1.0,
     "qb": 2.611,
-    "miss_OL": 0.151,
-    "miss_WR": 0.578,
-    "miss_TE": 0.149,
+    "miss_OL": 0.797,
+    "miss_WR": 0.525,
+    "miss_TE": 0.136,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
     "miss_DL": 0.0,
-    "miss_LB": -0.561,
-    "miss_CB": -0.295,
-    "miss_S": 0.0,
+    "miss_LB": 0.136,
+    "miss_CB": -0.356,
+    "miss_S": 0.442,
     "rest": 1.0,
     "bye": 0.0,
     "tz_shift": -1.0,
@@ -11877,21 +11879,22 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": 5.4,
-    "win": 0.662,
+    "margin": 6.1,
+    "win": 0.682,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "MIN": {
-     "points": -1.2,
+     "points": -2.6,
      "qb": 0.8,
-     "injuries": -2.1,
+     "injuries": -3.4,
      "notes": [
       "Kirk Cousins starting instead of the usual QB (+0.8)",
+      "Blake Cashman (LB, missed last game)",
+      "Christian Darrisaw (T, missed last game)",
       "Isaiah Rodgers (CB, missed last game)",
       "Jordan Addison (WR, missed last game)",
-      "Donovan Jackson (G, missed last game)",
-      "Josh Oliver (TE, missed last game)"
+      "Theo Jackson (S, missed last game)"
      ]
     },
     "CAR": {
@@ -11915,11 +11918,11 @@
    "away": "BUF",
    "home": "NE",
    "neutral": false,
-   "home_margin": -5.9,
-   "home_win": 0.324,
-   "line": -10.5,
+   "home_margin": -5.8,
+   "home_win": 0.329,
+   "line": -9.5,
    "results_margin": -3.0,
-   "lineup_margin": -7.4,
+   "lineup_margin": -7.1,
    "model": "SAM multi-factor",
    "factors": {
     "base": -3.044,
@@ -11942,14 +11945,14 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": -10.622,
-    "miss_OL": 1.209,
-    "miss_WR": 0.311,
+    "miss_OL": 0.506,
+    "miss_WR": 0.494,
     "miss_TE": 0.0,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
     "miss_DL": 0.0,
     "miss_LB": 0.0,
-    "miss_CB": -0.169,
+    "miss_CB": -0.205,
     "miss_S": -0.439,
     "rest": -3.0,
     "bye": 0.0,
@@ -11958,22 +11961,22 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": -9.9,
-    "win": 0.223,
+    "margin": -9.0,
+    "win": 0.244,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "NE": {
-     "points": -5.4,
+     "points": -5.1,
      "qb": -3.4,
-     "injuries": -1.9,
+     "injuries": -1.6,
      "notes": [
       "Tommy DeVito starting instead of the usual QB (-3.4)",
-      "Alijah Vera-Tucker (G, missed last game)",
       "Carlton Davis (CB, missed last game)",
-      "Ben Brown (C, missed last game)",
       "Romeo Doubs (WR, missed last game)",
-      "Walter Rouse (OL, missed last game)"
+      "Walter Rouse (OL, missed last game)",
+      "A.J. Brown (WR, missed last game)",
+      "Greg Van Roten (OL, missed last game)"
      ]
     },
     "BUF": {
@@ -11994,11 +11997,11 @@
    "away": "HOU",
    "home": "PIT",
    "neutral": false,
-   "home_margin": 1.0,
-   "home_win": 0.53,
+   "home_margin": 1.5,
+   "home_win": 0.545,
    "line": -3.0,
    "results_margin": 1.0,
-   "lineup_margin": 1.1,
+   "lineup_margin": 2.2,
    "model": "SAM multi-factor",
    "factors": {
     "base": 1.007,
@@ -12021,15 +12024,15 @@
     "wt_early": -0.0,
     "home": 1.0,
     "qb": -1.914,
-    "miss_OL": 0.653,
-    "miss_WR": 0.0,
+    "miss_OL": -0.624,
+    "miss_WR": -0.438,
     "miss_TE": 0.0,
-    "miss_RB": -0.489,
-    "miss_EDGE": -0.544,
+    "miss_RB": 0.0,
+    "miss_EDGE": -0.495,
     "miss_DL": 0.0,
-    "miss_LB": -0.099,
+    "miss_LB": -0.045,
     "miss_CB": 0.0,
-    "miss_S": -0.104,
+    "miss_S": -0.079,
     "rest": 2.0,
     "bye": 0.0,
     "tz_shift": 1.0,
@@ -12038,7 +12041,7 @@
    },
    "sam_market": {
     "margin": -2.4,
-    "win": 0.425,
+    "win": 0.427,
     "weight_on_sam": 0.14
    },
    "lineup": {
@@ -12055,15 +12058,15 @@
      ]
     },
     "HOU": {
-     "points": -2.0,
+     "points": -3.1,
      "qb": 0.0,
-     "injuries": -2.0,
+     "injuries": -3.1,
      "notes": [
+      "Trent Brown (T, missed last game)",
+      "Keylan Rutledge (C, missed last game)",
       "Azeez Al-Shaair (LB, missed last game)",
       "Danielle Hunter (DE, missed last game)",
-      "Woody Marks (RB, missed last game)",
-      "M.J. Stewart (S, missed last game)",
-      "Wyatt Teller (G, missed last game)"
+      "Kayshon Boutte (WR, missed last game)"
      ]
     }
    }
@@ -12075,11 +12078,11 @@
    "away": "DAL",
    "home": "SEA",
    "neutral": false,
-   "home_margin": 3.2,
-   "home_win": 0.598,
+   "home_margin": 3.0,
+   "home_win": 0.59,
    "line": 6.5,
    "results_margin": 6.8,
-   "lineup_margin": 8.5,
+   "lineup_margin": 8.3,
    "model": "SAM multi-factor",
    "factors": {
     "base": 6.784,
@@ -12102,15 +12105,15 @@
     "wt_early": 0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": 0.18,
+    "miss_OL": 0.296,
     "miss_WR": 0.0,
     "miss_TE": -0.381,
     "miss_RB": 0.0,
     "miss_EDGE": 0.0,
-    "miss_DL": 0.515,
+    "miss_DL": 0.0,
     "miss_LB": -0.382,
     "miss_CB": -0.67,
-    "miss_S": 0.462,
+    "miss_S": 0.085,
     "rest": -3.0,
     "bye": 0.0,
     "tz_shift": -2.0,
@@ -12119,18 +12122,16 @@
    },
    "sam_market": {
     "margin": 6.0,
-    "win": 0.68,
+    "win": 0.679,
     "weight_on_sam": 0.14
    },
    "lineup": {
     "SEA": {
-     "points": -0.5,
+     "points": -0.7,
      "qb": 0.0,
-     "injuries": -0.5,
+     "injuries": -0.7,
      "notes": [
-      "Charles Cross (T, missed last game)",
-      "Leonard Williams (DT, missed last game)",
-      "Rodney Thomas II (S, missed last game)",
+      "Abraham Lucas (T, missed last game)",
       "Christian Haynes (G, missed last game)",
       "AJ Finley (S, missed last game)"
      ]

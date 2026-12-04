@@ -1,8 +1,22 @@
 {
  "season": 2026,
- "week": 12,
- "through": "Nov 30",
- "not_yet_played": [],
+ "week": 13,
+ "through": "Dec 3",
+ "not_yet_played": [
+  "Detroit Lions at Atlanta Falcons",
+  "Jacksonville Jaguars at Chicago Bears",
+  "Cincinnati Bengals at Cleveland Browns",
+  "Green Bay Packers at New Orleans Saints",
+  "San Francisco 49ers at New York Giants",
+  "Los Angeles Chargers at Tampa Bay Buccaneers",
+  "Washington Commanders at Tennessee Titans",
+  "Philadelphia Eagles at Arizona Cardinals",
+  "Miami Dolphins at Denver Broncos",
+  "Carolina Panthers at Minnesota Vikings",
+  "Buffalo Bills at New England Patriots",
+  "Houston Texans at Pittsburgh Steelers",
+  "Dallas Cowboys at Seattle Seahawks"
+ ],
  "model": {
   "k": 8,
   "carry": 0.6,
@@ -88,20 +102,20 @@
    "move": 0,
    "record": "10-1",
    "gp": 11,
-   "rating": 8.66,
-   "score_rating": 6.28,
+   "rating": 8.59,
+   "score_rating": 6.26,
    "margin": 10.3,
    "sos": -0.9,
-   "sos_rank": 24,
+   "sos_rank": 25,
    "sow": 4.06,
    "sow_rank": 2,
    "sow_best": {
     "opp": "LAR",
-    "value": 0.72
+    "value": 0.71
    },
    "sow_worst": {
     "opp": "ATL",
-    "value": -0.55
+    "value": -0.54
    },
    "off_avg": 8.9,
    "def_avg": 10.7,
@@ -395,20 +409,20 @@
     "hon": 13
    },
    "rating_model": "SAM team rating",
-   "off_pts": 6.51,
-   "def_pts": 1.98,
+   "off_pts": 6.48,
+   "def_pts": 1.95,
    "parts": {
-    "Offense": 3.32,
-    "Defense": 1.98,
+    "Offense": 3.29,
+    "Defense": 1.95,
     "Special teams": 0.31,
     "Penalties": -0.15,
     "Quarterback": 3.19
    },
    "buckets": {
-    "o_drop": 5.11,
-    "o_rush": 1.12,
-    "d_drop": 0.3,
-    "d_rush": -0.18,
+    "o_drop": 5.05,
+    "o_rush": 1.11,
+    "d_drop": 0.28,
+    "d_rush": -0.19,
     "o_st": 1.14,
     "n_pen": -0.19,
     "o_int": 0.0,
@@ -441,7 +455,7 @@
    "move": 0,
    "record": "10-1",
    "gp": 11,
-   "rating": 8.09,
+   "rating": 8.04,
    "score_rating": 6.82,
    "margin": 9.8,
    "sos": -0.3,
@@ -450,7 +464,7 @@
    "sow_rank": 1,
    "sow_best": {
     "opp": "LAR",
-    "value": 0.77
+    "value": 0.76
    },
    "sow_worst": {
     "opp": "NE",
@@ -749,22 +763,22 @@
    },
    "rating_model": "SAM team rating",
    "off_pts": 5.48,
-   "def_pts": 2.32,
+   "def_pts": 2.26,
    "parts": {
-    "Offense": 3.96,
-    "Defense": 2.32,
-    "Special teams": 0.26,
+    "Offense": 3.95,
+    "Defense": 2.26,
+    "Special teams": 0.27,
     "Penalties": 0.03,
     "Quarterback": 1.53
    },
    "buckets": {
     "o_drop": 1.91,
-    "o_rush": 1.85,
-    "d_drop": 1.43,
-    "d_rush": -0.19,
-    "o_st": 0.94,
+    "o_rush": 1.86,
+    "d_drop": 1.42,
+    "d_rush": -0.21,
+    "o_st": 0.97,
     "n_pen": 0.04,
-    "o_int": -0.15,
+    "o_int": -0.14,
     "d_int": -0.1
    },
    "traits": [
@@ -782,17 +796,17 @@
    "team": "Jacksonville Jaguars",
    "abbr": "JAX",
    "pos": 3,
-   "prev_pos": 4,
-   "move": 1,
+   "prev_pos": 3,
+   "move": 0,
    "record": "8-3",
    "gp": 11,
-   "rating": 7.51,
+   "rating": 7.47,
    "score_rating": 7.47,
    "margin": 12.5,
    "sos": -1.9,
-   "sos_rank": 31,
-   "sow": 1.91,
-   "sow_rank": 8,
+   "sos_rank": 32,
+   "sow": 1.92,
+   "sow_rank": 9,
    "sow_best": {
     "opp": "CIN",
     "value": 0.77
@@ -1094,59 +1108,59 @@
    },
    "rating_model": "SAM team rating",
    "off_pts": 3.66,
-   "def_pts": 3.73,
+   "def_pts": 3.68,
    "parts": {
-    "Offense": 2.14,
-    "Defense": 3.73,
-    "Special teams": 0.48,
-    "Penalties": -0.35,
-    "Quarterback": 1.52
+    "Offense": 2.13,
+    "Defense": 3.68,
+    "Special teams": 0.47,
+    "Penalties": -0.34,
+    "Quarterback": 1.53
    },
    "buckets": {
-    "o_drop": 2.2,
+    "o_drop": 2.17,
     "o_rush": 0.15,
-    "d_drop": 0.55,
-    "d_rush": 0.9,
-    "o_st": 1.73,
-    "n_pen": -0.45,
+    "d_drop": 0.54,
+    "d_rush": 0.89,
+    "o_st": 1.72,
+    "n_pen": -0.44,
     "o_int": 0.08,
-    "d_int": 1.64
+    "d_int": 1.63
    },
    "traits": []
   },
   {
-   "team": "Los Angeles Rams",
-   "abbr": "LAR",
+   "team": "Kansas City Chiefs",
+   "abbr": "KC",
    "pos": 4,
-   "prev_pos": 5,
-   "move": 1,
-   "record": "7-4",
-   "gp": 11,
-   "rating": 7.39,
-   "score_rating": 5.21,
-   "margin": 6.7,
-   "sos": -1.5,
-   "sos_rank": 29,
-   "sow": 0.99,
-   "sow_rank": 12,
+   "prev_pos": 6,
+   "move": 2,
+   "record": "9-3",
+   "gp": 12,
+   "rating": 7.31,
+   "score_rating": 5.62,
+   "margin": 9.3,
+   "sos": -1.6,
+   "sos_rank": 30,
+   "sow": 2.52,
+   "sow_rank": 6,
    "sow_best": {
-    "opp": "WAS",
-    "value": 0.54
+    "opp": "LAR",
+    "value": 0.76
    },
    "sow_worst": {
-    "opp": "ARI",
-    "value": -0.76
+    "opp": "DEN",
+    "value": -0.41
    },
-   "off_avg": 13.2,
-   "def_avg": 13.0,
+   "off_avg": 9.6,
+   "def_avg": 10.3,
    "stats": [
     {
      "slug": "points-per-game",
      "label": "Points per game",
      "side": "O",
      "unit": "",
-     "value": "22.5",
-     "rank": 21,
+     "value": "28.0",
+     "rank": 5,
      "behind": true
     },
     {
@@ -1154,8 +1168,8 @@
      "label": "Yards per game",
      "side": "O",
      "unit": "",
-     "value": "401.3",
-     "rank": 3,
+     "value": "414.0",
+     "rank": 1,
      "behind": true
     },
     {
@@ -1163,8 +1177,8 @@
      "label": "Points per play",
      "side": "O",
      "unit": "",
-     "value": "0.329",
-     "rank": 24,
+     "value": "0.453",
+     "rank": 4,
      "behind": true
     },
     {
@@ -1172,8 +1186,8 @@
      "label": "Touchdowns per game",
      "side": "O",
      "unit": "",
-     "value": "2.5",
-     "rank": 11,
+     "value": "2.8",
+     "rank": 5,
      "behind": true
     },
     {
@@ -1181,8 +1195,8 @@
      "label": "Rushes per game",
      "side": "O",
      "unit": "",
-     "value": "24.7",
-     "rank": 24,
+     "value": "29.0",
+     "rank": 8,
      "behind": true
     },
     {
@@ -1190,8 +1204,8 @@
      "label": "Rush yards per game",
      "side": "O",
      "unit": "",
-     "value": "112.7",
-     "rank": 15,
+     "value": "159.8",
+     "rank": 2,
      "behind": true
     },
     {
@@ -1199,8 +1213,8 @@
      "label": "Rush TDs per game",
      "side": "O",
      "unit": "",
-     "value": "1.0",
-     "rank": 10,
+     "value": "1.4",
+     "rank": 6,
      "behind": true
     },
     {
@@ -1208,8 +1222,8 @@
      "label": "Pass attempts per game",
      "side": "O",
      "unit": "",
-     "value": "42.0",
-     "rank": 1,
+     "value": "31.6",
+     "rank": 19,
      "behind": true
     },
     {
@@ -1217,8 +1231,8 @@
      "label": "Net pass yards per game",
      "side": "O",
      "unit": "",
-     "value": "288.7",
-     "rank": 2,
+     "value": "254.2",
+     "rank": 9,
      "behind": true
     },
     {
@@ -1226,8 +1240,8 @@
      "label": "3rd-down conversion %",
      "side": "O",
      "unit": "%",
-     "value": "44.0",
-     "rank": 7,
+     "value": "41.7",
+     "rank": 10,
      "behind": true
     },
     {
@@ -1235,8 +1249,8 @@
      "label": "4th-down conversion %",
      "side": "O",
      "unit": "%",
-     "value": "50.0",
-     "rank": 15,
+     "value": "55.6",
+     "rank": 13,
      "behind": true
     },
     {
@@ -1244,8 +1258,8 @@
      "label": "First downs per game",
      "side": "O",
      "unit": "",
-     "value": "23.7",
-     "rank": 4,
+     "value": "21.2",
+     "rank": 10,
      "behind": true
     },
     {
@@ -1253,8 +1267,8 @@
      "label": "Giveaways per game",
      "side": "O",
      "unit": "",
-     "value": "1.5",
-     "rank": 21,
+     "value": "0.8",
+     "rank": 7,
      "behind": true
     },
     {
@@ -1262,8 +1276,8 @@
      "label": "Penalties per game",
      "side": "O",
      "unit": "",
-     "value": "7.7",
-     "rank": 16,
+     "value": "7.8",
+     "rank": 19,
      "behind": true
     },
     {
@@ -1271,8 +1285,8 @@
      "label": "Penalty yards per game",
      "side": "O",
      "unit": "",
-     "value": "66.5",
-     "rank": 24,
+     "value": "68.8",
+     "rank": 26,
      "behind": true
     },
     {
@@ -1280,8 +1294,8 @@
      "label": "Points allowed per game",
      "side": "D",
      "unit": "",
-     "value": "23.0",
-     "rank": 17,
+     "value": "16.6",
+     "rank": 2,
      "behind": true
     },
     {
@@ -1289,8 +1303,8 @@
      "label": "Yards allowed per game",
      "side": "D",
      "unit": "",
-     "value": "294.0",
-     "rank": 3,
+     "value": "306.0",
+     "rank": 8,
      "behind": true
     },
     {
@@ -1298,8 +1312,8 @@
      "label": "Points allowed per play",
      "side": "D",
      "unit": "",
-     "value": "0.384",
-     "rank": 18,
+     "value": "0.260",
+     "rank": 2,
      "behind": true
     },
     {
@@ -1307,8 +1321,8 @@
      "label": "TDs allowed per game",
      "side": "D",
      "unit": "",
-     "value": "2.2",
-     "rank": 14,
+     "value": "1.4",
+     "rank": 3,
      "behind": true
     },
     {
@@ -1316,8 +1330,8 @@
      "label": "Opponent rushes per game",
      "side": "D",
      "unit": "",
-     "value": "29.2",
-     "rank": 24,
+     "value": "26.0",
+     "rank": 15,
      "behind": true
     },
     {
@@ -1325,8 +1339,8 @@
      "label": "Rush yards allowed per game",
      "side": "D",
      "unit": "",
-     "value": "127.0",
-     "rank": 26,
+     "value": "88.8",
+     "rank": 6,
      "behind": true
     },
     {
@@ -1334,8 +1348,8 @@
      "label": "Rush TDs allowed per game",
      "side": "D",
      "unit": "",
-     "value": "0.7",
-     "rank": 6,
+     "value": "0.8",
+     "rank": 11,
      "behind": true
     },
     {
@@ -1343,8 +1357,8 @@
      "label": "Opponent pass attempts per game",
      "side": "D",
      "unit": "",
-     "value": "29.2",
-     "rank": 6,
+     "value": "36.8",
+     "rank": 28,
      "behind": true
     },
     {
@@ -1352,8 +1366,8 @@
      "label": "Net pass yards allowed per game",
      "side": "D",
      "unit": "",
-     "value": "167.0",
-     "rank": 2,
+     "value": "217.2",
+     "rank": 15,
      "behind": true
     },
     {
@@ -1361,8 +1375,8 @@
      "label": "Opponent 3rd-down %",
      "side": "D",
      "unit": "%",
-     "value": "32.9",
-     "rank": 7,
+     "value": "35.7",
+     "rank": 9,
      "behind": true
     },
     {
@@ -1379,8 +1393,8 @@
      "label": "First downs allowed per game",
      "side": "D",
      "unit": "",
-     "value": "18.8",
-     "rank": 9,
+     "value": "19.0",
+     "rank": 10,
      "behind": true
     },
     {
@@ -1388,8 +1402,8 @@
      "label": "Takeaways per game",
      "side": "D",
      "unit": "",
-     "value": "1.0",
-     "rank": 22,
+     "value": "1.8",
+     "rank": 4,
      "behind": true
     },
     {
@@ -1397,8 +1411,8 @@
      "label": "Sacks per game (defense)",
      "side": "D",
      "unit": "",
-     "value": "1.6",
-     "rank": 26,
+     "value": "1.0",
+     "rank": 30,
      "behind": true
     },
     {
@@ -1406,8 +1420,8 @@
      "label": "Interceptions per game",
      "side": "D",
      "unit": "",
-     "value": "0.8",
-     "rank": 10,
+     "value": "1.0",
+     "rank": 6,
      "behind": true
     },
     {
@@ -1415,51 +1429,43 @@
      "label": "Turnover margin per game",
      "side": "T",
      "unit": "",
-     "value": "-0.5",
-     "rank": 22,
+     "value": "1.0",
+     "rank": 2,
      "behind": true
     }
    ],
    "player": {
-    "qb1": "Matthew Stafford",
-    "qb1rate": 91.7,
-    "qb1ypa": 7.2,
-    "qbrate": 91.7,
-    "qbsack": 3.9,
-    "hon": 10
+    "qb1": "Patrick Mahomes",
+    "qb1rate": 103.1,
+    "qb1ypa": 8.3,
+    "qbrate": 103.1,
+    "qbsack": 3.7,
+    "hon": 6
    },
    "rating_model": "SAM team rating",
-   "off_pts": 4.46,
-   "def_pts": 3.04,
+   "off_pts": 4.28,
+   "def_pts": 3.8,
    "parts": {
-    "Offense": 3.49,
-    "Defense": 3.04,
-    "Special teams": -0.12,
-    "Penalties": 0.0,
-    "Quarterback": 0.97
+    "Offense": 1.97,
+    "Defense": 3.8,
+    "Special teams": -0.24,
+    "Penalties": -0.53,
+    "Quarterback": 2.31
    },
    "buckets": {
-    "o_drop": 2.47,
-    "o_rush": 1.66,
-    "d_drop": 1.43,
-    "d_rush": 0.85,
-    "o_st": -0.44,
-    "n_pen": -0.0,
-    "o_int": -0.42,
-    "d_int": 0.73
+    "o_drop": 1.96,
+    "o_rush": 0.64,
+    "d_drop": 1.31,
+    "d_rush": 1.05,
+    "o_st": -0.87,
+    "n_pen": -0.68,
+    "o_int": 0.39,
+    "d_int": -0.2
    },
    "traits": [
     [
-     "Strong passing game",
-     "Dropbacks produce far more than average, after adjusting for the defenses faced."
-    ],
-    [
-     "Strong run game",
-     "Runs produce far more than average, after adjusting for the defenses faced."
-    ],
-    [
-     "Explosive offense",
-     "Lots of 20+ yard plays."
+     "Pass-first offense",
+     "Throws more often than the situation calls for."
     ]
    ]
   },
@@ -1467,17 +1473,17 @@
    "team": "Cincinnati Bengals",
    "abbr": "CIN",
    "pos": 5,
-   "prev_pos": 6,
-   "move": 1,
+   "prev_pos": 4,
+   "move": -1,
    "record": "8-3",
    "gp": 11,
-   "rating": 7.34,
+   "rating": 7.3,
    "score_rating": 3.62,
    "margin": 8.5,
-   "sos": -1.0,
-   "sos_rank": 25,
+   "sos": -0.9,
+   "sos_rank": 26,
    "sow": 2.19,
-   "sow_rank": 6,
+   "sow_rank": 7,
    "sow_best": {
     "opp": "HOU",
     "value": 0.64
@@ -1779,22 +1785,22 @@
    },
    "rating_model": "SAM team rating",
    "off_pts": 5.68,
-   "def_pts": 1.16,
+   "def_pts": 1.12,
    "parts": {
-    "Offense": 1.77,
-    "Defense": 1.16,
+    "Offense": 1.76,
+    "Defense": 1.12,
     "Special teams": 0.21,
     "Penalties": 0.29,
-    "Quarterback": 3.91
+    "Quarterback": 3.92
    },
    "buckets": {
-    "o_drop": 4.04,
-    "o_rush": 0.15,
+    "o_drop": 3.99,
+    "o_rush": 0.16,
     "d_drop": -0.87,
-    "d_rush": -0.08,
+    "d_rush": -0.09,
     "o_st": 0.77,
     "n_pen": 0.37,
-    "o_int": -0.1,
+    "o_int": -0.11,
     "d_int": -0.38
    },
    "traits": [
@@ -1809,38 +1815,38 @@
    ]
   },
   {
-   "team": "Kansas City Chiefs",
-   "abbr": "KC",
+   "team": "Los Angeles Rams",
+   "abbr": "LAR",
    "pos": 6,
-   "prev_pos": 3,
-   "move": -3,
-   "record": "8-3",
-   "gp": 11,
-   "rating": 7.15,
-   "score_rating": 5.18,
-   "margin": 9.5,
-   "sos": -2.5,
-   "sos_rank": 32,
-   "sow": 1.75,
-   "sow_rank": 9,
+   "prev_pos": 5,
+   "move": -1,
+   "record": "7-5",
+   "gp": 12,
+   "rating": 6.98,
+   "score_rating": 4.78,
+   "margin": 5.6,
+   "sos": -0.8,
+   "sos_rank": 23,
+   "sow": 0.66,
+   "sow_rank": 14,
    "sow_best": {
-    "opp": "DEN",
-    "value": 0.47
+    "opp": "WAS",
+    "value": 0.54
    },
    "sow_worst": {
-    "opp": "DEN",
-    "value": -0.41
+    "opp": "ARI",
+    "value": -0.76
    },
-   "off_avg": 9.6,
-   "def_avg": 10.3,
+   "off_avg": 13.2,
+   "def_avg": 13.0,
    "stats": [
     {
      "slug": "points-per-game",
      "label": "Points per game",
      "side": "O",
      "unit": "",
-     "value": "28.0",
-     "rank": 5,
+     "value": "22.5",
+     "rank": 21,
      "behind": true
     },
     {
@@ -1848,8 +1854,8 @@
      "label": "Yards per game",
      "side": "O",
      "unit": "",
-     "value": "414.0",
-     "rank": 1,
+     "value": "401.3",
+     "rank": 3,
      "behind": true
     },
     {
@@ -1857,8 +1863,8 @@
      "label": "Points per play",
      "side": "O",
      "unit": "",
-     "value": "0.453",
-     "rank": 4,
+     "value": "0.329",
+     "rank": 24,
      "behind": true
     },
     {
@@ -1866,8 +1872,8 @@
      "label": "Touchdowns per game",
      "side": "O",
      "unit": "",
-     "value": "2.8",
-     "rank": 5,
+     "value": "2.5",
+     "rank": 11,
      "behind": true
     },
     {
@@ -1875,8 +1881,8 @@
      "label": "Rushes per game",
      "side": "O",
      "unit": "",
-     "value": "29.0",
-     "rank": 8,
+     "value": "24.7",
+     "rank": 24,
      "behind": true
     },
     {
@@ -1884,8 +1890,8 @@
      "label": "Rush yards per game",
      "side": "O",
      "unit": "",
-     "value": "159.8",
-     "rank": 2,
+     "value": "112.7",
+     "rank": 15,
      "behind": true
     },
     {
@@ -1893,8 +1899,8 @@
      "label": "Rush TDs per game",
      "side": "O",
      "unit": "",
-     "value": "1.4",
-     "rank": 6,
+     "value": "1.0",
+     "rank": 10,
      "behind": true
     },
     {
@@ -1902,8 +1908,8 @@
      "label": "Pass attempts per game",
      "side": "O",
      "unit": "",
-     "value": "31.6",
-     "rank": 19,
+     "value": "42.0",
+     "rank": 1,
      "behind": true
     },
     {
@@ -1911,8 +1917,8 @@
      "label": "Net pass yards per game",
      "side": "O",
      "unit": "",
-     "value": "254.2",
-     "rank": 9,
+     "value": "288.7",
+     "rank": 2,
      "behind": true
     },
     {
@@ -1920,8 +1926,8 @@
      "label": "3rd-down conversion %",
      "side": "O",
      "unit": "%",
-     "value": "41.7",
-     "rank": 10,
+     "value": "44.0",
+     "rank": 7,
      "behind": true
     },
     {
@@ -1929,8 +1935,8 @@
      "label": "4th-down conversion %",
      "side": "O",
      "unit": "%",
-     "value": "55.6",
-     "rank": 13,
+     "value": "50.0",
+     "rank": 15,
      "behind": true
     },
     {
@@ -1938,8 +1944,8 @@
      "label": "First downs per game",
      "side": "O",
      "unit": "",
-     "value": "21.2",
-     "rank": 10,
+     "value": "23.7",
+     "rank": 4,
      "behind": true
     },
     {
@@ -1947,8 +1953,8 @@
      "label": "Giveaways per game",
      "side": "O",
      "unit": "",
-     "value": "0.8",
-     "rank": 7,
+     "value": "1.5",
+     "rank": 21,
      "behind": true
     },
     {
@@ -1956,8 +1962,8 @@
      "label": "Penalties per game",
      "side": "O",
      "unit": "",
-     "value": "7.8",
-     "rank": 19,
+     "value": "7.7",
+     "rank": 16,
      "behind": true
     },
     {
@@ -1965,8 +1971,8 @@
      "label": "Penalty yards per game",
      "side": "O",
      "unit": "",
-     "value": "68.8",
-     "rank": 26,
+     "value": "66.5",
+     "rank": 24,
      "behind": true
     },
     {
@@ -1974,8 +1980,8 @@
      "label": "Points allowed per game",
      "side": "D",
      "unit": "",
-     "value": "16.6",
-     "rank": 2,
+     "value": "23.0",
+     "rank": 17,
      "behind": true
     },
     {
@@ -1983,8 +1989,8 @@
      "label": "Yards allowed per game",
      "side": "D",
      "unit": "",
-     "value": "306.0",
-     "rank": 8,
+     "value": "294.0",
+     "rank": 3,
      "behind": true
     },
     {
@@ -1992,8 +1998,8 @@
      "label": "Points allowed per play",
      "side": "D",
      "unit": "",
-     "value": "0.260",
-     "rank": 2,
+     "value": "0.384",
+     "rank": 18,
      "behind": true
     },
     {
@@ -2001,8 +2007,8 @@
      "label": "TDs allowed per game",
      "side": "D",
      "unit": "",
-     "value": "1.4",
-     "rank": 3,
+     "value": "2.2",
+     "rank": 14,
      "behind": true
     },
     {
@@ -2010,8 +2016,8 @@
      "label": "Opponent rushes per game",
      "side": "D",
      "unit": "",
-     "value": "26.0",
-     "rank": 15,
+     "value": "29.2",
+     "rank": 24,
      "behind": true
     },
     {
@@ -2019,8 +2025,8 @@
      "label": "Rush yards allowed per game",
      "side": "D",
      "unit": "",
-     "value": "88.8",
-     "rank": 6,
+     "value": "127.0",
+     "rank": 26,
      "behind": true
     },
     {
@@ -2028,8 +2034,8 @@
      "label": "Rush TDs allowed per game",
      "side": "D",
      "unit": "",
-     "value": "0.8",
-     "rank": 11,
+     "value": "0.7",
+     "rank": 6,
      "behind": true
     },
     {
@@ -2037,8 +2043,8 @@
      "label": "Opponent pass attempts per game",
      "side": "D",
      "unit": "",
-     "value": "36.8",
-     "rank": 28,
+     "value": "29.2",
+     "rank": 6,
      "behind": true
     },
     {
@@ -2046,8 +2052,8 @@
      "label": "Net pass yards allowed per game",
      "side": "D",
      "unit": "",
-     "value": "217.2",
-     "rank": 15,
+     "value": "167.0",
+     "rank": 2,
      "behind": true
     },
     {
@@ -2055,8 +2061,8 @@
      "label": "Opponent 3rd-down %",
      "side": "D",
      "unit": "%",
-     "value": "35.7",
-     "rank": 9,
+     "value": "32.9",
+     "rank": 7,
      "behind": true
     },
     {
@@ -2073,8 +2079,8 @@
      "label": "First downs allowed per game",
      "side": "D",
      "unit": "",
-     "value": "19.0",
-     "rank": 10,
+     "value": "18.8",
+     "rank": 9,
      "behind": true
     },
     {
@@ -2082,8 +2088,8 @@
      "label": "Takeaways per game",
      "side": "D",
      "unit": "",
-     "value": "1.8",
-     "rank": 4,
+     "value": "1.0",
+     "rank": 22,
      "behind": true
     },
     {
@@ -2091,8 +2097,8 @@
      "label": "Sacks per game (defense)",
      "side": "D",
      "unit": "",
-     "value": "1.0",
-     "rank": 30,
+     "value": "1.6",
+     "rank": 26,
      "behind": true
     },
     {
@@ -2100,8 +2106,8 @@
      "label": "Interceptions per game",
      "side": "D",
      "unit": "",
-     "value": "1.0",
-     "rank": 6,
+     "value": "0.8",
+     "rank": 10,
      "behind": true
     },
     {
@@ -2109,43 +2115,43 @@
      "label": "Turnover margin per game",
      "side": "T",
      "unit": "",
-     "value": "1.0",
-     "rank": 2,
+     "value": "-0.5",
+     "rank": 22,
      "behind": true
     }
    ],
    "player": {
-    "qb1": "Patrick Mahomes",
-    "qb1rate": 103.1,
-    "qb1ypa": 8.3,
-    "qbrate": 103.1,
-    "qbsack": 3.7,
-    "hon": 6
+    "qb1": "Matthew Stafford",
+    "qb1rate": 91.7,
+    "qb1ypa": 7.2,
+    "qbrate": 91.7,
+    "qbsack": 3.9,
+    "hon": 10
    },
    "rating_model": "SAM team rating",
-   "off_pts": 4.4,
-   "def_pts": 3.51,
+   "off_pts": 3.99,
+   "def_pts": 3.15,
    "parts": {
-    "Offense": 2.06,
-    "Defense": 3.51,
-    "Special teams": -0.19,
-    "Penalties": -0.56,
-    "Quarterback": 2.33
+    "Offense": 3.18,
+    "Defense": 3.15,
+    "Special teams": -0.18,
+    "Penalties": 0.02,
+    "Quarterback": 0.81
    },
    "buckets": {
-    "o_drop": 1.53,
-    "o_rush": 0.78,
-    "d_drop": 0.8,
-    "d_rush": 0.99,
-    "o_st": -0.71,
-    "n_pen": -0.71,
-    "o_int": 0.54,
-    "d_int": -0.05
+    "o_drop": 1.95,
+    "o_rush": 1.59,
+    "d_drop": 0.94,
+    "d_rush": 0.97,
+    "o_st": -0.67,
+    "n_pen": 0.02,
+    "o_int": -0.26,
+    "d_int": 0.88
    },
    "traits": [
     [
-     "Pass-first offense",
-     "Throws more often than the situation calls for."
+     "Strong run game",
+     "Runs produce far more than average, after adjusting for the defenses faced."
     ]
    ]
   },
@@ -2157,13 +2163,13 @@
    "move": 0,
    "record": "8-3",
    "gp": 11,
-   "rating": 5.38,
+   "rating": 5.35,
    "score_rating": 4.11,
    "margin": 5.8,
    "sos": -0.9,
-   "sos_rank": 23,
+   "sos_rank": 24,
    "sow": 2.07,
-   "sow_rank": 7,
+   "sow_rank": 8,
    "sow_best": {
     "opp": "MIN",
     "value": 0.51
@@ -2464,24 +2470,24 @@
     "hon": 13
    },
    "rating_model": "SAM team rating",
-   "off_pts": 4.7,
-   "def_pts": 0.68,
+   "off_pts": 4.68,
+   "def_pts": 0.67,
    "parts": {
-    "Offense": 2.89,
-    "Defense": 0.68,
-    "Special teams": 0.0,
+    "Offense": 2.86,
+    "Defense": 0.67,
+    "Special teams": 0.01,
     "Penalties": -0.0,
-    "Quarterback": 1.81
+    "Quarterback": 1.82
    },
    "buckets": {
-    "o_drop": 2.08,
-    "o_rush": 1.15,
-    "d_drop": -0.46,
-    "d_rush": -0.15,
-    "o_st": 0.01,
+    "o_drop": 2.07,
+    "o_rush": 1.13,
+    "d_drop": -0.44,
+    "d_rush": -0.16,
+    "o_st": 0.02,
     "n_pen": -0.0,
     "o_int": 0.69,
-    "d_int": -0.38
+    "d_int": -0.37
    },
    "traits": [
     [
@@ -2502,12 +2508,12 @@
    "move": 0,
    "record": "9-2",
    "gp": 11,
-   "rating": 4.7,
+   "rating": 4.67,
    "score_rating": 3.57,
    "margin": 6.3,
    "sos": -0.8,
    "sos_rank": 21,
-   "sow": 3.18,
+   "sow": 3.19,
    "sow_rank": 3,
    "sow_best": {
     "opp": "DET",
@@ -2809,23 +2815,23 @@
     "hon": 10
    },
    "rating_model": "SAM team rating",
-   "off_pts": 3.94,
-   "def_pts": 0.73,
+   "off_pts": 3.93,
+   "def_pts": 0.72,
    "parts": {
-    "Offense": 2.39,
-    "Defense": 0.73,
+    "Offense": 2.37,
+    "Defense": 0.72,
     "Special teams": 0.01,
     "Penalties": 0.02,
-    "Quarterback": 1.55
+    "Quarterback": 1.56
    },
    "buckets": {
-    "o_drop": 1.75,
-    "o_rush": 1.08,
-    "d_drop": 1.14,
+    "o_drop": 1.73,
+    "o_rush": 1.07,
+    "d_drop": 1.12,
     "d_rush": -0.72,
-    "o_st": 0.03,
+    "o_st": 0.04,
     "n_pen": 0.02,
-    "o_int": -0.02,
+    "o_int": -0.01,
     "d_int": 0.8
    },
    "traits": [
@@ -2847,12 +2853,12 @@
    "move": 0,
    "record": "5-6",
    "gp": 11,
-   "rating": 2.56,
+   "rating": 2.58,
    "score_rating": 2.59,
    "margin": 3.6,
-   "sos": -0.6,
+   "sos": -0.5,
    "sos_rank": 19,
-   "sow": -0.82,
+   "sow": -0.81,
    "sow_rank": 20,
    "sow_best": {
     "opp": "JAX",
@@ -3154,24 +3160,24 @@
     "hon": 16
    },
    "rating_model": "SAM team rating",
-   "off_pts": 0.43,
-   "def_pts": 1.53,
+   "off_pts": 0.46,
+   "def_pts": 1.54,
    "parts": {
-    "Offense": -1.02,
-    "Defense": 1.53,
+    "Offense": -1.0,
+    "Defense": 1.54,
     "Special teams": 0.03,
-    "Penalties": 0.57,
+    "Penalties": 0.56,
     "Quarterback": 1.46
    },
    "buckets": {
-    "o_drop": 0.99,
-    "o_rush": -1.53,
-    "d_drop": 1.1,
-    "d_rush": 0.5,
+    "o_drop": 0.97,
+    "o_rush": -1.51,
+    "d_drop": 1.11,
+    "d_rush": 0.51,
     "o_st": 0.11,
-    "n_pen": 0.72,
-    "o_int": 0.72,
-    "d_int": -0.36
+    "n_pen": 0.71,
+    "o_int": 0.71,
+    "d_int": -0.35
    },
    "traits": []
   },
@@ -3179,11 +3185,11 @@
    "team": "Minnesota Vikings",
    "abbr": "MIN",
    "pos": 10,
-   "prev_pos": 12,
-   "move": 2,
+   "prev_pos": 10,
+   "move": 0,
    "record": "8-3",
    "gp": 11,
-   "rating": 2.21,
+   "rating": 2.2,
    "score_rating": 2.75,
    "margin": 3.5,
    "sos": 0.9,
@@ -3490,22 +3496,22 @@
     "hon": 3
    },
    "rating_model": "SAM team rating",
-   "off_pts": 0.35,
-   "def_pts": 2.51,
+   "off_pts": 0.36,
+   "def_pts": 2.48,
    "parts": {
     "Offense": 0.21,
-    "Defense": 2.51,
+    "Defense": 2.48,
     "Special teams": -0.02,
-    "Penalties": -0.63,
-    "Quarterback": 0.14
+    "Penalties": -0.62,
+    "Quarterback": 0.15
    },
    "buckets": {
-    "o_drop": -1.96,
+    "o_drop": -1.95,
     "o_rush": -0.55,
-    "d_drop": 2.82,
-    "d_rush": 0.19,
-    "o_st": -0.09,
-    "n_pen": -0.8,
+    "d_drop": 2.81,
+    "d_rush": 0.18,
+    "o_st": -0.08,
+    "n_pen": -0.79,
     "o_int": -0.33,
     "d_int": 0.1
    },
@@ -3515,12 +3521,12 @@
    "team": "Seattle Seahawks",
    "abbr": "SEA",
    "pos": 11,
-   "prev_pos": 10,
-   "move": -1,
+   "prev_pos": 11,
+   "move": 0,
    "record": "6-5",
    "gp": 11,
-   "rating": 2.15,
-   "score_rating": 4.35,
+   "rating": 2.16,
+   "score_rating": 4.37,
    "margin": 4.1,
    "sos": 0.1,
    "sos_rank": 14,
@@ -3826,21 +3832,21 @@
     "hon": 15
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.97,
-   "def_pts": 3.14,
+   "off_pts": -0.93,
+   "def_pts": 3.12,
    "parts": {
-    "Offense": 0.21,
-    "Defense": 3.14,
+    "Offense": 0.24,
+    "Defense": 3.12,
     "Special teams": 0.05,
     "Penalties": -0.08,
     "Quarterback": -1.18
    },
    "buckets": {
-    "o_drop": 1.61,
-    "o_rush": -0.79,
-    "d_drop": 3.28,
-    "d_rush": 1.14,
-    "o_st": 0.19,
+    "o_drop": 1.63,
+    "o_rush": -0.77,
+    "d_drop": 3.26,
+    "d_rush": 1.13,
+    "o_st": 0.2,
     "n_pen": -0.1,
     "o_int": -0.97,
     "d_int": 0.04
@@ -3851,15 +3857,15 @@
    "team": "Pittsburgh Steelers",
    "abbr": "PIT",
    "pos": 12,
-   "prev_pos": 15,
-   "move": 3,
+   "prev_pos": 12,
+   "move": 0,
    "record": "7-4",
    "gp": 11,
-   "rating": 1.47,
+   "rating": 1.45,
    "score_rating": 1.54,
    "margin": 3.2,
    "sos": -1.3,
-   "sos_rank": 28,
+   "sos_rank": 29,
    "sow": 1.07,
    "sow_rank": 11,
    "sow_best": {
@@ -4163,23 +4169,23 @@
    },
    "rating_model": "SAM team rating",
    "off_pts": -0.3,
-   "def_pts": 1.78,
+   "def_pts": 1.76,
    "parts": {
-    "Offense": 0.85,
-    "Defense": 1.78,
+    "Offense": 0.84,
+    "Defense": 1.76,
     "Special teams": 0.15,
     "Penalties": -0.16,
     "Quarterback": -1.15
    },
    "buckets": {
-    "o_drop": -2.63,
+    "o_drop": -2.6,
     "o_rush": 0.67,
-    "d_drop": 0.16,
-    "d_rush": 0.42,
+    "d_drop": 0.15,
+    "d_rush": 0.41,
     "o_st": 0.55,
     "n_pen": -0.2,
     "o_int": 0.76,
-    "d_int": 0.51
+    "d_int": 0.5
    },
    "traits": []
   },
@@ -4191,11 +4197,11 @@
    "move": 0,
    "record": "5-7",
    "gp": 12,
-   "rating": 1.2,
-   "score_rating": -0.49,
+   "rating": 1.21,
+   "score_rating": -0.5,
    "margin": 2.0,
    "sos": -1.7,
-   "sos_rank": 30,
+   "sos_rank": 31,
    "sow": -1.66,
    "sow_rank": 22,
    "sow_best": {
@@ -4499,22 +4505,22 @@
    },
    "rating_model": "SAM team rating",
    "off_pts": 3.66,
-   "def_pts": -3.03,
+   "def_pts": -3.01,
    "parts": {
-    "Offense": 1.15,
-    "Defense": -3.03,
-    "Special teams": -0.15,
-    "Penalties": 0.72,
-    "Quarterback": 2.51
+    "Offense": 1.14,
+    "Defense": -3.01,
+    "Special teams": -0.14,
+    "Penalties": 0.7,
+    "Quarterback": 2.52
    },
    "buckets": {
-    "o_drop": 2.71,
+    "o_drop": 2.69,
     "o_rush": 0.64,
-    "d_drop": -3.02,
-    "d_rush": -1.49,
-    "o_st": -0.55,
-    "n_pen": 0.91,
-    "o_int": 0.57,
+    "d_drop": -3.0,
+    "d_rush": -1.48,
+    "o_st": -0.53,
+    "n_pen": 0.9,
+    "o_int": 0.56,
     "d_int": -0.61
    },
    "traits": [
@@ -4528,12 +4534,12 @@
    "team": "Denver Broncos",
    "abbr": "DEN",
    "pos": 14,
-   "prev_pos": 11,
-   "move": -3,
+   "prev_pos": 14,
+   "move": 0,
    "record": "8-3",
    "gp": 11,
-   "rating": 1.04,
-   "score_rating": 2.11,
+   "rating": 1.05,
+   "score_rating": 2.13,
    "margin": 0.4,
    "sos": 1.9,
    "sos_rank": 3,
@@ -4839,24 +4845,24 @@
     "hon": 23
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.37,
-   "def_pts": 1.5,
+   "off_pts": -0.33,
+   "def_pts": 1.46,
    "parts": {
-    "Offense": -0.27,
-    "Defense": 1.5,
-    "Special teams": -0.08,
-    "Penalties": -0.01,
-    "Quarterback": -0.11
+    "Offense": -0.23,
+    "Defense": 1.46,
+    "Special teams": -0.07,
+    "Penalties": -0.02,
+    "Quarterback": -0.1
    },
    "buckets": {
-    "o_drop": -0.54,
-    "o_rush": -0.03,
-    "d_drop": 0.85,
-    "d_rush": 0.53,
-    "o_st": -0.28,
+    "o_drop": -0.51,
+    "o_rush": -0.02,
+    "d_drop": 0.87,
+    "d_rush": 0.51,
+    "o_st": -0.24,
     "n_pen": -0.02,
-    "o_int": 0.41,
-    "d_int": 0.28
+    "o_int": 0.4,
+    "d_int": 0.27
    },
    "traits": []
   },
@@ -4864,24 +4870,24 @@
    "team": "Green Bay Packers",
    "abbr": "GB",
    "pos": 15,
-   "prev_pos": 14,
-   "move": -1,
+   "prev_pos": 15,
+   "move": 0,
    "record": "6-5",
    "gp": 11,
-   "rating": 0.93,
-   "score_rating": 0.8,
+   "rating": 0.94,
+   "score_rating": 0.78,
    "margin": -0.7,
    "sos": 1.1,
    "sos_rank": 6,
-   "sow": 0.91,
-   "sow_rank": 13,
+   "sow": 0.9,
+   "sow_rank": 12,
    "sow_best": {
     "opp": "CHI",
     "value": 0.58
    },
    "sow_worst": {
     "opp": "ATL",
-    "value": -0.67
+    "value": -0.66
    },
    "off_avg": 19.3,
    "def_avg": 14.3,
@@ -5175,24 +5181,24 @@
     "hon": 9
    },
    "rating_model": "SAM team rating",
-   "off_pts": 0.06,
-   "def_pts": 0.63,
+   "off_pts": 0.09,
+   "def_pts": 0.59,
    "parts": {
-    "Offense": -1.06,
-    "Defense": 0.63,
-    "Special teams": -0.12,
-    "Penalties": 0.37,
+    "Offense": -1.03,
+    "Defense": 0.59,
+    "Special teams": -0.11,
+    "Penalties": 0.36,
     "Quarterback": 1.12
    },
    "buckets": {
-    "o_drop": 1.89,
-    "o_rush": -0.8,
-    "d_drop": 0.95,
-    "d_rush": 0.15,
-    "o_st": -0.44,
+    "o_drop": 1.86,
+    "o_rush": -0.77,
+    "d_drop": 0.9,
+    "d_rush": 0.14,
+    "o_st": -0.41,
     "n_pen": 0.46,
-    "o_int": 0.24,
-    "d_int": 0.76
+    "o_int": 0.26,
+    "d_int": 0.75
    },
    "traits": [
     [
@@ -5213,7 +5219,7 @@
    "move": 0,
    "record": "3-8",
    "gp": 11,
-   "rating": -0.61,
+   "rating": -0.62,
    "score_rating": -0.04,
    "margin": -0.4,
    "sos": 1.1,
@@ -5521,23 +5527,23 @@
    },
    "rating_model": "SAM team rating",
    "off_pts": -0.68,
-   "def_pts": 0.34,
+   "def_pts": 0.32,
    "parts": {
     "Offense": 0.3,
-    "Defense": 0.34,
+    "Defense": 0.32,
     "Special teams": 0.08,
-    "Penalties": -0.35,
-    "Quarterback": -0.98
+    "Penalties": -0.34,
+    "Quarterback": -0.97
    },
    "buckets": {
-    "o_drop": -1.73,
-    "o_rush": 0.59,
-    "d_drop": -0.16,
-    "d_rush": 0.06,
+    "o_drop": -1.7,
+    "o_rush": 0.58,
+    "d_drop": -0.18,
+    "d_rush": 0.05,
     "o_st": 0.28,
-    "n_pen": -0.44,
-    "o_int": -0.65,
-    "d_int": 1.5
+    "n_pen": -0.43,
+    "o_int": -0.64,
+    "d_int": 1.48
    },
    "traits": [
     [
@@ -5550,8 +5556,8 @@
    "team": "Carolina Panthers",
    "abbr": "CAR",
    "pos": 17,
-   "prev_pos": 19,
-   "move": 2,
+   "prev_pos": 17,
+   "move": 0,
    "record": "6-5",
    "gp": 11,
    "rating": -0.79,
@@ -5867,18 +5873,18 @@
     "Offense": 0.16,
     "Defense": -1.28,
     "Special teams": 0.08,
-    "Penalties": 0.19,
-    "Quarterback": 0.07
+    "Penalties": 0.18,
+    "Quarterback": 0.08
    },
    "buckets": {
-    "o_drop": 0.13,
-    "o_rush": 0.78,
-    "d_drop": -0.98,
+    "o_drop": 0.1,
+    "o_rush": 0.77,
+    "d_drop": -0.97,
     "d_rush": -0.63,
-    "o_st": 0.29,
-    "n_pen": 0.24,
-    "o_int": 0.24,
-    "d_int": 0.61
+    "o_st": 0.3,
+    "n_pen": 0.23,
+    "o_int": 0.23,
+    "d_int": 0.6
    },
    "traits": []
   },
@@ -5886,16 +5892,16 @@
    "team": "Washington Commanders",
    "abbr": "WAS",
    "pos": 18,
-   "prev_pos": 17,
-   "move": -1,
+   "prev_pos": 18,
+   "move": 0,
    "record": "5-5-1",
    "gp": 11,
    "rating": -0.82,
-   "score_rating": -1.57,
+   "score_rating": -1.6,
    "margin": -1.4,
-   "sos": 0.0,
+   "sos": -0.0,
    "sos_rank": 15,
-   "sow": -0.02,
+   "sow": -0.03,
    "sow_rank": 18,
    "sow_best": {
     "opp": "CIN",
@@ -6197,22 +6203,22 @@
     "hon": 3
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.06,
-   "def_pts": -0.5,
+   "off_pts": -0.04,
+   "def_pts": -0.54,
    "parts": {
-    "Offense": -0.79,
-    "Defense": -0.5,
+    "Offense": -0.77,
+    "Defense": -0.54,
     "Special teams": -0.05,
-    "Penalties": -0.21,
-    "Quarterback": 0.73
+    "Penalties": -0.2,
+    "Quarterback": 0.74
    },
    "buckets": {
-    "o_drop": -0.87,
-    "o_rush": -0.57,
-    "d_drop": -1.23,
+    "o_drop": -0.88,
+    "o_rush": -0.55,
+    "d_drop": -1.25,
     "d_rush": -0.28,
-    "o_st": -0.19,
-    "n_pen": -0.26,
+    "o_st": -0.18,
+    "n_pen": -0.25,
     "o_int": 0.53,
     "d_int": 0.03
    },
@@ -6222,17 +6228,17 @@
    "team": "New England Patriots",
    "abbr": "NE",
    "pos": 19,
-   "prev_pos": 20,
-   "move": 1,
+   "prev_pos": 19,
+   "move": 0,
    "record": "6-5",
    "gp": 11,
    "rating": -1.57,
    "score_rating": 1.77,
    "margin": 0.4,
    "sos": 0.5,
-   "sos_rank": 10,
+   "sos_rank": 11,
    "sow": 0.76,
-   "sow_rank": 14,
+   "sow_rank": 13,
    "sow_best": {
     "opp": "BUF",
     "value": 0.78
@@ -6533,23 +6539,23 @@
     "hon": 6
    },
    "rating_model": "SAM team rating",
-   "off_pts": -2.26,
-   "def_pts": 0.85,
+   "off_pts": -2.25,
+   "def_pts": 0.84,
    "parts": {
-    "Offense": 0.47,
-    "Defense": 0.85,
+    "Offense": 0.48,
+    "Defense": 0.84,
     "Special teams": -0.17,
     "Penalties": 0.0,
-    "Quarterback": -2.74
+    "Quarterback": -2.73
    },
    "buckets": {
-    "o_drop": 2.71,
-    "o_rush": -0.11,
-    "d_drop": -0.69,
-    "d_rush": 0.36,
-    "o_st": -0.61,
+    "o_drop": 2.69,
+    "o_rush": -0.1,
+    "d_drop": -0.68,
+    "d_rush": 0.35,
+    "o_st": -0.6,
     "n_pen": 0.0,
-    "o_int": -0.54,
+    "o_int": -0.53,
     "d_int": -0.26
    },
    "traits": [
@@ -6563,11 +6569,11 @@
    "team": "Baltimore Ravens",
    "abbr": "BAL",
    "pos": 20,
-   "prev_pos": 18,
-   "move": -2,
+   "prev_pos": 20,
+   "move": 0,
    "record": "4-8",
    "gp": 12,
-   "rating": -1.76,
+   "rating": -1.7,
    "score_rating": -2.45,
    "margin": -4.6,
    "sos": -0.2,
@@ -6874,22 +6880,22 @@
     "hon": 12
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.33,
-   "def_pts": -1.25,
+   "off_pts": -0.29,
+   "def_pts": -1.23,
    "parts": {
-    "Offense": -0.02,
-    "Defense": -1.25,
+    "Offense": 0.01,
+    "Defense": -1.23,
     "Special teams": 0.06,
     "Penalties": -0.24,
-    "Quarterback": -0.31
+    "Quarterback": -0.3
    },
    "buckets": {
-    "o_drop": -0.34,
-    "o_rush": 0.64,
-    "d_drop": 0.04,
+    "o_drop": -0.33,
+    "o_rush": 0.65,
+    "d_drop": 0.03,
     "d_rush": 0.33,
-    "o_st": 0.22,
-    "n_pen": -0.31,
+    "o_st": 0.23,
+    "n_pen": -0.3,
     "o_int": 0.28,
     "d_int": -0.55
    },
@@ -6899,16 +6905,16 @@
    "team": "New York Giants",
    "abbr": "NYG",
    "pos": 21,
-   "prev_pos": 22,
-   "move": 1,
+   "prev_pos": 21,
+   "move": 0,
    "record": "7-3-1",
    "gp": 11,
-   "rating": -3.04,
-   "score_rating": -0.78,
+   "rating": -3.05,
+   "score_rating": -0.81,
    "margin": 1.5,
-   "sos": -0.7,
+   "sos": -0.8,
    "sos_rank": 20,
-   "sow": 1.7,
+   "sow": 1.69,
    "sow_rank": 10,
    "sow_best": {
     "opp": "JAX",
@@ -7210,22 +7216,22 @@
     "hon": 3
    },
    "rating_model": "SAM team rating",
-   "off_pts": -2.64,
-   "def_pts": -0.38,
+   "off_pts": -2.62,
+   "def_pts": -0.41,
    "parts": {
-    "Offense": -0.68,
-    "Defense": -0.38,
-    "Special teams": -0.18,
+    "Offense": -0.67,
+    "Defense": -0.41,
+    "Special teams": -0.17,
     "Penalties": 0.15,
-    "Quarterback": -1.96
+    "Quarterback": -1.95
    },
    "buckets": {
-    "o_drop": -0.49,
-    "o_rush": -0.15,
-    "d_drop": 0.26,
-    "d_rush": -0.49,
-    "o_st": -0.65,
-    "n_pen": 0.19,
+    "o_drop": -0.51,
+    "o_rush": -0.14,
+    "d_drop": 0.24,
+    "d_rush": -0.51,
+    "o_st": -0.63,
+    "n_pen": 0.2,
     "o_int": 0.26,
     "d_int": 0.52
    },
@@ -7235,16 +7241,16 @@
    "team": "Atlanta Falcons",
    "abbr": "ATL",
    "pos": 22,
-   "prev_pos": 21,
-   "move": -1,
+   "prev_pos": 22,
+   "move": 0,
    "record": "3-8",
    "gp": 11,
-   "rating": -3.46,
-   "score_rating": -3.56,
+   "rating": -3.43,
+   "score_rating": -3.54,
    "margin": -6.5,
    "sos": 2.3,
    "sos_rank": 2,
-   "sow": -1.73,
+   "sow": -1.72,
    "sow_rank": 23,
    "sow_best": {
     "opp": "SF",
@@ -7252,7 +7258,7 @@
    },
    "sow_worst": {
     "opp": "BAL",
-    "value": -0.62
+    "value": -0.61
    },
    "off_avg": 16.9,
    "def_avg": 19.0,
@@ -7546,23 +7552,23 @@
     "hon": 9
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.24,
-   "def_pts": -2.14,
+   "off_pts": -1.21,
+   "def_pts": -2.13,
    "parts": {
-    "Offense": -0.36,
-    "Defense": -2.14,
-    "Special teams": -0.16,
+    "Offense": -0.34,
+    "Defense": -2.13,
+    "Special teams": -0.15,
     "Penalties": 0.07,
-    "Quarterback": -0.88
+    "Quarterback": -0.87
    },
    "buckets": {
-    "o_drop": -1.77,
+    "o_drop": -1.73,
     "o_rush": 0.27,
-    "d_drop": 0.5,
+    "d_drop": 0.51,
     "d_rush": -0.67,
-    "o_st": -0.57,
+    "o_st": -0.54,
     "n_pen": 0.09,
-    "o_int": -1.14,
+    "o_int": -1.13,
     "d_int": -0.43
    },
    "traits": [
@@ -7576,11 +7582,11 @@
    "team": "New Orleans Saints",
    "abbr": "NO",
    "pos": 23,
-   "prev_pos": 24,
-   "move": 1,
+   "prev_pos": 23,
+   "move": 0,
    "record": "3-8",
    "gp": 11,
-   "rating": -3.6,
+   "rating": -3.57,
    "score_rating": -3.77,
    "margin": -4.7,
    "sos": -0.1,
@@ -7887,22 +7893,22 @@
     "hon": 4
    },
    "rating_model": "SAM team rating",
-   "off_pts": -2.48,
+   "off_pts": -2.45,
    "def_pts": -1.31,
    "parts": {
-    "Offense": -2.66,
+    "Offense": -2.64,
     "Defense": -1.31,
-    "Special teams": -0.46,
-    "Penalties": 0.65,
-    "Quarterback": 0.18
+    "Special teams": -0.45,
+    "Penalties": 0.64,
+    "Quarterback": 0.19
    },
    "buckets": {
-    "o_drop": -0.52,
-    "o_rush": -1.49,
+    "o_drop": -0.53,
+    "o_rush": -1.47,
     "d_drop": 0.48,
     "d_rush": 0.04,
-    "o_st": -1.66,
-    "n_pen": 0.83,
+    "o_st": -1.64,
+    "n_pen": 0.82,
     "o_int": -0.1,
     "d_int": -0.55
    },
@@ -7912,16 +7918,16 @@
    "team": "Indianapolis Colts",
    "abbr": "IND",
    "pos": 24,
-   "prev_pos": 23,
-   "move": -1,
+   "prev_pos": 24,
+   "move": 0,
    "record": "3-9",
    "gp": 12,
-   "rating": -3.97,
-   "score_rating": -3.94,
+   "rating": -3.9,
+   "score_rating": -3.92,
    "margin": -7.5,
    "sos": 0.5,
-   "sos_rank": 11,
-   "sow": -2.89,
+   "sos_rank": 10,
+   "sow": -2.88,
    "sow_rank": 29,
    "sow_best": {
     "opp": "HOU",
@@ -8223,22 +8229,22 @@
     "hon": 7
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.07,
-   "def_pts": -2.7,
+   "off_pts": -1.03,
+   "def_pts": -2.67,
    "parts": {
-    "Offense": -0.05,
-    "Defense": -2.7,
-    "Special teams": 0.0,
-    "Penalties": -0.21,
-    "Quarterback": -1.02
+    "Offense": -0.02,
+    "Defense": -2.67,
+    "Special teams": 0.01,
+    "Penalties": -0.2,
+    "Quarterback": -1.01
    },
    "buckets": {
-    "o_drop": -2.43,
+    "o_drop": -2.37,
     "o_rush": 1.13,
-    "d_drop": -0.49,
-    "d_rush": -0.72,
-    "o_st": 0.0,
-    "n_pen": -0.27,
+    "d_drop": -0.47,
+    "d_rush": -0.71,
+    "o_st": 0.03,
+    "n_pen": -0.26,
     "o_int": -1.01,
     "d_int": -0.46
    },
@@ -8257,12 +8263,12 @@
    "move": 0,
    "record": "4-8",
    "gp": 12,
-   "rating": -4.28,
-   "score_rating": -4.73,
+   "rating": -4.26,
+   "score_rating": -4.71,
    "margin": -3.8,
    "sos": -1.2,
-   "sos_rank": 27,
-   "sow": -2.32,
+   "sos_rank": 28,
+   "sow": -2.31,
    "sow_rank": 27,
    "sow_best": {
     "opp": "TEN",
@@ -8564,23 +8570,23 @@
     "hon": 3
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.96,
+   "off_pts": -1.93,
    "def_pts": -2.74,
    "parts": {
-    "Offense": -1.43,
+    "Offense": -1.41,
     "Defense": -2.74,
     "Special teams": 0.32,
     "Penalties": 0.1,
-    "Quarterback": -0.53
+    "Quarterback": -0.52
    },
    "buckets": {
-    "o_drop": -1.65,
+    "o_drop": -1.63,
     "o_rush": -0.54,
-    "d_drop": -0.26,
+    "d_drop": -0.25,
     "d_rush": -0.65,
-    "o_st": 1.15,
+    "o_st": 1.17,
     "n_pen": 0.13,
-    "o_int": 0.98,
+    "o_int": 0.96,
     "d_int": -1.45
    },
    "traits": []
@@ -8593,12 +8599,12 @@
    "move": 0,
    "record": "4-7",
    "gp": 11,
-   "rating": -4.84,
-   "score_rating": -2.77,
+   "rating": -4.78,
+   "score_rating": -2.79,
    "margin": -6.3,
    "sos": 1.1,
    "sos_rank": 7,
-   "sow": -1.26,
+   "sow": -1.27,
    "sow_rank": 21,
    "sow_best": {
     "opp": "DAL",
@@ -8900,24 +8906,24 @@
     "hon": 11
    },
    "rating_model": "SAM team rating",
-   "off_pts": -4.63,
-   "def_pts": -0.15,
+   "off_pts": -4.56,
+   "def_pts": -0.16,
    "parts": {
-    "Offense": -2.8,
-    "Defense": -0.15,
+    "Offense": -2.75,
+    "Defense": -0.16,
     "Special teams": -0.1,
     "Penalties": 0.04,
-    "Quarterback": -1.82
+    "Quarterback": -1.81
    },
    "buckets": {
-    "o_drop": -3.07,
-    "o_rush": -1.31,
-    "d_drop": 0.5,
-    "d_rush": 0.8,
-    "o_st": -0.37,
+    "o_drop": -3.04,
+    "o_rush": -1.28,
+    "d_drop": 0.49,
+    "d_rush": 0.79,
+    "o_st": -0.35,
     "n_pen": 0.05,
-    "o_int": 0.52,
-    "d_int": -0.64
+    "o_int": 0.53,
+    "d_int": -0.62
    },
    "traits": []
   },
@@ -8925,17 +8931,17 @@
    "team": "Tennessee Titans",
    "abbr": "TEN",
    "pos": 27,
-   "prev_pos": 28,
-   "move": 1,
+   "prev_pos": 27,
+   "move": 0,
    "record": "1-10",
    "gp": 11,
-   "rating": -5.69,
+   "rating": -5.65,
    "score_rating": -7.57,
    "margin": -10.0,
    "sos": 0.2,
    "sos_rank": 13,
-   "sow": -4.39,
-   "sow_rank": 32,
+   "sow": -4.38,
+   "sow_rank": 31,
    "sow_best": {
     "opp": "IND",
     "value": 0.44
@@ -9236,11 +9242,11 @@
     "hon": 8
    },
    "rating_model": "SAM team rating",
-   "off_pts": -2.04,
-   "def_pts": -3.74,
+   "off_pts": -2.02,
+   "def_pts": -3.72,
    "parts": {
-    "Offense": -2.4,
-    "Defense": -3.74,
+    "Offense": -2.38,
+    "Defense": -3.72,
     "Special teams": -0.08,
     "Penalties": 0.17,
     "Quarterback": 0.36
@@ -9248,12 +9254,12 @@
    "buckets": {
     "o_drop": -2.42,
     "o_rush": -0.44,
-    "d_drop": -4.03,
+    "d_drop": -3.99,
     "d_rush": -0.54,
-    "o_st": -0.29,
-    "n_pen": 0.22,
+    "o_st": -0.28,
+    "n_pen": 0.21,
     "o_int": 0.39,
-    "d_int": 0.02
+    "d_int": 0.01
    },
    "traits": []
   },
@@ -9261,15 +9267,15 @@
    "team": "Cleveland Browns",
    "abbr": "CLE",
    "pos": 28,
-   "prev_pos": 29,
-   "move": 1,
+   "prev_pos": 28,
+   "move": 0,
    "record": "6-5",
    "gp": 11,
-   "rating": -5.8,
+   "rating": -5.79,
    "score_rating": -3.65,
    "margin": -3.2,
    "sos": -1.0,
-   "sos_rank": 26,
+   "sos_rank": 27,
    "sow": 0.23,
    "sow_rank": 17,
    "sow_best": {
@@ -9572,10 +9578,10 @@
     "hon": 6
    },
    "rating_model": "SAM team rating",
-   "off_pts": -4.71,
+   "off_pts": -4.68,
    "def_pts": -0.81,
    "parts": {
-    "Offense": -2.45,
+    "Offense": -2.42,
     "Defense": -0.81,
     "Special teams": -0.11,
     "Penalties": -0.18,
@@ -9583,13 +9589,13 @@
    },
    "buckets": {
     "o_drop": -2.57,
-    "o_rush": -1.18,
+    "o_rush": -1.17,
     "d_drop": 1.68,
     "d_rush": -0.01,
-    "o_st": -0.42,
+    "o_st": -0.41,
     "n_pen": -0.23,
-    "o_int": 0.18,
-    "d_int": -0.33
+    "o_int": 0.17,
+    "d_int": -0.32
    },
    "traits": []
   },
@@ -9597,17 +9603,17 @@
    "team": "Los Angeles Chargers",
    "abbr": "LAC",
    "pos": 29,
-   "prev_pos": 27,
-   "move": -2,
+   "prev_pos": 29,
+   "move": 0,
    "record": "1-10",
    "gp": 11,
-   "rating": -5.99,
+   "rating": -5.9,
    "score_rating": -5.69,
    "margin": -11.2,
    "sos": 0.6,
    "sos_rank": 9,
    "sow": -4.38,
-   "sow_rank": 31,
+   "sow_rank": 32,
    "sow_best": {
     "opp": "BAL",
     "value": 0.51
@@ -9908,23 +9914,23 @@
     "hon": 6
    },
    "rating_model": "SAM team rating",
-   "off_pts": -3.46,
-   "def_pts": -2.39,
+   "off_pts": -3.4,
+   "def_pts": -2.36,
    "parts": {
-    "Offense": -2.03,
-    "Defense": -2.39,
-    "Special teams": -0.05,
+    "Offense": -1.98,
+    "Defense": -2.36,
+    "Special teams": -0.04,
     "Penalties": -0.09,
     "Quarterback": -1.43
    },
    "buckets": {
-    "o_drop": -2.61,
-    "o_rush": -0.46,
-    "d_drop": -0.36,
+    "o_drop": -2.57,
+    "o_rush": -0.45,
+    "d_drop": -0.34,
     "d_rush": -0.34,
-    "o_st": -0.18,
+    "o_st": -0.15,
     "n_pen": -0.12,
-    "o_int": -0.89,
+    "o_int": -0.88,
     "d_int": 0.41
    },
    "traits": [
@@ -9942,16 +9948,16 @@
    "move": 0,
    "record": "3-9",
    "gp": 12,
-   "rating": -6.98,
-   "score_rating": -6.5,
+   "rating": -6.97,
+   "score_rating": -6.52,
    "margin": -11.8,
    "sos": 2.7,
    "sos_rank": 1,
-   "sow": -1.95,
+   "sow": -1.96,
    "sow_rank": 24,
    "sow_best": {
     "opp": "LAR",
-    "value": 0.77
+    "value": 0.76
    },
    "sow_worst": {
     "opp": "WAS",
@@ -10249,24 +10255,24 @@
     "hon": 4
    },
    "rating_model": "SAM team rating",
-   "off_pts": -4.35,
-   "def_pts": -2.8,
+   "off_pts": -4.31,
+   "def_pts": -2.83,
    "parts": {
-    "Offense": -1.81,
-    "Defense": -2.8,
-    "Special teams": -0.08,
-    "Penalties": 0.25,
+    "Offense": -1.78,
+    "Defense": -2.83,
+    "Special teams": -0.07,
+    "Penalties": 0.24,
     "Quarterback": -2.54
    },
    "buckets": {
     "o_drop": -2.01,
-    "o_rush": -0.2,
-    "d_drop": -1.57,
-    "d_rush": 0.51,
-    "o_st": -0.29,
-    "n_pen": 0.32,
-    "o_int": -0.66,
-    "d_int": -0.98
+    "o_rush": -0.18,
+    "d_drop": -1.59,
+    "d_rush": 0.48,
+    "o_st": -0.25,
+    "n_pen": 0.31,
+    "o_int": -0.64,
+    "d_int": -0.96
    },
    "traits": []
   },
@@ -10274,11 +10280,11 @@
    "team": "Las Vegas Raiders",
    "abbr": "LV",
    "pos": 31,
-   "prev_pos": 32,
-   "move": 1,
+   "prev_pos": 31,
+   "move": 0,
    "record": "5-7",
    "gp": 12,
-   "rating": -7.04,
+   "rating": -7.02,
    "score_rating": -3.82,
    "margin": -4.1,
    "sos": 0.5,
@@ -10291,7 +10297,7 @@
    },
    "sow_worst": {
     "opp": "SEA",
-    "value": -0.5
+    "value": -0.49
    },
    "off_avg": 12.7,
    "def_avg": 20.3,
@@ -10585,24 +10591,24 @@
     "hon": 2
    },
    "rating_model": "SAM team rating",
-   "off_pts": -4.23,
-   "def_pts": -2.75,
+   "off_pts": -4.21,
+   "def_pts": -2.76,
    "parts": {
-    "Offense": -2.35,
-    "Defense": -2.75,
+    "Offense": -2.33,
+    "Defense": -2.76,
     "Special teams": 0.07,
     "Penalties": -0.13,
-    "Quarterback": -1.89
+    "Quarterback": -1.88
    },
    "buckets": {
-    "o_drop": -0.43,
-    "o_rush": -1.72,
-    "d_drop": -2.4,
+    "o_drop": -0.46,
+    "o_rush": -1.71,
+    "d_drop": -2.37,
     "d_rush": -0.63,
-    "o_st": 0.25,
-    "n_pen": -0.17,
-    "o_int": -0.49,
-    "d_int": -0.52
+    "o_st": 0.27,
+    "n_pen": -0.16,
+    "o_int": -0.5,
+    "d_int": -0.51
    },
    "traits": []
   },
@@ -10610,12 +10616,12 @@
    "team": "Miami Dolphins",
    "abbr": "MIA",
    "pos": 32,
-   "prev_pos": 31,
-   "move": -1,
+   "prev_pos": 32,
+   "move": 0,
    "record": "1-10",
    "gp": 11,
-   "rating": -7.55,
-   "score_rating": -5.67,
+   "rating": -7.49,
+   "score_rating": -5.65,
    "margin": -9.5,
    "sos": 1.6,
    "sos_rank": 4,
@@ -10921,24 +10927,24 @@
     "hon": 7
    },
    "rating_model": "SAM team rating",
-   "off_pts": -5.79,
+   "off_pts": -5.72,
    "def_pts": -1.48,
    "parts": {
-    "Offense": -3.2,
+    "Offense": -3.15,
     "Defense": -1.48,
-    "Special teams": -0.0,
+    "Special teams": 0.0,
     "Penalties": -0.29,
-    "Quarterback": -2.59
+    "Quarterback": -2.58
    },
    "buckets": {
-    "o_drop": -3.22,
-    "o_rush": -0.88,
-    "d_drop": -1.58,
-    "d_rush": 0.1,
-    "o_st": -0.01,
+    "o_drop": -3.16,
+    "o_rush": -0.87,
+    "d_drop": -1.55,
+    "d_rush": 0.09,
+    "o_st": 0.01,
     "n_pen": -0.37,
-    "o_int": -0.07,
-    "d_int": 0.25
+    "o_int": -0.08,
+    "d_int": 0.23
    },
    "traits": [
     [
@@ -10950,87 +10956,6 @@
  ],
  "upcoming": [
   {
-   "id": "2026_13_KC_LA",
-   "week": 13,
-   "day": "2026-12-03",
-   "away": "KC",
-   "home": "LAR",
-   "neutral": false,
-   "home_margin": 1.6,
-   "home_win": 0.548,
-   "line": -1.5,
-   "results_margin": 2.0,
-   "lineup_margin": 1.4,
-   "model": "SAM multi-factor",
-   "factors": {
-    "base": 2.029,
-    "off_epa": -0.001,
-    "def_epa": -0.042,
-    "off_pass_epa": 0.0,
-    "def_pass_epa": -0.064,
-    "off_rush_epa": 0.024,
-    "def_rush_epa": -0.001,
-    "off_success": 0.017,
-    "def_success": -0.009,
-    "st": 0.697,
-    "to_margin": -1.0,
-    "new_coach": 0.0,
-    "mid_change": 0.0,
-    "qb538": -0.746,
-    "qb538_level": -2.118,
-    "wepa": -4.404,
-    "wt": 0.656,
-    "wt_early": 0.0,
-    "home": 1.0,
-    "qb": 0.0,
-    "miss_OL": 0.031,
-    "miss_WR": 0.328,
-    "miss_TE": 0.0,
-    "miss_RB": -0.484,
-    "miss_EDGE": 0.0,
-    "miss_DL": -0.07,
-    "miss_LB": 0.0,
-    "miss_CB": 0.169,
-    "miss_S": 0.0,
-    "rest": 1.0,
-    "bye": 0.0,
-    "tz_shift": -2.0,
-    "west_early": 0.0,
-    "wind_x_pass": 0.0
-   },
-   "sam_market": {
-    "margin": -1.1,
-    "win": 0.467,
-    "weight_on_sam": 0.14
-   },
-   "lineup": {
-    "LAR": {
-     "points": -3.0,
-     "qb": 0.0,
-     "injuries": -3.0,
-     "notes": [
-      "Coleman Shelton (OL, Out)",
-      "Steve Avila (OL, missed last game)",
-      "Puka Nacua (WR, missed last game)",
-      "Jaylen Watson (CB, missed last game)",
-      "Davante Adams (WR, missed last game)"
-     ]
-    },
-    "KC": {
-     "points": -2.4,
-     "qb": 0.0,
-     "injuries": -2.4,
-     "notes": [
-      "Trey Smith (G, Out)",
-      "Jaylon Moore (OL, Out)",
-      "Kenneth Walker III (RB, missed last game)",
-      "Jalen Royals (WR, Out)",
-      "L'Jarius Sneed (CB, missed last game)"
-     ]
-    }
-   }
-  },
-  {
    "id": "2026_13_DET_ATL",
    "week": 13,
    "day": "2026-12-06",
@@ -11040,14 +10965,14 @@
    "home_margin": -4.5,
    "home_win": 0.365,
    "line": -5.5,
-   "results_margin": -5.7,
-   "lineup_margin": -5.1,
+   "results_margin": -5.6,
+   "lineup_margin": -5.0,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -5.666,
+    "base": -5.645,
     "off_epa": -0.131,
     "def_epa": -0.039,
-    "off_pass_epa": -0.186,
+    "off_pass_epa": -0.185,
     "def_pass_epa": -0.042,
     "off_rush_epa": -0.011,
     "def_rush_epa": -0.011,
@@ -11057,8 +10982,8 @@
     "to_margin": -1.091,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": 0.299,
-    "qb538_level": -4.166,
+    "qb538": 0.297,
+    "qb538_level": -4.17,
     "wepa": -5.8,
     "wt": -1.73,
     "wt_early": -0.0,
@@ -11124,7 +11049,7 @@
    "lineup_margin": -0.3,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -1.904,
+    "base": -1.903,
     "off_epa": -0.028,
     "def_epa": 0.018,
     "off_pass_epa": -0.036,
@@ -11137,8 +11062,8 @@
     "to_margin": -1.455,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 0.272,
-    "qb538_level": -0.028,
+    "qb538": 0.271,
+    "qb538_level": -0.027,
     "wepa": -4.038,
     "wt": 0.455,
     "wt_early": 0.0,
@@ -11205,7 +11130,7 @@
    "lineup_margin": -6.3,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -5.272,
+    "base": -5.271,
     "off_epa": -0.185,
     "def_epa": -0.05,
     "off_pass_epa": -0.207,
@@ -11218,8 +11143,8 @@
     "to_margin": -0.636,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -5.047,
-    "qb538_level": -12.346,
+    "qb538": -5.056,
+    "qb538_level": -12.359,
     "wepa": -5.808,
     "wt": -2.66,
     "wt_early": -0.0,
@@ -11274,17 +11199,17 @@
    "away": "GB",
    "home": "NO",
    "neutral": false,
-   "home_margin": -0.8,
+   "home_margin": -0.7,
    "home_win": 0.477,
    "line": -5.5,
    "results_margin": -2.6,
    "lineup_margin": -1.6,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -2.576,
+    "base": -2.555,
     "off_epa": -0.074,
     "def_epa": 0.047,
-    "off_pass_epa": -0.115,
+    "off_pass_epa": -0.114,
     "def_pass_epa": 0.055,
     "off_rush_epa": -0.02,
     "def_rush_epa": -0.0,
@@ -11294,8 +11219,8 @@
     "to_margin": -0.909,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": -0.652,
-    "qb538_level": -1.875,
+    "qb538": -0.654,
+    "qb538_level": -1.879,
     "wepa": -3.071,
     "wt": -1.124,
     "wt_early": -0.0,
@@ -11362,11 +11287,11 @@
    "lineup_margin": -8.1,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -5.062,
+    "base": -5.07,
     "off_epa": -0.168,
     "def_epa": 0.013,
     "off_pass_epa": -0.19,
-    "def_pass_epa": -0.019,
+    "def_pass_epa": -0.018,
     "off_rush_epa": -0.071,
     "def_rush_epa": 0.06,
     "off_success": -0.101,
@@ -11376,7 +11301,7 @@
     "new_coach": 1.0,
     "mid_change": 0.0,
     "qb538": -0.853,
-    "qb538_level": -7.066,
+    "qb538_level": -7.067,
     "wepa": -4.985,
     "wt": -1.172,
     "wt_early": -0.0,
@@ -11435,14 +11360,14 @@
    "home": "TB",
    "neutral": false,
    "home_margin": 7.6,
-   "home_win": 0.72,
+   "home_win": 0.719,
    "line": 6.0,
    "results_margin": 7.6,
    "lineup_margin": 10.5,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 7.649,
-    "off_epa": 0.07,
+    "base": 7.646,
+    "off_epa": 0.069,
     "def_epa": -0.083,
     "off_pass_epa": 0.044,
     "def_pass_epa": -0.07,
@@ -11454,8 +11379,8 @@
     "to_margin": 0.818,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 0.104,
-    "qb538_level": 0.654,
+    "qb538": 0.103,
+    "qb538_level": 0.647,
     "wepa": 3.11,
     "wt": -0.667,
     "wt_early": -0.0,
@@ -11519,21 +11444,21 @@
    "lineup_margin": -4.9,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -4.004,
-    "off_epa": -0.026,
-    "def_epa": 0.096,
-    "off_pass_epa": -0.059,
+    "base": -3.975,
+    "off_epa": -0.025,
+    "def_epa": 0.095,
+    "off_pass_epa": -0.058,
     "def_pass_epa": 0.129,
     "off_rush_epa": 0.012,
     "def_rush_epa": 0.017,
     "off_success": 0.007,
-    "def_success": 0.032,
+    "def_success": 0.031,
     "st": -0.552,
     "to_margin": -1.273,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -0.935,
-    "qb538_level": -1.416,
+    "qb538": -0.93,
+    "qb538_level": -1.412,
     "wepa": -4.133,
     "wt": -0.54,
     "wt_early": -0.0,
@@ -11599,21 +11524,21 @@
    "lineup_margin": -2.4,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -1.736,
+    "base": -1.731,
     "off_epa": 0.032,
     "def_epa": 0.041,
     "off_pass_epa": 0.01,
-    "def_pass_epa": 0.088,
+    "def_pass_epa": 0.087,
     "off_rush_epa": 0.034,
     "def_rush_epa": -0.012,
-    "off_success": 0.054,
-    "def_success": 0.018,
+    "off_success": 0.055,
+    "def_success": 0.019,
     "st": -1.151,
     "to_margin": -0.03,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -13.933,
-    "qb538_level": -14.555,
+    "qb538": -13.928,
+    "qb538_level": -14.552,
     "wepa": -2.851,
     "wt": -3.739,
     "wt_early": -0.0,
@@ -11682,9 +11607,9 @@
    "lineup_margin": 11.7,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 9.786,
+    "base": 9.782,
     "off_epa": 0.085,
-    "def_epa": -0.087,
+    "def_epa": -0.086,
     "off_pass_epa": 0.089,
     "def_pass_epa": -0.13,
     "off_rush_epa": 0.034,
@@ -11695,8 +11620,8 @@
     "to_margin": 0.636,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": 0.707,
-    "qb538_level": 3.923,
+    "qb538": 0.7,
+    "qb538_level": 3.922,
     "wepa": 6.04,
     "wt": 3.263,
     "wt_early": 0.0,
@@ -11757,15 +11682,15 @@
    "home": "MIN",
    "neutral": false,
    "home_margin": 3.6,
-   "home_win": 0.608,
+   "home_win": 0.609,
    "line": 7.0,
    "results_margin": 5.9,
    "lineup_margin": 6.3,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 5.898,
+    "base": 5.899,
     "off_epa": -0.097,
-    "def_epa": -0.125,
+    "def_epa": -0.126,
     "off_pass_epa": -0.094,
     "def_pass_epa": -0.158,
     "off_rush_epa": -0.067,
@@ -11776,8 +11701,8 @@
     "to_margin": 0.0,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 3.631,
-    "qb538_level": 0.23,
+    "qb538": 3.633,
+    "qb538_level": 0.231,
     "wepa": 2.797,
     "wt": 0.63,
     "wt_early": 0.0,
@@ -11838,8 +11763,8 @@
    "away": "BUF",
    "home": "NE",
    "neutral": false,
-   "home_margin": -5.5,
-   "home_win": 0.335,
+   "home_margin": -5.6,
+   "home_win": 0.334,
    "line": -8.5,
    "results_margin": -3.0,
    "lineup_margin": -7.1,
@@ -11847,19 +11772,19 @@
    "factors": {
     "base": -3.047,
     "off_epa": -0.028,
-    "def_epa": 0.043,
+    "def_epa": 0.042,
     "off_pass_epa": 0.026,
     "def_pass_epa": 0.102,
     "off_rush_epa": -0.095,
     "def_rush_epa": -0.069,
     "off_success": -0.006,
-    "def_success": 0.004,
+    "def_success": 0.003,
     "st": -1.922,
     "to_margin": -0.636,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": -6.841,
-    "qb538_level": -7.758,
+    "qb538": -6.94,
+    "qb538_level": -7.857,
     "wepa": -5.345,
     "wt": -0.083,
     "wt_early": -0.0,
@@ -11917,14 +11842,14 @@
    "away": "HOU",
    "home": "PIT",
    "neutral": false,
-   "home_margin": 1.7,
-   "home_win": 0.551,
+   "home_margin": 1.6,
+   "home_win": 0.549,
    "line": -2.5,
    "results_margin": 1.0,
    "lineup_margin": 2.2,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 0.952,
+    "base": 0.953,
     "off_epa": -0.035,
     "def_epa": -0.011,
     "off_pass_epa": -0.119,
@@ -11937,8 +11862,8 @@
     "to_margin": 0.182,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": 0.35,
-    "qb538_level": -2.339,
+    "qb538": 0.159,
+    "qb538_level": -2.505,
     "wepa": -2.151,
     "wt": -0.671,
     "wt_early": -0.0,
@@ -12001,15 +11926,15 @@
    "home_margin": 3.0,
    "home_win": 0.592,
    "line": 6.5,
-   "results_margin": 6.8,
-   "lineup_margin": 8.3,
+   "results_margin": 6.9,
+   "lineup_margin": 8.4,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 6.837,
+    "base": 6.864,
     "off_epa": -0.103,
-    "def_epa": -0.242,
+    "def_epa": -0.243,
     "off_pass_epa": -0.067,
-    "def_pass_epa": -0.264,
+    "def_pass_epa": -0.265,
     "off_rush_epa": -0.1,
     "def_rush_epa": -0.144,
     "off_success": -0.043,
@@ -12019,7 +11944,7 @@
     "new_coach": 0.0,
     "mid_change": 0.0,
     "qb538": -0.781,
-    "qb538_level": -5.611,
+    "qb538_level": -5.612,
     "wepa": 3.831,
     "wt": 0.585,
     "wt_early": 0.0,
@@ -12068,10 +11993,1210 @@
      ]
     }
    }
+  },
+  {
+   "id": "2026_14_MIN_NE",
+   "week": 14,
+   "day": "2026-12-10",
+   "away": "MIN",
+   "home": "NE",
+   "neutral": false,
+   "home_margin": -0.5,
+   "home_win": 0.486,
+   "line": -6.0,
+   "results_margin": 1.0,
+   "lineup_margin": -1.5,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 1.027,
+    "off_epa": 0.12,
+    "def_epa": 0.097,
+    "off_pass_epa": 0.188,
+    "def_pass_epa": 0.153,
+    "off_rush_epa": 0.012,
+    "def_rush_epa": -0.005,
+    "off_success": 0.047,
+    "def_success": 0.034,
+    "st": -1.38,
+    "to_margin": -1.545,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": -10.666,
+    "qb538_level": -5.835,
+    "wepa": -1.473,
+    "wt": 1.019,
+    "wt_early": 0.0,
+    "home": 1.0,
+    "qb": -13.233,
+    "miss_OL": -0.418,
+    "miss_WR": -0.031,
+    "miss_TE": -0.136,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.0,
+    "miss_LB": -0.697,
+    "miss_CB": -0.257,
+    "miss_S": -0.442,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": 1.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": -5.2,
+    "win": 0.343,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "NE": {
+     "points": -5.1,
+     "qb": -3.4,
+     "injuries": -1.6,
+     "notes": [
+      "Tommy DeVito starting instead of the usual QB (-3.4)",
+      "Carlton Davis (CB, missed last game)",
+      "Romeo Doubs (WR, missed last game)",
+      "Walter Rouse (OL, missed last game)",
+      "A.J. Brown (WR, missed last game)",
+      "Greg Van Roten (OL, missed last game)"
+     ]
+    },
+    "MIN": {
+     "points": -2.6,
+     "qb": 0.8,
+     "injuries": -3.4,
+     "notes": [
+      "Kirk Cousins starting instead of the usual QB (+0.8)",
+      "Blake Cashman (LB, missed last game)",
+      "Christian Darrisaw (T, missed last game)",
+      "Isaiah Rodgers (CB, missed last game)",
+      "Jordan Addison (WR, missed last game)",
+      "Theo Jackson (S, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_TB_BAL",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "TB",
+   "home": "BAL",
+   "neutral": false,
+   "home_margin": 1.7,
+   "home_win": 0.551,
+   "line": 1.5,
+   "results_margin": -0.4,
+   "lineup_margin": -1.1,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": -0.41,
+    "off_epa": 0.057,
+    "def_epa": 0.068,
+    "off_pass_epa": 0.098,
+    "def_pass_epa": 0.09,
+    "off_rush_epa": -0.006,
+    "def_rush_epa": 0.003,
+    "off_success": 0.029,
+    "def_success": 0.012,
+    "st": -1.449,
+    "to_margin": -0.598,
+    "new_coach": 1.0,
+    "mid_change": 0.0,
+    "qb538": -0.827,
+    "qb538_level": 1.251,
+    "wepa": -0.659,
+    "wt": 1.649,
+    "wt_early": 0.0,
+    "home": 1.0,
+    "qb": -0.217,
+    "miss_OL": 0.861,
+    "miss_WR": 0.0,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.421,
+    "miss_LB": 0.325,
+    "miss_CB": -0.179,
+    "miss_S": -0.07,
+    "rest": 7.0,
+    "bye": 1.0,
+    "tz_shift": 0.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 1.5,
+    "win": 0.547,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "BAL": {
+     "points": -1.0,
+     "qb": -0.1,
+     "injuries": -0.9,
+     "notes": [
+      "Olaivavega Ioane (G, missed last game)",
+      "Nnamdi Madubuike (DL, missed last game)",
+      "Jaylinn Hawkins (S, missed last game)",
+      "Tavius Robinson (LB, missed last game)",
+      "Jovaughn Gwyn (OL, missed last game)"
+     ]
+    },
+    "TB": {
+     "points": -0.3,
+     "qb": 0.0,
+     "injuries": -0.3,
+     "notes": [
+      "Antoine Winfield Jr. (S, missed last game)",
+      "Benjamin Morrison (CB, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_NO_CAR",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "NO",
+   "home": "CAR",
+   "neutral": false,
+   "home_margin": 2.0,
+   "home_win": 0.562,
+   "line": 6.5,
+   "results_margin": 4.6,
+   "lineup_margin": 2.5,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 4.621,
+    "off_epa": 0.089,
+    "def_epa": 0.034,
+    "off_pass_epa": 0.041,
+    "def_pass_epa": 0.018,
+    "off_rush_epa": 0.12,
+    "def_rush_epa": 0.038,
+    "off_success": 0.009,
+    "def_success": 0.003,
+    "st": 1.636,
+    "to_margin": 1.455,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": 0.78,
+    "qb538_level": 0.256,
+    "wepa": 1.769,
+    "wt": -0.08,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": 0.0,
+    "miss_OL": -1.256,
+    "miss_WR": 0.0,
+    "miss_TE": -0.502,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": -0.317,
+    "miss_LB": 0.965,
+    "miss_CB": 0.881,
+    "miss_S": -0.662,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": 1.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 5.9,
+    "win": 0.675,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "CAR": {
+     "points": -3.0,
+     "qb": 0.0,
+     "injuries": -3.0,
+     "notes": [
+      "Bobby Okereke (LB, missed last game)",
+      "Patrick Jones II (LB, missed last game)",
+      "Akayleb Evans (CB, missed last game)",
+      "Marco Wilson (CB, missed last game)",
+      "Jaycee Horn (CB, missed last game)"
+     ]
+    },
+    "NO": {
+     "points": -0.9,
+     "qb": 0.0,
+     "injuries": -0.9,
+     "notes": [
+      "Justin Reid (S, missed last game)",
+      "Taliese Fuaga (T, missed last game)",
+      "Juwan Johnson (TE, missed last game)",
+      "Asim Richards (OL, missed last game)",
+      "Nathan Shepherd (DL, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_KC_CIN",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "KC",
+   "home": "CIN",
+   "neutral": false,
+   "home_margin": 1.0,
+   "home_win": 0.53,
+   "line": -1.5,
+   "results_margin": -0.0,
+   "lineup_margin": 0.2,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": -0.002,
+    "off_epa": 0.012,
+    "def_epa": 0.068,
+    "off_pass_epa": 0.021,
+    "def_pass_epa": 0.064,
+    "off_rush_epa": -0.017,
+    "def_rush_epa": 0.062,
+    "off_success": 0.006,
+    "def_success": 0.032,
+    "st": 2.853,
+    "to_margin": -0.212,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": -0.308,
+    "qb538_level": 2.484,
+    "wepa": -1.297,
+    "wt": 0.0,
+    "wt_early": 0.0,
+    "home": 1.0,
+    "qb": 0.0,
+    "miss_OL": -0.799,
+    "miss_WR": 0.479,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.0,
+    "miss_LB": 0.0,
+    "miss_CB": -0.136,
+    "miss_S": 0.0,
+    "rest": -3.0,
+    "bye": 0.0,
+    "tz_shift": 1.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": -1.2,
+    "win": 0.464,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "CIN": {
+     "points": -1.6,
+     "qb": 0.0,
+     "injuries": -1.6,
+     "notes": [
+      "Dalton Risner (G, missed last game)",
+      "Tee Higgins (WR, missed last game)",
+      "Jalen Davis (CB, missed last game)"
+     ]
+    },
+    "KC": {
+     "points": -1.8,
+     "qb": 0.0,
+     "injuries": -1.8,
+     "notes": [
+      "Trey Smith (G, missed last game)",
+      "Jaylon Moore (OL, missed last game)",
+      "Joshua Ezeudu (OL, missed last game)",
+      "L'Jarius Sneed (CB, missed last game)",
+      "Tyquan Thornton (WR, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_ATL_CLE",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "ATL",
+   "home": "CLE",
+   "neutral": false,
+   "home_margin": -2.0,
+   "home_win": 0.438,
+   "line": 1.5,
+   "results_margin": 1.9,
+   "lineup_margin": 1.2,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 1.888,
+    "off_epa": -0.032,
+    "def_epa": -0.02,
+    "off_pass_epa": 0.003,
+    "def_pass_epa": -0.029,
+    "off_rush_epa": -0.081,
+    "def_rush_epa": -0.005,
+    "off_success": -0.036,
+    "def_success": -0.024,
+    "st": 1.35,
+    "to_margin": 0.727,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": -4.997,
+    "qb538_level": -4.922,
+    "wepa": -0.128,
+    "wt": -1.001,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": -5.017,
+    "miss_OL": -1.555,
+    "miss_WR": 0.162,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.0,
+    "miss_LB": 0.0,
+    "miss_CB": 0.0,
+    "miss_S": -0.713,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": 0.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 1.0,
+    "win": 0.531,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "CLE": {
+     "points": -2.6,
+     "qb": -1.6,
+     "injuries": -1.0,
+     "notes": [
+      "Shedeur Sanders starting instead of the usual QB (-1.6)",
+      "Denzel Boston (WR, missed last game)"
+     ]
+    },
+    "ATL": {
+     "points": -1.9,
+     "qb": 0.0,
+     "injuries": -1.9,
+     "notes": [
+      "Matthew Bergeron (OL, missed last game)",
+      "Ryan Neuzil (OL, missed last game)",
+      "Jessie Bates III (S, missed last game)",
+      "Jahan Dotson (WR, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_TEN_DET",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "TEN",
+   "home": "DET",
+   "neutral": false,
+   "home_margin": 9.9,
+   "home_win": 0.777,
+   "line": 12.5,
+   "results_margin": 13.7,
+   "lineup_margin": 13.4,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 13.677,
+    "off_epa": 0.129,
+    "def_epa": -0.069,
+    "off_pass_epa": 0.156,
+    "def_pass_epa": -0.113,
+    "off_rush_epa": 0.054,
+    "def_rush_epa": -0.014,
+    "off_success": 0.046,
+    "def_success": -0.042,
+    "st": 0.78,
+    "to_margin": 0.364,
+    "new_coach": -1.0,
+    "mid_change": 0.0,
+    "qb538": 0.33,
+    "qb538_level": 2.661,
+    "wepa": 9.324,
+    "wt": 2.238,
+    "wt_early": 0.0,
+    "home": 1.0,
+    "qb": 0.0,
+    "miss_OL": -0.542,
+    "miss_WR": -0.481,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 1.029,
+    "miss_DL": -0.497,
+    "miss_LB": 0.554,
+    "miss_CB": -0.655,
+    "miss_S": 0.368,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": 1.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 12.1,
+    "win": 0.826,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "DET": {
+     "points": -2.5,
+     "qb": 0.0,
+     "injuries": -2.5,
+     "notes": [
+      "Chuck Clark (S, missed last game)",
+      "Aidan Hutchinson (DE, missed last game)",
+      "Jack Campbell (LB, missed last game)",
+      "D.J. Wonnum (DE, missed last game)",
+      "Ben Bartch (OL, missed last game)"
+     ]
+    },
+    "TEN": {
+     "points": -2.2,
+     "qb": 0.0,
+     "injuries": -2.2,
+     "notes": [
+      "Cordale Flott (CB, missed last game)",
+      "Peter Skoronski (G, missed last game)",
+      "Amani Hooker (S, missed last game)",
+      "Jeffery Simmons (DT, missed last game)",
+      "Wan'Dale Robinson (WR, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_CHI_MIA",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "CHI",
+   "home": "MIA",
+   "neutral": false,
+   "home_margin": -10.6,
+   "home_win": 0.209,
+   "line": -15.5,
+   "results_margin": -7.2,
+   "lineup_margin": -9.7,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": -7.217,
+    "off_epa": -0.142,
+    "def_epa": 0.076,
+    "off_pass_epa": -0.161,
+    "def_pass_epa": 0.144,
+    "off_rush_epa": -0.062,
+    "def_rush_epa": -0.026,
+    "off_success": -0.096,
+    "def_success": 0.041,
+    "st": -2.944,
+    "to_margin": 0.545,
+    "new_coach": 1.0,
+    "mid_change": 0.0,
+    "qb538": -1.058,
+    "qb538_level": -6.388,
+    "wepa": -6.678,
+    "wt": -3.217,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": -6.369,
+    "miss_OL": -0.16,
+    "miss_WR": 0.0,
+    "miss_TE": -0.352,
+    "miss_RB": 0.137,
+    "miss_EDGE": 0.0,
+    "miss_DL": 1.105,
+    "miss_LB": 0.0,
+    "miss_CB": 0.572,
+    "miss_S": -0.907,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": 1.0,
+    "west_early": 0.0,
+    "wind_x_pass": -0.0
+   },
+   "sam_market": {
+    "margin": -14.8,
+    "win": 0.126,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "MIA": {
+     "points": -2.6,
+     "qb": -2.1,
+     "injuries": -0.5,
+     "notes": [
+      "Kyle McCord starting instead of the usual QB (-2.1)",
+      "Julius Brents (CB, missed last game)",
+      "Zach Sieler (DL, missed last game)",
+      "Jordan Phillips (DL, missed last game)",
+      "Zeek Biggers (DL, missed last game)",
+      "De'Von Achane (RB, missed last game)"
+     ]
+    },
+    "CHI": {
+     "points": -0.1,
+     "qb": 0.0,
+     "injuries": -0.1,
+     "notes": [
+      "Tyrique Stevenson (DB, missed last game)",
+      "Cole Kmet (TE, missed last game)",
+      "Dayo Odeyingbo (DL, missed last game)",
+      "Xavier Woods (DB, missed last game)",
+      "Kyler Gordon (DB, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_DEN_NYJ",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "DEN",
+   "home": "NYJ",
+   "neutral": false,
+   "home_margin": -1.1,
+   "home_win": 0.465,
+   "line": -3.5,
+   "results_margin": -4.8,
+   "lineup_margin": -4.7,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": -4.839,
+    "off_epa": -0.027,
+    "def_epa": 0.093,
+    "off_pass_epa": -0.031,
+    "def_pass_epa": 0.152,
+    "off_rush_epa": -0.032,
+    "def_rush_epa": 0.013,
+    "off_success": 0.035,
+    "def_success": 0.067,
+    "st": 0.828,
+    "to_margin": -0.288,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": 0.778,
+    "qb538_level": -0.644,
+    "wepa": -5.608,
+    "wt": -2.203,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": 0.0,
+    "miss_OL": 0.393,
+    "miss_WR": 0.239,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": -0.341,
+    "miss_LB": -0.286,
+    "miss_CB": -0.234,
+    "miss_S": 0.044,
+    "rest": 7.0,
+    "bye": 1.0,
+    "tz_shift": 2.0,
+    "west_early": 1.0,
+    "wind_x_pass": -0.0
+   },
+   "sam_market": {
+    "margin": -3.2,
+    "win": 0.403,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "NYJ": {
+     "points": -0.6,
+     "qb": 0.0,
+     "injuries": -0.6,
+     "notes": [
+      "Jordan Meredith (OL, missed last game)",
+      "Jarvis Brownlee (DB, missed last game)",
+      "Omar Cooper (WR, missed last game)"
+     ]
+    },
+    "DEN": {
+     "points": -0.7,
+     "qb": 0.0,
+     "injuries": -0.7,
+     "notes": [
+      "Eyioma Uwazurike (DL, missed last game)",
+      "Jonah Elliss (LB, missed last game)",
+      "Taylor Rapp (S, missed last game)",
+      "Kris Abrams-Draine (CB, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_IND_PHI",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "IND",
+   "home": "PHI",
+   "neutral": false,
+   "home_margin": 3.8,
+   "home_win": 0.615,
+   "line": 3.5,
+   "results_margin": 3.1,
+   "lineup_margin": 4.9,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 3.13,
+    "off_epa": -0.016,
+    "def_epa": -0.047,
+    "off_pass_epa": 0.038,
+    "def_pass_epa": -0.033,
+    "off_rush_epa": -0.09,
+    "def_rush_epa": -0.064,
+    "off_success": -0.049,
+    "def_success": -0.023,
+    "st": 0.469,
+    "to_margin": 0.364,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": 2.734,
+    "qb538_level": 3.508,
+    "wepa": 0.331,
+    "wt": 1.533,
+    "wt_early": 0.0,
+    "home": 1.0,
+    "qb": -0.526,
+    "miss_OL": -0.411,
+    "miss_WR": -0.5,
+    "miss_TE": 0.0,
+    "miss_RB": 0.193,
+    "miss_EDGE": 0.0,
+    "miss_DL": -0.049,
+    "miss_LB": 0.055,
+    "miss_CB": -0.654,
+    "miss_S": 0.0,
+    "rest": -7.0,
+    "bye": -1.0,
+    "tz_shift": 0.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 3.5,
+    "win": 0.608,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "PHI": {
+     "points": -3.0,
+     "qb": -1.2,
+     "injuries": -1.8,
+     "notes": [
+      "Joe Milton III starting instead of the usual QB (-1.2)",
+      "Zack Baun (LB, missed last game)",
+      "Dontayvion Wicks (WR, missed last game)",
+      "Jordan Davis (DT, missed last game)",
+      "Cam Jurgens (C, missed last game)",
+      "Lane Johnson (T, missed last game)"
+     ]
+    },
+    "IND": {
+     "points": -4.8,
+     "qb": -1.0,
+     "injuries": -3.7,
+     "notes": [
+      "Anthony Richardson Sr. starting instead of the usual QB (-1.0)",
+      "Charvarius Ward (CB, missed last game)",
+      "Jalen Travis (T, missed last game)",
+      "Akeem Davis-Gaither (LB, missed last game)",
+      "Josh Downs (WR, missed last game)",
+      "Quenton Nelson (G, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_HOU_WAS",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "HOU",
+   "home": "WAS",
+   "neutral": false,
+   "home_margin": 0.9,
+   "home_win": 0.529,
+   "line": -2.5,
+   "results_margin": -2.2,
+   "lineup_margin": -0.4,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": -2.184,
+    "off_epa": -0.038,
+    "def_epa": 0.031,
+    "off_pass_epa": -0.067,
+    "def_pass_epa": 0.043,
+    "off_rush_epa": 0.029,
+    "def_rush_epa": 0.04,
+    "off_success": 0.004,
+    "def_success": 0.055,
+    "st": 0.121,
+    "to_margin": 0.727,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": 0.622,
+    "qb538_level": -0.701,
+    "wepa": -4.46,
+    "wt": -1.211,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": 0.0,
+    "miss_OL": -1.467,
+    "miss_WR": -0.192,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": -0.495,
+    "miss_DL": 0.658,
+    "miss_LB": -0.536,
+    "miss_CB": 0.725,
+    "miss_S": -0.257,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": 1.0,
+    "west_early": 0.0,
+    "wind_x_pass": -0.0
+   },
+   "sam_market": {
+    "margin": -2.0,
+    "win": 0.438,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "WAS": {
+     "points": -1.3,
+     "qb": 0.0,
+     "injuries": -1.3,
+     "notes": [
+      "Amik Robertson (CB, missed last game)",
+      "Daron Payne (DT, missed last game)",
+      "Javon Kinlaw (DT, missed last game)",
+      "Terry McLaurin (WR, missed last game)"
+     ]
+    },
+    "HOU": {
+     "points": -3.1,
+     "qb": 0.0,
+     "injuries": -3.1,
+     "notes": [
+      "Trent Brown (T, missed last game)",
+      "Keylan Rutledge (C, missed last game)",
+      "Azeez Al-Shaair (LB, missed last game)",
+      "Danielle Hunter (DE, missed last game)",
+      "Kayshon Boutte (WR, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_LAC_LV",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "LAC",
+   "home": "LV",
+   "neutral": false,
+   "home_margin": 3.7,
+   "home_win": 0.613,
+   "line": 3.0,
+   "results_margin": 3.9,
+   "lineup_margin": 5.5,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 3.871,
+    "off_epa": 0.094,
+    "def_epa": 0.058,
+    "off_pass_epa": 0.127,
+    "def_pass_epa": 0.104,
+    "off_rush_epa": -0.03,
+    "def_rush_epa": -0.01,
+    "off_success": 0.027,
+    "def_success": 0.043,
+    "st": 1.563,
+    "to_margin": 0.97,
+    "new_coach": 1.0,
+    "mid_change": 0.0,
+    "qb538": -2.882,
+    "qb538_level": -0.584,
+    "wepa": 3.78,
+    "wt": -1.792,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": -4.277,
+    "miss_OL": -0.117,
+    "miss_WR": 0.0,
+    "miss_TE": 0.464,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.414,
+    "miss_LB": -1.078,
+    "miss_CB": -0.698,
+    "miss_S": -0.232,
+    "rest": 7.0,
+    "bye": 1.0,
+    "tz_shift": 0.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 3.1,
+    "win": 0.595,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "LV": {
+     "points": -1.6,
+     "qb": -1.4,
+     "injuries": -0.2,
+     "notes": [
+      "Fernando Mendoza starting instead of the usual QB (-1.4)",
+      "Brock Bowers (TE, missed last game)",
+      "Adam Butler (DT, missed last game)",
+      "Jackson Powers-Johnson (G, missed last game)",
+      "Caleb Rogers (G, missed last game)"
+     ]
+    },
+    "LAC": {
+     "points": -3.2,
+     "qb": 0.0,
+     "injuries": -3.2,
+     "notes": [
+      "Tarheeb Still (CB, missed last game)",
+      "Daiyan Henley (LB, missed last game)",
+      "Akheem Mesidor (LB, missed last game)",
+      "Rashawn Slater (T, missed last game)",
+      "Derwin James (S, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_NYG_SEA",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "NYG",
+   "home": "SEA",
+   "neutral": false,
+   "home_margin": 8.8,
+   "home_win": 0.75,
+   "line": 7.0,
+   "results_margin": 7.2,
+   "lineup_margin": 10.5,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 7.173,
+    "off_epa": -0.001,
+    "def_epa": -0.117,
+    "off_pass_epa": 0.035,
+    "def_pass_epa": -0.098,
+    "off_rush_epa": -0.033,
+    "def_rush_epa": -0.126,
+    "off_success": 0.024,
+    "def_success": -0.064,
+    "st": 1.106,
+    "to_margin": -0.818,
+    "new_coach": -1.0,
+    "mid_change": 0.0,
+    "qb538": 0.109,
+    "qb538_level": 0.444,
+    "wepa": 3.88,
+    "wt": 1.664,
+    "wt_early": 0.0,
+    "home": 1.0,
+    "qb": 2.131,
+    "miss_OL": 0.63,
+    "miss_WR": 0.0,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": -0.62,
+    "miss_LB": -0.65,
+    "miss_CB": -1.388,
+    "miss_S": -0.184,
+    "rest": -1.0,
+    "bye": 0.0,
+    "tz_shift": -3.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 7.3,
+    "win": 0.713,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "SEA": {
+     "points": -0.7,
+     "qb": 0.0,
+     "injuries": -0.7,
+     "notes": [
+      "Abraham Lucas (T, missed last game)",
+      "Christian Haynes (G, missed last game)",
+      "AJ Finley (S, missed last game)"
+     ]
+    },
+    "NYG": {
+     "points": -4.0,
+     "qb": -0.7,
+     "injuries": -3.3,
+     "notes": [
+      "J.J. McCarthy starting instead of the usual QB (-0.7)",
+      "Greg Newsome II (CB, missed last game)",
+      "Andru Phillips (CB, missed last game)",
+      "Tremaine Edmunds (LB, missed last game)",
+      "Shelby Harris (DL, missed last game)",
+      "Jason Pinnock (S, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_LA_SF",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "LAR",
+   "home": "SF",
+   "neutral": false,
+   "home_margin": 4.8,
+   "home_win": 0.643,
+   "line": 3.5,
+   "results_margin": 3.5,
+   "lineup_margin": 4.8,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 3.489,
+    "off_epa": 0.087,
+    "def_epa": 0.05,
+    "off_pass_epa": 0.128,
+    "def_pass_epa": 0.056,
+    "off_rush_epa": -0.017,
+    "def_rush_epa": 0.032,
+    "off_success": 0.025,
+    "def_success": 0.024,
+    "st": 1.604,
+    "to_margin": 0.644,
+    "new_coach": 0.0,
+    "mid_change": 0.0,
+    "qb538": 0.23,
+    "qb538_level": 3.642,
+    "wepa": 4.713,
+    "wt": -1.076,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": 0.0,
+    "miss_OL": -0.033,
+    "miss_WR": -0.42,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.0,
+    "miss_LB": 0.0,
+    "miss_CB": -0.441,
+    "miss_S": 0.0,
+    "rest": -3.0,
+    "bye": 0.0,
+    "tz_shift": 0.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 3.7,
+    "win": 0.612,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "SF": {
+     "points": -1.0,
+     "qb": 0.0,
+     "injuries": -1.0,
+     "notes": [
+      "Colton McKivitz (OL, missed last game)",
+      "Jordan Watkins (WR, missed last game)"
+     ]
+    },
+    "LAR": {
+     "points": -2.3,
+     "qb": 0.0,
+     "injuries": -2.3,
+     "notes": [
+      "Coleman Shelton (OL, missed last game)",
+      "Puka Nacua (WR, missed last game)",
+      "Jaylen Watson (CB, missed last game)",
+      "Davante Adams (WR, missed last game)",
+      "Bill Murray (OL, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_BUF_GB",
+   "week": 14,
+   "day": "2026-12-13",
+   "away": "BUF",
+   "home": "GB",
+   "neutral": false,
+   "home_margin": -3.0,
+   "home_win": 0.409,
+   "line": -3.0,
+   "results_margin": -4.0,
+   "lineup_margin": -4.9,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": -4.039,
+    "off_epa": -0.066,
+    "def_epa": -0.01,
+    "off_pass_epa": 0.005,
+    "def_pass_epa": 0.034,
+    "off_rush_epa": -0.141,
+    "def_rush_epa": -0.058,
+    "off_success": -0.039,
+    "def_success": 0.001,
+    "st": -3.147,
+    "to_margin": 0.364,
+    "new_coach": -1.0,
+    "mid_change": 0.0,
+    "qb538": -0.033,
+    "qb538_level": -0.63,
+    "wepa": -5.366,
+    "wt": -0.528,
+    "wt_early": -0.0,
+    "home": 1.0,
+    "qb": 0.0,
+    "miss_OL": 1.177,
+    "miss_WR": 0.0,
+    "miss_TE": 0.0,
+    "miss_RB": 0.0,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.0,
+    "miss_LB": 0.755,
+    "miss_CB": -0.56,
+    "miss_S": -0.439,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": -1.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": -3.0,
+    "win": 0.408,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "GB": {
+     "points": -1.9,
+     "qb": 0.0,
+     "injuries": -1.9,
+     "notes": [
+      "Zaire Franklin (LB, missed last game)",
+      "Travis Glover (G, missed last game)",
+      "John Williams (G, missed last game)",
+      "Edgerrin Cooper (LB, missed last game)",
+      "Jacob Monk (C, missed last game)"
+     ]
+    },
+    "BUF": {
+     "points": -1.0,
+     "qb": 0.0,
+     "injuries": -1.0,
+     "notes": [
+      "Christian Benford (CB, missed last game)",
+      "C.J. Gardner-Johnson (S, missed last game)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026_14_PIT_JAX",
+   "week": 14,
+   "day": "2026-12-14",
+   "away": "PIT",
+   "home": "JAX",
+   "neutral": false,
+   "home_margin": 6.7,
+   "home_win": 0.696,
+   "line": 7.0,
+   "results_margin": 7.9,
+   "lineup_margin": 8.1,
+   "model": "SAM multi-factor",
+   "factors": {
+    "base": 7.93,
+    "off_epa": 0.099,
+    "def_epa": -0.023,
+    "off_pass_epa": 0.16,
+    "def_pass_epa": -0.017,
+    "off_rush_epa": -0.027,
+    "def_rush_epa": -0.03,
+    "off_success": 0.051,
+    "def_success": 0.003,
+    "st": 1.684,
+    "to_margin": 0.182,
+    "new_coach": -1.0,
+    "mid_change": 0.0,
+    "qb538": -0.078,
+    "qb538_level": 2.625,
+    "wepa": 5.991,
+    "wt": 0.106,
+    "wt_early": 0.0,
+    "home": 1.0,
+    "qb": 1.914,
+    "miss_OL": 0.202,
+    "miss_WR": 0.615,
+    "miss_TE": 0.0,
+    "miss_RB": 0.435,
+    "miss_EDGE": 0.0,
+    "miss_DL": 0.0,
+    "miss_LB": -0.491,
+    "miss_CB": 0.0,
+    "miss_S": 0.151,
+    "rest": 0.0,
+    "bye": 0.0,
+    "tz_shift": 0.0,
+    "west_early": 0.0,
+    "wind_x_pass": 0.0
+   },
+   "sam_market": {
+    "margin": 7.0,
+    "win": 0.705,
+    "weight_on_sam": 0.14
+   },
+   "lineup": {
+    "JAX": {
+     "points": -1.7,
+     "qb": 0.0,
+     "injuries": -1.7,
+     "notes": [
+      "Robert Hainsey (OL, missed last game)",
+      "Parker Washington (WR, missed last game)",
+      "Bhayshul Tuten (RB, missed last game)",
+      "Anton Harrison (OL, missed last game)",
+      "Eric Murray (S, missed last game)"
+     ]
+    },
+    "PIT": {
+     "points": -1.9,
+     "qb": -0.6,
+     "injuries": -1.3,
+     "notes": [
+      "Mason Rudolph starting instead of the usual QB (-0.6)",
+      "Mason McCormick (G, missed last game)",
+      "Alex Highsmith (LB, missed last game)",
+      "Rayshawn Jenkins (S, missed last game)",
+      "Dylan Cook (T, missed last game)"
+     ]
+    }
+   }
   }
  ],
  "pick_record": {
   "right": 59,
-  "wrong": 28
+  "wrong": 29
  }
 }

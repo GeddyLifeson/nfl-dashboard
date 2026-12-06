@@ -6,73 +6,73 @@
    "rank": 1,
    "team": "San Francisco 49ers",
    "abbr": "SF",
-   "epa_per_play": 0.19
+   "epa_per_play": 0.199
   },
   {
    "rank": 2,
    "team": "Cincinnati Bengals",
    "abbr": "CIN",
-   "epa_per_play": 0.14
+   "epa_per_play": 0.116
   },
   {
    "rank": 3,
    "team": "Kansas City Chiefs",
    "abbr": "KC",
-   "epa_per_play": 0.112
+   "epa_per_play": 0.113
   },
   {
    "rank": 4,
    "team": "Detroit Lions",
    "abbr": "DET",
-   "epa_per_play": 0.1
+   "epa_per_play": 0.094
   },
   {
    "rank": 5,
    "team": "Dallas Cowboys",
    "abbr": "DAL",
-   "epa_per_play": 0.098
+   "epa_per_play": 0.094
   },
   {
    "rank": 6,
-   "team": "Jacksonville Jaguars",
-   "abbr": "JAX",
-   "epa_per_play": 0.09
+   "team": "Buffalo Bills",
+   "abbr": "BUF",
+   "epa_per_play": 0.073
   },
   {
    "rank": 7,
-   "team": "Buffalo Bills",
-   "abbr": "BUF",
-   "epa_per_play": 0.071
+   "team": "Jacksonville Jaguars",
+   "abbr": "JAX",
+   "epa_per_play": 0.07
   },
   {
    "rank": 8,
    "team": "Los Angeles Rams",
    "abbr": "LAR",
-   "epa_per_play": 0.066
+   "epa_per_play": 0.063
   },
   {
    "rank": 9,
    "team": "Chicago Bears",
    "abbr": "CHI",
-   "epa_per_play": 0.052
+   "epa_per_play": 0.049
   },
   {
    "rank": 10,
    "team": "Carolina Panthers",
    "abbr": "CAR",
-   "epa_per_play": 0.044
+   "epa_per_play": 0.047
   },
   {
    "rank": 11,
    "team": "New England Patriots",
    "abbr": "NE",
-   "epa_per_play": 0.041
+   "epa_per_play": 0.044
   },
   {
    "rank": 12,
    "team": "Houston Texans",
    "abbr": "HOU",
-   "epa_per_play": 0.024
+   "epa_per_play": 0.025
   },
   {
    "rank": 13,
@@ -82,117 +82,117 @@
   },
   {
    "rank": 14,
-   "team": "Baltimore Ravens",
-   "abbr": "BAL",
-   "epa_per_play": -0.007
+   "team": "Green Bay Packers",
+   "abbr": "GB",
+   "epa_per_play": 0.0
   },
   {
    "rank": 15,
    "team": "New York Giants",
    "abbr": "NYG",
-   "epa_per_play": -0.01
+   "epa_per_play": -0.003
   },
   {
    "rank": 16,
-   "team": "Green Bay Packers",
-   "abbr": "GB",
-   "epa_per_play": -0.014
+   "team": "Baltimore Ravens",
+   "abbr": "BAL",
+   "epa_per_play": -0.006
   },
   {
    "rank": 17,
-   "team": "Denver Broncos",
-   "abbr": "DEN",
-   "epa_per_play": -0.015
+   "team": "New York Jets",
+   "abbr": "NYJ",
+   "epa_per_play": -0.014
   },
   {
    "rank": 18,
-   "team": "New York Jets",
-   "abbr": "NYJ",
-   "epa_per_play": -0.018
+   "team": "Denver Broncos",
+   "abbr": "DEN",
+   "epa_per_play": -0.016
   },
   {
    "rank": 19,
    "team": "Seattle Seahawks",
    "abbr": "SEA",
-   "epa_per_play": -0.02
+   "epa_per_play": -0.023
   },
   {
    "rank": 20,
+   "team": "Tennessee Titans",
+   "abbr": "TEN",
+   "epa_per_play": -0.026
+  },
+  {
+   "rank": 21,
    "team": "Pittsburgh Steelers",
    "abbr": "PIT",
    "epa_per_play": -0.032
   },
   {
-   "rank": 21,
+   "rank": 22,
    "team": "Washington Commanders",
    "abbr": "WAS",
-   "epa_per_play": -0.033
-  },
-  {
-   "rank": 22,
-   "team": "Tennessee Titans",
-   "abbr": "TEN",
-   "epa_per_play": -0.041
+   "epa_per_play": -0.044
   },
   {
    "rank": 23,
-   "team": "Arizona Cardinals",
-   "abbr": "ARI",
+   "team": "Cleveland Browns",
+   "abbr": "CLE",
    "epa_per_play": -0.057
   },
   {
    "rank": 24,
-   "team": "Atlanta Falcons",
-   "abbr": "ATL",
-   "epa_per_play": -0.06
+   "team": "New Orleans Saints",
+   "abbr": "NO",
+   "epa_per_play": -0.057
   },
   {
    "rank": 25,
+   "team": "Arizona Cardinals",
+   "abbr": "ARI",
+   "epa_per_play": -0.06
+  },
+  {
+   "rank": 26,
+   "team": "Tampa Bay Buccaneers",
+   "abbr": "TB",
+   "epa_per_play": -0.061
+  },
+  {
+   "rank": 27,
    "team": "Minnesota Vikings",
    "abbr": "MIN",
    "epa_per_play": -0.067
   },
   {
-   "rank": 26,
-   "team": "New Orleans Saints",
-   "abbr": "NO",
-   "epa_per_play": -0.069
-  },
-  {
-   "rank": 27,
-   "team": "Cleveland Browns",
-   "abbr": "CLE",
-   "epa_per_play": -0.07
-  },
-  {
    "rank": 28,
-   "team": "Tampa Bay Buccaneers",
-   "abbr": "TB",
-   "epa_per_play": -0.073
+   "team": "Atlanta Falcons",
+   "abbr": "ATL",
+   "epa_per_play": -0.088
   },
   {
    "rank": 29,
    "team": "Philadelphia Eagles",
    "abbr": "PHI",
-   "epa_per_play": -0.1
+   "epa_per_play": -0.101
   },
   {
    "rank": 30,
    "team": "Indianapolis Colts",
    "abbr": "IND",
-   "epa_per_play": -0.101
+   "epa_per_play": -0.103
   },
   {
    "rank": 31,
    "team": "Miami Dolphins",
    "abbr": "MIA",
-   "epa_per_play": -0.117
+   "epa_per_play": -0.116
   },
   {
    "rank": 32,
    "team": "Los Angeles Chargers",
    "abbr": "LAC",
-   "epa_per_play": -0.158
+   "epa_per_play": -0.147
   }
  ],
  "defense": [
@@ -200,193 +200,193 @@
    "rank": 1,
    "team": "Seattle Seahawks",
    "abbr": "SEA",
-   "epa_per_play_allowed": -0.134
+   "epa_per_play_allowed": -0.135
   },
   {
    "rank": 2,
    "team": "Minnesota Vikings",
    "abbr": "MIN",
-   "epa_per_play_allowed": -0.085
+   "epa_per_play_allowed": -0.087
   },
   {
    "rank": 3,
-   "team": "Tampa Bay Buccaneers",
-   "abbr": "TB",
-   "epa_per_play_allowed": -0.082
+   "team": "Los Angeles Rams",
+   "abbr": "LAR",
+   "epa_per_play_allowed": -0.075
   },
   {
    "rank": 4,
-   "team": "Los Angeles Rams",
-   "abbr": "LAR",
-   "epa_per_play_allowed": -0.074
+   "team": "Tampa Bay Buccaneers",
+   "abbr": "TB",
+   "epa_per_play_allowed": -0.069
   },
   {
    "rank": 5,
-   "team": "Green Bay Packers",
-   "abbr": "GB",
-   "epa_per_play_allowed": -0.066
+   "team": "Jacksonville Jaguars",
+   "abbr": "JAX",
+   "epa_per_play_allowed": -0.068
   },
   {
    "rank": 6,
-   "team": "Jacksonville Jaguars",
-   "abbr": "JAX",
-   "epa_per_play_allowed": -0.062
+   "team": "Chicago Bears",
+   "abbr": "CHI",
+   "epa_per_play_allowed": -0.068
   },
   {
    "rank": 7,
+   "team": "Green Bay Packers",
+   "abbr": "GB",
+   "epa_per_play_allowed": -0.058
+  },
+  {
+   "rank": 8,
    "team": "Denver Broncos",
    "abbr": "DEN",
    "epa_per_play_allowed": -0.052
   },
   {
-   "rank": 8,
-   "team": "Chicago Bears",
-   "abbr": "CHI",
-   "epa_per_play_allowed": -0.046
-  },
-  {
    "rank": 9,
-   "team": "Kansas City Chiefs",
-   "abbr": "KC",
+   "team": "Buffalo Bills",
+   "abbr": "BUF",
    "epa_per_play_allowed": -0.044
   },
   {
    "rank": 10,
-   "team": "Buffalo Bills",
-   "abbr": "BUF",
+   "team": "Kansas City Chiefs",
+   "abbr": "KC",
    "epa_per_play_allowed": -0.043
   },
   {
    "rank": 11,
-   "team": "Pittsburgh Steelers",
-   "abbr": "PIT",
+   "team": "Cleveland Browns",
+   "abbr": "CLE",
    "epa_per_play_allowed": -0.041
   },
   {
    "rank": 12,
-   "team": "San Francisco 49ers",
-   "abbr": "SF",
-   "epa_per_play_allowed": -0.029
+   "team": "Pittsburgh Steelers",
+   "abbr": "PIT",
+   "epa_per_play_allowed": -0.039
   },
   {
    "rank": 13,
-   "team": "Cleveland Browns",
-   "abbr": "CLE",
-   "epa_per_play_allowed": -0.016
+   "team": "San Francisco 49ers",
+   "abbr": "SF",
+   "epa_per_play_allowed": -0.013
   },
   {
    "rank": 14,
-   "team": "New York Giants",
-   "abbr": "NYG",
-   "epa_per_play_allowed": -0.01
+   "team": "Atlanta Falcons",
+   "abbr": "ATL",
+   "epa_per_play_allowed": -0.007
   },
   {
    "rank": 15,
-   "team": "Washington Commanders",
-   "abbr": "WAS",
-   "epa_per_play_allowed": -0.002
+   "team": "New York Giants",
+   "abbr": "NYG",
+   "epa_per_play_allowed": -0.0
   },
   {
    "rank": 16,
-   "team": "Atlanta Falcons",
-   "abbr": "ATL",
-   "epa_per_play_allowed": 0.001
+   "team": "Houston Texans",
+   "abbr": "HOU",
+   "epa_per_play_allowed": 0.004
   },
   {
    "rank": 17,
-   "team": "Houston Texans",
-   "abbr": "HOU",
-   "epa_per_play_allowed": 0.003
+   "team": "Baltimore Ravens",
+   "abbr": "BAL",
+   "epa_per_play_allowed": 0.011
   },
   {
    "rank": 18,
-   "team": "New Orleans Saints",
-   "abbr": "NO",
-   "epa_per_play_allowed": 0.006
+   "team": "Washington Commanders",
+   "abbr": "WAS",
+   "epa_per_play_allowed": 0.012
   },
   {
    "rank": 19,
-   "team": "Baltimore Ravens",
-   "abbr": "BAL",
-   "epa_per_play_allowed": 0.01
+   "team": "New Orleans Saints",
+   "abbr": "NO",
+   "epa_per_play_allowed": 0.017
   },
   {
    "rank": 20,
-   "team": "Philadelphia Eagles",
-   "abbr": "PHI",
-   "epa_per_play_allowed": 0.017
-  },
-  {
-   "rank": 21,
-   "team": "Cincinnati Bengals",
-   "abbr": "CIN",
-   "epa_per_play_allowed": 0.017
-  },
-  {
-   "rank": 22,
    "team": "New England Patriots",
    "abbr": "NE",
    "epa_per_play_allowed": 0.017
   },
   {
-   "rank": 23,
-   "team": "Miami Dolphins",
-   "abbr": "MIA",
+   "rank": 21,
+   "team": "Philadelphia Eagles",
+   "abbr": "PHI",
+   "epa_per_play_allowed": 0.02
+  },
+  {
+   "rank": 22,
+   "team": "Detroit Lions",
+   "abbr": "DET",
    "epa_per_play_allowed": 0.032
   },
   {
+   "rank": 23,
+   "team": "Miami Dolphins",
+   "abbr": "MIA",
+   "epa_per_play_allowed": 0.033
+  },
+  {
    "rank": 24,
-   "team": "New York Jets",
-   "abbr": "NYJ",
-   "epa_per_play_allowed": 0.037
+   "team": "Cincinnati Bengals",
+   "abbr": "CIN",
+   "epa_per_play_allowed": 0.034
   },
   {
    "rank": 25,
+   "team": "New York Jets",
+   "abbr": "NYJ",
+   "epa_per_play_allowed": 0.034
+  },
+  {
+   "rank": 26,
    "team": "Arizona Cardinals",
    "abbr": "ARI",
    "epa_per_play_allowed": 0.046
   },
   {
-   "rank": 26,
+   "rank": 27,
+   "team": "Carolina Panthers",
+   "abbr": "CAR",
+   "epa_per_play_allowed": 0.048
+  },
+  {
+   "rank": 28,
    "team": "Indianapolis Colts",
    "abbr": "IND",
    "epa_per_play_allowed": 0.051
   },
   {
-   "rank": 27,
-   "team": "Carolina Panthers",
-   "abbr": "CAR",
-   "epa_per_play_allowed": 0.051
-  },
-  {
-   "rank": 28,
+   "rank": 29,
    "team": "Los Angeles Chargers",
    "abbr": "LAC",
-   "epa_per_play_allowed": 0.051
-  },
-  {
-   "rank": 29,
-   "team": "Detroit Lions",
-   "abbr": "DET",
-   "epa_per_play_allowed": 0.056
+   "epa_per_play_allowed": 0.058
   },
   {
    "rank": 30,
    "team": "Tennessee Titans",
    "abbr": "TEN",
-   "epa_per_play_allowed": 0.113
+   "epa_per_play_allowed": 0.11
   },
   {
    "rank": 31,
    "team": "Las Vegas Raiders",
    "abbr": "LV",
-   "epa_per_play_allowed": 0.116
+   "epa_per_play_allowed": 0.112
   },
   {
    "rank": 32,
    "team": "Dallas Cowboys",
    "abbr": "DAL",
-   "epa_per_play_allowed": 0.13
+   "epa_per_play_allowed": 0.128
   }
  ],
  "quarterbacks": [
@@ -394,28 +394,20 @@
    "rank": 1,
    "name": "B.Purdy",
    "team": "SF",
-   "dropbacks": 261,
-   "epa_per_db": 0.334,
-   "cpoe": 6.2
+   "dropbacks": 297,
+   "epa_per_db": 0.344,
+   "cpoe": 6.8
   },
   {
    "rank": 2,
    "name": "J.Burrow",
    "team": "CIN",
-   "dropbacks": 389,
-   "epa_per_db": 0.258,
-   "cpoe": 9.6
+   "dropbacks": 435,
+   "epa_per_db": 0.218,
+   "cpoe": 7.9
   },
   {
    "rank": 3,
-   "name": "T.Lawrence",
-   "team": "JAX",
-   "dropbacks": 317,
-   "epa_per_db": 0.209,
-   "cpoe": 2.7
-  },
-  {
-   "rank": 4,
    "name": "D.Prescott",
    "team": "DAL",
    "dropbacks": 393,
@@ -423,7 +415,7 @@
    "cpoe": 0.6
   },
   {
-   "rank": 5,
+   "rank": 4,
    "name": "P.Mahomes",
    "team": "KC",
    "dropbacks": 378,
@@ -431,12 +423,20 @@
    "cpoe": 1.1
   },
   {
-   "rank": 6,
+   "rank": 5,
    "name": "J.Goff",
    "team": "DET",
-   "dropbacks": 343,
-   "epa_per_db": 0.155,
+   "dropbacks": 372,
+   "epa_per_db": 0.16,
    "cpoe": 0.0
+  },
+  {
+   "rank": 6,
+   "name": "T.Lawrence",
+   "team": "JAX",
+   "dropbacks": 353,
+   "epa_per_db": 0.149,
+   "cpoe": 1.4
   },
   {
    "rank": 7,
@@ -448,14 +448,6 @@
   },
   {
    "rank": 8,
-   "name": "C.Williams",
-   "team": "CHI",
-   "dropbacks": 263,
-   "epa_per_db": 0.137,
-   "cpoe": 3.6
-  },
-  {
-   "rank": 9,
    "name": "C.Stroud",
    "team": "HOU",
    "dropbacks": 370,
@@ -463,7 +455,7 @@
    "cpoe": 1.3
   },
   {
-   "rank": 10,
+   "rank": 9,
    "name": "K.Cousins",
    "team": "MIN",
    "dropbacks": 343,
@@ -471,7 +463,31 @@
    "cpoe": 0.7
   },
   {
+   "rank": 10,
+   "name": "C.Williams",
+   "team": "CHI",
+   "dropbacks": 296,
+   "epa_per_db": 0.118,
+   "cpoe": 2.0
+  },
+  {
    "rank": 11,
+   "name": "J.Love",
+   "team": "GB",
+   "dropbacks": 384,
+   "epa_per_db": 0.113,
+   "cpoe": 0.2
+  },
+  {
+   "rank": 12,
+   "name": "J.McCarthy",
+   "team": "NYG",
+   "dropbacks": 193,
+   "epa_per_db": 0.103,
+   "cpoe": -0.6
+  },
+  {
+   "rank": 13,
    "name": "M.Stafford",
    "team": "LAR",
    "dropbacks": 405,
@@ -479,28 +495,12 @@
    "cpoe": 0.6
   },
   {
-   "rank": 12,
-   "name": "J.Love",
-   "team": "GB",
-   "dropbacks": 353,
-   "epa_per_db": 0.097,
-   "cpoe": -0.2
-  },
-  {
-   "rank": 13,
+   "rank": 14,
    "name": "J.Allen",
    "team": "BUF",
    "dropbacks": 326,
    "epa_per_db": 0.095,
    "cpoe": -0.3
-  },
-  {
-   "rank": 14,
-   "name": "J.McCarthy",
-   "team": "NYG",
-   "dropbacks": 159,
-   "epa_per_db": 0.081,
-   "cpoe": -0.0
   },
   {
    "rank": 15,
@@ -536,6 +536,14 @@
   },
   {
    "rank": 19,
+   "name": "C.Ward",
+   "team": "TEN",
+   "dropbacks": 316,
+   "epa_per_db": -0.0,
+   "cpoe": -0.3
+  },
+  {
+   "rank": 20,
    "name": "D.Watson",
    "team": "CLE",
    "dropbacks": 317,
@@ -543,7 +551,7 @@
    "cpoe": -1.8
   },
   {
-   "rank": 20,
+   "rank": 21,
    "name": "T.Shough",
    "team": "NO",
    "dropbacks": 388,
@@ -551,7 +559,7 @@
    "cpoe": -0.3
   },
   {
-   "rank": 21,
+   "rank": 22,
    "name": "B.Nix",
    "team": "DEN",
    "dropbacks": 339,
@@ -559,28 +567,20 @@
    "cpoe": -1.5
   },
   {
-   "rank": 22,
-   "name": "J.Daniels",
-   "team": "WAS",
-   "dropbacks": 288,
-   "epa_per_db": -0.021,
-   "cpoe": 2.5
-  },
-  {
    "rank": 23,
-   "name": "C.Ward",
-   "team": "TEN",
-   "dropbacks": 291,
-   "epa_per_db": -0.035,
-   "cpoe": -1.3
-  },
-  {
-   "rank": 24,
    "name": "J.Brissett",
    "team": "BAL",
    "dropbacks": 389,
    "epa_per_db": -0.037,
    "cpoe": -1.3
+  },
+  {
+   "rank": 24,
+   "name": "J.Daniels",
+   "team": "WAS",
+   "dropbacks": 293,
+   "epa_per_db": -0.037,
+   "cpoe": 1.5
   },
   {
    "rank": 25,
@@ -632,14 +632,22 @@
   },
   {
    "rank": 31,
-   "name": "M.Penix",
-   "team": "ATL",
-   "dropbacks": 210,
-   "epa_per_db": -0.127,
-   "cpoe": -4.8
+   "name": "B.Mayfield",
+   "team": "TB",
+   "dropbacks": 236,
+   "epa_per_db": -0.121,
+   "cpoe": -2.6
   },
   {
    "rank": 32,
+   "name": "M.Penix",
+   "team": "ATL",
+   "dropbacks": 212,
+   "epa_per_db": -0.134,
+   "cpoe": -5.1
+  },
+  {
+   "rank": 33,
    "name": "J.Daniels",
    "team": "TB",
    "dropbacks": 101,
@@ -647,7 +655,7 @@
    "cpoe": -5.4
   },
   {
-   "rank": 33,
+   "rank": 34,
    "name": "D.Jones",
    "team": "IND",
    "dropbacks": 329,
@@ -655,20 +663,12 @@
    "cpoe": -5.9
   },
   {
-   "rank": 34,
-   "name": "B.Mayfield",
-   "team": "TB",
-   "dropbacks": 210,
-   "epa_per_db": -0.183,
-   "cpoe": -4.5
-  },
-  {
    "rank": 35,
    "name": "J.Herbert",
    "team": "LAC",
-   "dropbacks": 259,
-   "epa_per_db": -0.21,
-   "cpoe": -5.6
+   "dropbacks": 288,
+   "epa_per_db": -0.189,
+   "cpoe": -5.2
   }
  ]
 }

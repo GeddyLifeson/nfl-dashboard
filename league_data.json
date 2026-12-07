@@ -10958,7 +10958,7 @@
    "neutral": false,
    "home_margin": 3.1,
    "home_win": 0.594,
-   "line": 6.5,
+   "line": 6.0,
    "results_margin": 7.0,
    "lineup_margin": 7.8,
    "model": "SAM multi-factor",
@@ -10999,8 +10999,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": 6.0,
-    "win": 0.678,
+    "margin": 5.6,
+    "win": 0.667,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11280,7 +11280,7 @@
    "neutral": false,
    "home_margin": 2.1,
    "home_win": 0.564,
-   "line": -1.5,
+   "line": -2.5,
    "results_margin": -1.3,
    "lineup_margin": -1.6,
    "model": "SAM multi-factor",
@@ -11321,8 +11321,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": -1.0,
-    "win": 0.47,
+    "margin": -1.8,
+    "win": 0.444,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11360,7 +11360,7 @@
    "neutral": false,
    "home_margin": 0.7,
    "home_win": 0.522,
-   "line": 3.5,
+   "line": 4.5,
    "results_margin": 3.0,
    "lineup_margin": 3.5,
    "model": "SAM multi-factor",
@@ -11401,8 +11401,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 3.1,
-    "win": 0.594,
+    "margin": 3.9,
+    "win": 0.619,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11436,7 +11436,7 @@
    "neutral": false,
    "home_margin": 9.5,
    "home_win": 0.768,
-   "line": 10.0,
+   "line": 8.5,
    "results_margin": 13.5,
    "lineup_margin": 14.1,
    "model": "SAM multi-factor",
@@ -11477,8 +11477,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 9.9,
-    "win": 0.779,
+    "margin": 8.7,
+    "win": 0.748,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11599,7 +11599,7 @@
    "neutral": false,
    "home_margin": -3.1,
    "home_win": 0.406,
-   "line": -3.5,
+   "line": -3.0,
    "results_margin": -5.8,
    "lineup_margin": -6.1,
    "model": "SAM multi-factor",
@@ -11640,8 +11640,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -3.4,
-    "win": 0.395,
+    "margin": -3.0,
+    "win": 0.408,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11676,7 +11676,7 @@
    "neutral": false,
    "home_margin": 5.2,
    "home_win": 0.656,
-   "line": 3.5,
+   "line": 3.0,
    "results_margin": 3.1,
    "lineup_margin": 5.1,
    "model": "SAM multi-factor",
@@ -11717,8 +11717,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 3.8,
-    "win": 0.614,
+    "margin": 3.3,
+    "win": 0.602,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11759,7 +11759,7 @@
    "neutral": false,
    "home_margin": -0.0,
    "home_win": 0.499,
-   "line": -3.5,
+   "line": -3.0,
    "results_margin": -2.6,
    "lineup_margin": -1.7,
    "model": "SAM multi-factor",
@@ -11800,8 +11800,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -3.0,
-    "win": 0.409,
+    "margin": -2.6,
+    "win": 0.422,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11840,7 +11840,7 @@
    "neutral": false,
    "home_margin": 3.4,
    "home_win": 0.603,
-   "line": 3.0,
+   "line": 3.5,
    "results_margin": 3.9,
    "lineup_margin": 4.3,
    "model": "SAM multi-factor",
@@ -11881,8 +11881,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 3.1,
-    "win": 0.594,
+    "margin": 3.5,
+    "win": 0.606,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11921,7 +11921,7 @@
    "neutral": false,
    "home_margin": 8.4,
    "home_win": 0.741,
-   "line": 7.0,
+   "line": 6.5,
    "results_margin": 7.7,
    "lineup_margin": 11.0,
    "model": "SAM multi-factor",
@@ -11962,8 +11962,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 7.2,
-    "win": 0.712,
+    "margin": 6.8,
+    "win": 0.7,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -12000,7 +12000,7 @@
    "neutral": false,
    "home_margin": 5.4,
    "home_win": 0.66,
-   "line": 4.5,
+   "line": 6.0,
    "results_margin": 3.7,
    "lineup_margin": 4.5,
    "model": "SAM multi-factor",
@@ -12041,8 +12041,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 4.6,
-    "win": 0.64,
+    "margin": 5.9,
+    "win": 0.676,
     "weight_on_sam": 0.15
    },
    "lineup": {

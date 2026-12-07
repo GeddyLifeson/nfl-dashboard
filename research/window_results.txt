@@ -1,0 +1,21 @@
+6911 games 2000-2026; train 2000-2024 (leave-one-season-out), frozen test (2025, 2026)
+
+Rating gap + home field + QB. Lower error is better; winners exclude ties.
+                                         | 2000-24 out-of-season: games error winners logloss | 2025-26 frozen: games error winners logloss
+Old: 9-game prior x 0.5, 3%/wk fade      |  6447  178.21  65.0% 0.6217 |  464  156.98  62.1% 0.6307
+Window k6 last-season x1.0 fade 1.0      |  6447  181.37  65.0% 0.6277 |  464  158.94  61.3% 0.6359
+Window k6 last-season x1.0 fade 0.97     |  6447  180.57  64.9% 0.6261 |  464  157.80  62.1% 0.6326
+Window k6 last-season x0.5 fade 1.0      |  6447  179.43  65.3% 0.6240 |  464  157.06  61.7% 0.6315
+Window k6 last-season x0.5 fade 0.97     |  6447  178.98  65.1% 0.6229 |  464  156.21  62.1% 0.6288
+Window k9 last-season x1.0 fade 1.0      |  6447  181.37  64.9% 0.6277 |  464  158.90  61.3% 0.6359
+Window k9 last-season x1.0 fade 0.97     |  6447  180.58  64.9% 0.6261 |  464  157.74  62.1% 0.6325
+Window k9 last-season x0.5 fade 1.0      |  6447  179.39  65.2% 0.6239 |  464  156.86  61.5% 0.6314
+Window k9 last-season x0.5 fade 0.97     |  6447  178.95  65.2% 0.6229 |  464  155.98  61.5% 0.6287
+
+best window version: shrink 9 games, last season x0.5, weekly fade 0.97 (ridge 300)
+window minus old error (95% interval): 2000-24 (0.74, 0.1, 1.39)  2025-26 (-1.0, -3.28, 1.26)
+  2000-24 weeks  1- 4: 1547 games, error window 185.09 vs old 184.77
+  2000-24 weeks  5- 9: 1750 games, error window 172.97 vs old 172.24
+  2000-24 weeks 10-13: 1504 games, error window 171.63 vs old 171.20
+  2000-24 weeks 14-18: 1646 games, error window 186.21 vs old 184.80
+wrote /home/claude/nfl-dashboard/rating_params.json

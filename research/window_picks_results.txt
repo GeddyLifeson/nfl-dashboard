@@ -1,0 +1,4 @@
+old          2014-24 leave-one-season-out error 172.44 | 2025-26: {'games': 464, 'winners': 0.6515, 'mse': 155.6, 'log_loss': 0.6284} | SAM+market {'games': 464, 'winners': 0.6623, 'mse': 146.2, 'log_loss': 0.6125}
+window_full  2014-24 leave-one-season-out error 174.15 | 2025-26: {'games': 464, 'winners': 0.6472, 'mse': 156.8, 'log_loss': 0.6292} | SAM+market {'games': 464, 'winners': 0.6623, 'mse': 146.1, 'log_loss': 0.6122}
+window_half  2014-24 leave-one-season-out error 172.86 | 2025-26: {'games': 464, 'winners': 0.645, 'mse': 155.3, 'log_loss': 0.6263} | SAM+market {'games': 464, 'winners': 0.6623, 'mse': 146.1, 'log_loss': 0.6121}
+closing line 2025-26 {'games': 464, 'winners': 0.6623, 'mse': 145.7}

@@ -33,8 +33,9 @@ def rate(games, k, hfa, base=None, carry=0.0):
     for g in games:
         h, a = IDX[g['home']], IDX[g['away']]
         m = g['margin'] - (0.0 if g['neutral'] else hfa)
-        M[h, h] += 1; M[a, a] += 1; M[h, a] -= 1; M[a, h] -= 1
-        b[h] += m; b[a] -= m
+        w = g.get('w', 1.0)                      # a game's weight (last season's games in the window can count less)
+        M[h, h] += w; M[a, a] += w; M[h, a] -= w; M[a, h] -= w
+        b[h] += w * m; b[a] -= w * m
     return np.linalg.solve(M, b)
 
 
@@ -62,6 +63,10 @@ class Engine:
         return self.ratings(season, 99)
 
     def ratings(self, season, before_week):
+        if self.p.get('window'):          # sliding window: last season's weeks >= before_week, then this season's games
+            ww = self.p.get('window_weight', 1.0)
+            last = [dict(g, w=ww) for g in self.games if g['season'] == season - 1 and g['week'] >= before_week and g['margin'] is not None]
+            return rate(last + self.played(season, before_week), self.p['k'], self.p['hfa'])
         base = None if season <= self.first else self._end(season - 1)
         return rate(self.played(season, before_week), self.p['k'], self.p['hfa'], base, self.p['carry'])
 

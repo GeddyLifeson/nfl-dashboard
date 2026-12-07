@@ -22,6 +22,8 @@ FIXT = {'LAR': 'LA', 'STL': 'LA', 'OAK': 'LV', 'SD': 'LAC'}
 NAMES = ['qb538', 'qb538_level', 'wepa', 'wt', 'wt_early']
 fx = lambda t: FIXT.get(t, t)
 A = 0.1
+WINDOW_WEIGHT = 0.5
+WINDOW = True    # weighted EPA: last season fades out one week per week played
 
 
 def _cached(url, name, hours=6):
@@ -97,10 +99,16 @@ def compute(games_path, first=2012, qb_override=None):
     for s in seasons:
         cur = [x for x in gl if x['season'] == s]
         for w in sorted(set(games[games.season == s].week)):
-            r = rate([x for x in cur if x['week'] < w], 8, hfa_w, end.get(s - 1), 0.6)
+            if WINDOW:
+                r = rate([dict(x, w=WINDOW_WEIGHT) for x in gl if x['season'] == s - 1 and x['week'] >= w] + [x for x in cur if x['week'] < w], 8, hfa_w)
+            else:
+                r = rate([x for x in cur if x['week'] < w], 8, hfa_w, end.get(s - 1), 0.6)
             for g in games[(games.season == s) & (games.week == w)].itertuples():
                 feat[g.game_id]['wepa'] = float(r[IDX[fx(g.home_team)]] - r[IDX[fx(g.away_team)]])
         end[s] = rate(cur, 8, hfa_w, end.get(s - 1), 0.6)
+    if WINDOW:                            # 'now' = before the next week of the latest season
+        s = seasons[-1]; nxt = max([x['week'] for x in gl if x['season'] == s] or [0]) + 1
+        end[s] = rate([dict(x, w=WINDOW_WEIGHT) for x in gl if x['season'] == s - 1 and x['week'] >= nxt] + [x for x in gl if x['season'] == s], 8, hfa_w)
     last = end[seasons[-1]]
     for t in ABBRS:
         team_now[t]['wepa'] = float(last[IDX[t]])

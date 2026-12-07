@@ -102,6 +102,37 @@ def test_alltime_file():
         assert z == sorted(z, reverse=True)
 
 
+def test_last_season_window():
+    """Marlon's rule: one week of last season drops out per week played; before week 1 all of it, after week 18 none."""
+    prev = pd.DataFrame(dict(week=list(range(1, 19)), team='KC', opp='BUF'))
+    assert len(teamrate.last_season_window(prev, 1)) == 18
+    assert list(teamrate.last_season_window(prev, 2).week) == list(range(2, 19))
+    assert list(teamrate.last_season_window(prev, 18).week) == [18]
+    assert len(teamrate.last_season_window(prev, 19)) == 0
+    assert len(teamrate.last_season_window(None, 5)) == 0
+    sp = teamrate.load()
+    assert sp.get('window') is True and 0 < sp.get('window_weight', 1.0) <= 1.0 and sp['carry'] == 0.0
+
+
+def test_window_ratings_use_this_season_only_after_week_18():
+    """With the window on, a rating after week 18 must not move when last season's games change."""
+    def tg(season, kc_edge):
+        rows = []
+        for w in range(1, 19):
+            hk = 1.0 if w % 2 else -1.0                                   # KC at home every other week
+            for o, d, h in (('KC', 'BUF', hk), ('BUF', 'KC', -hk)):
+                rows.append(dict(game_id=f'{season}_{w}', week=w, team=o, opp=d, home=h, x=kc_edge if o == 'KC' else 0.0, season=season))
+        return pd.DataFrame(rows)
+    out = []
+    for edge25 in (0.0, 10.0):
+        R = teamrate.Ratings([], k=1.0, decay=1.0, cats=['x'], window=True, window_weight=0.5)
+        R.tg = {2025: tg(2025, edge25), 2026: tg(2026, 2.0)}
+        out.append((R.at(2026, 19)[0][IDX['KC'], 0], R.at(2026, 1)[0][IDX['KC'], 0], R.at(2026, 10)[0][IDX['KC'], 0]))
+    assert abs(out[0][0] - out[1][0]) < 1e-9, 'after week 18 only this season counts'
+    assert out[1][1] > out[0][1] + 1, 'before week 1 last season counts'
+    assert 0 < out[1][2] - out[0][2] < out[1][1] - out[0][1], 'mid-season last season counts less than in the preseason'
+
+
 if __name__ == '__main__':
     for name, fn in sorted(globals().items()):
         if name.startswith('test_'):

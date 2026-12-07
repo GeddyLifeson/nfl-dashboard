@@ -24,8 +24,8 @@ Full outputs are in the `*_results.txt` files next to this one.
 Every play since 1999 goes into a bucket: dropbacks that did not end in a turnover, designed runs, interceptions,
 lost fumbles, penalties, field goals, punts, kickoffs, plus successful plays above average, points, and the capped
 final margin (blowouts past 21 count as 21). Each bucket is in expected points per game, adjusted for opponents
-and home field, weighted toward recent games (3% less per week back), and started from half of last season with
-the weight of 9 games. A ridge regression fitted on 2000-2024 gives each bucket the weight that best predicted
+and home field, weighted toward recent games (3% less per week back). Last season is a sliding window (since
+2026-12-07, see "Last season" below): before week w, last season's weeks w-18 count, each game at half weight. A ridge regression fitted on 2000-2024 gives each bucket the weight that best predicted
 future margins. The starting quarterback's value (public 538 formula from box-score stats, adjusted for defenses,
 new QBs start at backup level) is added. Rating = Offense + Defense + Special teams + Penalties + Quarterback,
 in points per game against an average team.
@@ -45,6 +45,35 @@ few to tell. Over all of 2000-2024 (6,447 games) the new rating beats scores-onl
 Rating after 4, 8 and 12 weeks against the rest of the season: correlation 0.56 / 0.55 / 0.56 for the new rating
 and 0.54 for scores-only on 2002-2024; on 2025 alone the two are about level (0.34-0.38 new, 0.37-0.46 scores).
 For scale only, never used in the fit: the closing line's error on 2014-24 is 167.36.
+
+## Last season: sliding window (2026-12-07)
+
+Marlon's rule: last season should fade out week by week as this season's games are played. Preseason is all of
+last season; each week played drops one week of last season; after week 18 only this season counts. Before, last
+season was a fixed starting point (half of last season's final rating, worth 9 games for the team rating and 8
+games / 200 plays for the picks), so it was still about 47% of the team rating's weight in week 13 and never
+fell below about 40%.
+
+Backtest (research/window_eval.py, research/window_picks.py; same games, same ridge fits):
+
+| Team rating | 2000-24, each season from the others (6,447 games) | 2025-26 frozen (464 games) |
+|---|---|---|
+| Old fixed prior (9 games x half) | error 178.21, winners 65.0% | error 156.98, winners 62.1% |
+| Window, last season's games in full | error 181.37, winners 64.9% | error 158.90, winners 61.3% |
+| Window, last season's games at half (live) | error 178.95, winners 65.2% | error 155.98, winners 61.5% |
+
+Full-weight window minus old: +3.15 (95% interval 2.0 to 4.3), worse at every stage of the season, so it is not
+used. Half-weight window minus old: +0.74 (0.1 to 1.4) on 2000-24, -1.0 (-3.3 to +1.3) on 2025-26: about level.
+
+| Picks model (refit on 2014-24) | 2014-24 out-of-season error | 2025-26: winners, error, log loss |
+|---|---|---|
+| Old fixed prior | 172.44 | 65.2%, 155.6, 0.6284 |
+| Window, full weight | 174.15 | 64.7%, 156.8, 0.6292 |
+| Window, half weight (live) | 172.86 | 64.5%, 155.3, 0.6263 |
+
+In the picks model the window covers the scores rating, the opponent-adjusted EPA and success rates, and the
+weighted EPA. Not changed: quarterback values (a running average over each QB's own starts), the preseason
+win-total rating (picks only) and player cards.
 
 ## Player ratings (playerrate.py)
 

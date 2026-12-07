@@ -19,6 +19,17 @@ def test_rate():
     assert abs(win_prob(0, 13) - 0.5) < 1e-12 and win_prob(7, 13) > 0.5
 
 
+def test_window_engine():
+    """Window mode: last season's weeks >= this week count (at window_weight); nothing from last season after week 18."""
+    g = lambda s, w, m: dict(season=s, week=w, home='KC', away='BUF', margin=m, neutral=True)
+    games = [g(2025, w, 14) for w in range(1, 19)] + [g(2026, w, 0) for w in range(1, 19)]
+    e = Engine(games, dict(k=1.0, hfa=0.0, carry=0.6, window=True, window_weight=0.5))
+    gap = lambda wk: (lambda r: r[IDX['KC']] - r[IDX['BUF']])(e.ratings(2026, wk))
+    assert gap(1) > gap(10) > gap(18) > gap(19) and abs(gap(19)) < 1e-9, [gap(w) for w in (1, 10, 18, 19)]
+    r = rate([dict(g(2026, 1, 10), w=0.5)], k=1e-6, hfa=0)
+    assert abs(r[IDX['KC']] - r[IDX['BUF']] - 10) < 1e-3, 'a weight changes how much a game counts, not what it says'
+
+
 def test_beats_home_team_on_2025():
     games = load_games()
     preds = Engine(games, load_params()).walk(2025, first_week=2)

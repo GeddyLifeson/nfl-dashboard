@@ -27,6 +27,8 @@ COACH = ['new_coach', 'mid_change']
 NAMES = ['base'] + EFF + LINEUP + SITU + COACH + extras.NAMES
 TEAM_LEVEL = ['base'] + EFF + COACH + ['qb538_level', 'wepa', 'wt', 'wt_early']   # features that describe the team itself (power rating)
 PRIOR_PLAYS, CARRY, SHRINK = 200.0, 0.6, 60.0
+WINDOW_WEIGHT = 0.5    # each of last season's games in the window counts this much
+WINDOW = True    # last season fades out one week per week played (see teamrate.last_season_window)
 TRAIN, TEST = tuple(range(2014, 2025)), (2025, 2026)
 PARAMS = 'sam_params.json'
 ALL_GAMES = 'cache/games_all.csv'
@@ -64,8 +66,10 @@ def adjusted(tg, metric, prior_off=None, prior_def=None, prior_plays=0.0):
     if prior_off is not None:
         b[:N] += prior_plays * prior_off; b[N:] += prior_plays * prior_def
     tot = tg[count].sum()
-    mean = tg[metric].sum() / tot if tot else 0.0
-    for o_, d_, c, v in zip(tg.posteam, tg.defteam, tg[count], tg[metric]):
+    mean = tg[metric].sum() / tot if tot else 0.0                 # league mean, every game counted in full
+    wt = tg['_w'].values if '_w' in tg else np.ones(len(tg))
+    for o_, d_, c, v, w_ in zip(tg.posteam, tg.defteam, tg[count], tg[metric], wt):
+        c, v = c * w_, v * w_
         if c > 0:
             o, d = IDX[o_], N + IDX[d_]
             M[o, o] += c; M[d, d] += c; M[o, d] += c; M[d, o] += c
@@ -79,8 +83,12 @@ class Context:
 
     def __init__(self, season, week, tg, prev_tg, eng, p, ss):
         past = tg[tg.week < week]
-        prior = {m: adjusted(prev_tg, m) for m in METRICS}
-        self.adj = {m: adjusted(past, m, CARRY * prior[m][0], CARRY * prior[m][1], PRIOR_PLAYS) for m in METRICS}
+        if WINDOW:                        # sliding window: last season's weeks >= week count in full, no separate prior
+            both = pd.concat([prev_tg[prev_tg.week >= week].assign(_w=WINDOW_WEIGHT), past.assign(_w=1.0)], ignore_index=True)
+            self.adj = {m: adjusted(both, m) for m in METRICS}
+        else:
+            prior = {m: adjusted(prev_tg, m) for m in METRICS}
+            self.adj = {m: adjusted(past, m, CARRY * prior[m][0], CARRY * prior[m][1], PRIOR_PLAYS) for m in METRICS}
         by = past.groupby('posteam')
         self.ng = by.size().to_dict()
         self.st = by['st'].mean().to_dict()
@@ -88,6 +96,8 @@ class Context:
         ordered = past.sort_values('week').groupby('posteam').coach
         self.cur_coach, self.first_coach = ordered.last().to_dict(), ordered.first().to_dict()
         self.prev_coach = prev_tg.sort_values('week').groupby('posteam').coach.last().to_dict()
+        if WINDOW and not eng.p.get('window'):
+            eng = Engine(eng.games, dict(eng.p, window=True, window_weight=WINDOW_WEIGHT))
         self.r_scores, self.p, self.ss, self.week = eng.ratings(season, week), p, ss, week
 
     def team(self, t):
@@ -208,6 +218,7 @@ def fit():
     blend_rows = [dict(r, f=dict(r['f'], _b=wsam * margin(m, r['f']) + (1 - wsam) * r['spread'])) for r in test]
     blend = score(dict(names=['_b'], mu=[0.0], sd=[1.0], b=[1.0], intercept=0.0), blend_rows, sig_blend)
     out = dict(made=str(pd.Timestamp.today().date()), trained_on=[TRAIN[0], TRAIN[-1]], tested_on=list(TEST), model=m, sigma=round(sigma, 2),
+               train_loso_mse=round(best[1], 2), window=dict(on=WINDOW, last_season_weight=WINDOW_WEIGHT if WINDOW else None),
                blend=dict(weight_on_sam=wsam, sigma=round(sig_blend, 2)),
                test=dict(sam=score(m, test, sigma), closing_line=dict(games=len(test), winners=round(float(np.mean((line[nt] > 0) == (y[nt] > 0))), 4),
                                                                      mse=round(float(np.mean((line - y) ** 2)), 1)),

@@ -2,8 +2,9 @@
 
 Every play of every game is put in one of a few buckets (clean dropbacks, designed runs, sacks, interceptions,
 lost fumbles, penalties, field goals, punts, kickoffs), each measured in expected points added per game. Each
-bucket is adjusted for the opponents faced, weighted toward recent games, and started from a share of last
-season. A regression fitted on past seasons then says how many points of FUTURE scoring margin each bucket is
+bucket is adjusted for the opponents faced and weighted toward recent games. Last season counts as a sliding
+window: one week of it drops out for each week played this season (all of it before week 1, none after week 18),
+and each of its games counts half (rating_params.json window_weight). A regression fitted on past seasons then says how many points of FUTURE scoring margin each bucket is
 worth (lucky buckets such as lost fumbles get little weight, repeatable ones such as clean passing get a lot).
 A team's rating is the sum: points better than an average team on a neutral field, split into parts
 (pass offense, run offense, pass defense, ...), plus the value of the current starting quarterback.
@@ -105,11 +106,21 @@ def solve(tg, weights, prior_o=None, prior_d=None, k=6.0, cats=CATS):
     return X[:N], X[N:]
 
 
+def last_season_window(prev, week):
+    """Sliding window: last season's games still counted before `week` of this season. One week of last season
+    drops out for each week played this season, so before week 1 all of last season counts, before week 2 its
+    weeks 2-18, and so on; from week 19 on (after week 18) only this season's games count. Every game counts in full."""
+    if prev is None or not len(prev):
+        return prev.iloc[0:0] if prev is not None else pd.DataFrame()
+    return prev[prev.week >= week]
+
+
 class Ratings:
     """Bucket ratings for any week, walking forward through the seasons so nothing from the future is used."""
 
-    def __init__(self, seasons, k=6.0, carry=0.6, decay=0.97, cats=CATS):
-        self.k, self.carry, self.decay, self.cats = k, carry, decay, cats
+    def __init__(self, seasons, k=6.0, carry=0.6, decay=0.97, cats=CATS, window=False, window_weight=1.0):
+        self.k, self.carry, self.decay, self.cats, self.window = k, carry, decay, cats, window
+        self.window_weight = window_weight
         self.tg = {s: team_games(s) for s in seasons}
         self.seasons = sorted(seasons)
         self._end, self._cache = {}, {}
@@ -127,6 +138,14 @@ class Ratings:
         if (season, week) not in self._cache:
             tg = self.tg[season]
             past = tg[tg.week < week]
+            if self.window:
+                prev = last_season_window(self.tg.get(season - 1), week)
+                both = pd.concat([prev, past], ignore_index=True)
+                t = np.concatenate([prev.week.values - 18.0, past.week.values]) if len(both) else np.zeros(0)   # weeks on one timeline
+                w = self.decay ** (t.max() - t) if len(both) else np.ones(0)
+                w[:len(prev)] *= self.window_weight
+                self._cache[(season, week)] = solve(both, w, None, None, self.k, self.cats)
+                return self._cache[(season, week)]
             last = past.week.max() if len(past) else 0
             w = self.decay ** (last - past.week.values) if len(past) else []
             po, pd_ = self._prior(season)
@@ -267,7 +286,7 @@ def current(season, week, games_path, qb_override=None):
     import traits
     sp = load()
     first = max(FIRST, season - 3)
-    R = Ratings(range(first, season + 1), sp['k'], sp['carry'], sp['decay'])
+    R = Ratings(range(first, season + 1), sp['k'], sp['carry'], sp['decay'], window=sp.get('window', False), window_weight=sp.get('window_weight', 1.0))
     sched = pd.read_csv(games_path)
     _, qb_now = qb_values(games_path, first=max(first, int(sched.season.min())), qb_override=qb_override)
     feats = R.features(season, week + 1)

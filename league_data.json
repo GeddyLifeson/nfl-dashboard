@@ -88,11 +88,11 @@
    "move": 0,
    "record": "11-1",
    "gp": 12,
-   "rating": 9.19,
+   "rating": 9.2,
    "score_rating": 6.56,
    "margin": 10.2,
    "sos": -1.0,
-   "sos_rank": 28,
+   "sos_rank": 27,
    "sow": 4.57,
    "sow_rank": 1,
    "sow_best": {
@@ -395,14 +395,14 @@
     "hon": 13
    },
    "rating_model": "SAM team rating",
-   "off_pts": 7.12,
+   "off_pts": 7.13,
    "def_pts": 1.72,
    "parts": {
     "Offense": 3.78,
     "Defense": 1.72,
     "Special teams": 0.29,
     "Penalties": 0.06,
-    "Quarterback": 3.34
+    "Quarterback": 3.35
    },
    "buckets": {
     "o_drop": 4.6,
@@ -441,12 +441,12 @@
    "move": 0,
    "record": "10-2",
    "gp": 12,
-   "rating": 7.41,
+   "rating": 7.42,
    "score_rating": 6.58,
    "margin": 8.8,
    "sos": -0.5,
    "sos_rank": 22,
-   "sow": 3.85,
+   "sow": 3.84,
    "sow_rank": 3,
    "sow_best": {
     "opp": "LAR",
@@ -748,14 +748,14 @@
     "hon": 9
    },
    "rating_model": "SAM team rating",
-   "off_pts": 5.04,
+   "off_pts": 5.05,
    "def_pts": 1.96,
    "parts": {
     "Offense": 3.34,
     "Defense": 1.96,
     "Special teams": 0.32,
     "Penalties": 0.1,
-    "Quarterback": 1.69
+    "Quarterback": 1.7
    },
    "buckets": {
     "o_drop": 1.57,
@@ -786,7 +786,7 @@
    "move": 1,
    "record": "8-4",
    "gp": 12,
-   "rating": 6.49,
+   "rating": 6.5,
    "score_rating": 6.55,
    "margin": 9.9,
    "sos": -0.8,
@@ -1093,14 +1093,14 @@
     "hon": 5
    },
    "rating_model": "SAM team rating",
-   "off_pts": 2.66,
+   "off_pts": 2.67,
    "def_pts": 3.69,
    "parts": {
     "Offense": 1.76,
     "Defense": 3.69,
     "Special teams": 0.54,
     "Penalties": -0.4,
-    "Quarterback": 0.9
+    "Quarterback": 0.91
    },
    "buckets": {
     "o_drop": 1.86,
@@ -1127,10 +1127,10 @@
    "move": 2,
    "record": "9-3",
    "gp": 12,
-   "rating": 6.38,
+   "rating": 6.39,
    "score_rating": 5.73,
    "margin": 9.3,
-   "sos": -1.8,
+   "sos": -1.7,
    "sos_rank": 32,
    "sow": 2.5,
    "sow_rank": 7,
@@ -1441,7 +1441,7 @@
     "Defense": 3.29,
     "Special teams": -0.33,
     "Penalties": -0.43,
-    "Quarterback": 2.27
+    "Quarterback": 2.28
    },
    "buckets": {
     "o_drop": 0.42,
@@ -1468,7 +1468,7 @@
    "move": -2,
    "record": "8-4",
    "gp": 12,
-   "rating": 6.2,
+   "rating": 6.21,
    "score_rating": 2.41,
    "margin": 6.3,
    "sos": -1.1,
@@ -1775,7 +1775,7 @@
     "hon": 5
    },
    "rating_model": "SAM team rating",
-   "off_pts": 5.1,
+   "off_pts": 5.11,
    "def_pts": 0.81,
    "parts": {
     "Offense": 1.88,
@@ -2127,7 +2127,7 @@
     "Defense": 2.47,
     "Special teams": -0.19,
     "Penalties": -0.08,
-    "Quarterback": 0.75
+    "Quarterback": 0.76
    },
    "buckets": {
     "o_drop": 1.55,
@@ -2154,12 +2154,12 @@
    "move": 0,
    "record": "10-2",
    "gp": 12,
-   "rating": 5.43,
+   "rating": 5.44,
    "score_rating": 4.6,
    "margin": 7.2,
-   "sos": 0.0,
+   "sos": -0.0,
    "sos_rank": 15,
-   "sow": 3.89,
+   "sow": 3.88,
    "sow_rank": 2,
    "sow_best": {
     "opp": "DET",
@@ -2468,7 +2468,7 @@
     "Defense": 1.67,
     "Special teams": -0.09,
     "Penalties": -0.03,
-    "Quarterback": 1.48
+    "Quarterback": 1.49
    },
    "buckets": {
     "o_drop": 1.35,
@@ -2499,11 +2499,11 @@
    "move": 0,
    "record": "9-3",
    "gp": 12,
-   "rating": 4.17,
+   "rating": 4.18,
    "score_rating": 4.26,
    "margin": 6.0,
    "sos": -1.0,
-   "sos_rank": 27,
+   "sos_rank": 28,
    "sow": 2.57,
    "sow_rank": 6,
    "sow_best": {
@@ -2806,14 +2806,14 @@
     "hon": 13
    },
    "rating_model": "SAM team rating",
-   "off_pts": 3.71,
+   "off_pts": 3.72,
    "def_pts": 0.67,
    "parts": {
     "Offense": 2.12,
     "Defense": 0.67,
     "Special teams": -0.14,
     "Penalties": -0.07,
-    "Quarterback": 1.59
+    "Quarterback": 1.6
    },
    "buckets": {
     "o_drop": 1.68,
@@ -2840,7 +2840,7 @@
    "move": 0,
    "record": "9-3",
    "gp": 12,
-   "rating": 3.36,
+   "rating": 3.37,
    "score_rating": 3.13,
    "margin": 4.3,
    "sos": 0.5,
@@ -3147,14 +3147,14 @@
     "hon": 3
    },
    "rating_model": "SAM team rating",
-   "off_pts": 1.03,
+   "off_pts": 1.04,
    "def_pts": 2.8,
    "parts": {
     "Offense": 0.67,
     "Defense": 2.8,
     "Special teams": 0.02,
     "Penalties": -0.49,
-    "Quarterback": 0.36
+    "Quarterback": 0.37
    },
    "buckets": {
     "o_drop": -1.06,
@@ -3176,12 +3176,12 @@
    "move": 1,
    "record": "7-5",
    "gp": 12,
-   "rating": 3.27,
+   "rating": 3.28,
    "score_rating": 5.44,
    "margin": 5.9,
    "sos": 0.2,
    "sos_rank": 13,
-   "sow": 0.96,
+   "sow": 0.95,
    "sow_rank": 14,
    "sow_best": {
     "opp": "KC",
@@ -3483,14 +3483,14 @@
     "hon": 15
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.55,
+   "off_pts": -0.54,
    "def_pts": 3.59,
    "parts": {
     "Offense": 0.84,
     "Defense": 3.59,
     "Special teams": 0.16,
     "Penalties": 0.07,
-    "Quarterback": -1.39
+    "Quarterback": -1.38
    },
    "buckets": {
     "o_drop": 0.95,
@@ -3517,10 +3517,10 @@
    "move": 2,
    "record": "9-3",
    "gp": 12,
-   "rating": 2.26,
+   "rating": 2.27,
    "score_rating": 3.2,
    "margin": 2.9,
-   "sos": 0.8,
+   "sos": 0.9,
    "sos_rank": 5,
    "sow": 3.31,
    "sow_rank": 4,
@@ -3824,7 +3824,7 @@
     "hon": 23
    },
    "rating_model": "SAM team rating",
-   "off_pts": 0.43,
+   "off_pts": 0.44,
    "def_pts": 1.72,
    "parts": {
     "Offense": 0.1,
@@ -3853,7 +3853,7 @@
    "move": -2,
    "record": "5-7",
    "gp": 12,
-   "rating": 2.24,
+   "rating": 2.25,
    "score_rating": 2.35,
    "margin": 3.1,
    "sos": -0.5,
@@ -4167,7 +4167,7 @@
     "Defense": 1.28,
     "Special teams": 0.05,
     "Penalties": 0.46,
-    "Quarterback": 1.33
+    "Quarterback": 1.34
    },
    "buckets": {
     "o_drop": 1.03,
@@ -4189,7 +4189,7 @@
    "move": -1,
    "record": "8-4",
    "gp": 12,
-   "rating": 1.9,
+   "rating": 1.91,
    "score_rating": 1.63,
    "margin": 3.2,
    "sos": -0.6,
@@ -4496,14 +4496,14 @@
     "hon": 6
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.31,
+   "off_pts": -0.3,
    "def_pts": 2.28,
    "parts": {
     "Offense": 0.53,
     "Defense": 2.28,
     "Special teams": 0.17,
     "Penalties": -0.24,
-    "Quarterback": -0.84
+    "Quarterback": -0.83
    },
    "buckets": {
     "o_drop": -1.79,
@@ -4525,7 +4525,7 @@
    "move": 1,
    "record": "7-5",
    "gp": 12,
-   "rating": 0.18,
+   "rating": 0.19,
    "score_rating": 1.34,
    "margin": 0.4,
    "sos": 0.8,
@@ -4832,14 +4832,14 @@
     "hon": 9
    },
    "rating_model": "SAM team rating",
-   "off_pts": 0.16,
+   "off_pts": 0.17,
    "def_pts": -0.02,
    "parts": {
     "Offense": -1.16,
     "Defense": -0.02,
     "Special teams": -0.19,
     "Penalties": 0.23,
-    "Quarterback": 1.32
+    "Quarterback": 1.33
    },
    "buckets": {
     "o_drop": 1.61,
@@ -4863,352 +4863,11 @@
    ]
   },
   {
-   "team": "New England Patriots",
-   "abbr": "NE",
-   "pos": 15,
-   "prev_pos": 17,
-   "move": 2,
-   "record": "7-5",
-   "gp": 12,
-   "rating": -0.1,
-   "score_rating": 2.06,
-   "margin": 0.5,
-   "sos": 0.9,
-   "sos_rank": 4,
-   "sow": 1.35,
-   "sow_rank": 12,
-   "sow_best": {
-    "opp": "BUF",
-    "value": 0.77
-   },
-   "sow_worst": {
-    "opp": "GB",
-    "value": -0.56
-   },
-   "off_avg": 13.6,
-   "def_avg": 10.5,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "22.7",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "374.2",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.352",
-     "rank": 20,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "2.2",
-     "rank": 16,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "31.2",
-     "rank": 2,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "130.7",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.7",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "31.5",
-     "rank": 20,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "243.5",
-     "rank": 10,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "40.5",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "80.0",
-     "rank": 2,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "21.3",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "2.2",
-     "rank": 31,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "7.5",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "59.5",
-     "rank": 16,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "18.8",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "300.8",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.325",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.8",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "23.3",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "91.8",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.8",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "32.4",
-     "rank": 16,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "209.0",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "37.1",
-     "rank": 11,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "42.9",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "18.0",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.2",
-     "rank": 20,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "2.2",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.7",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "-1.0",
-     "rank": 30,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Drake Maye",
-    "qb1rate": 92.8,
-    "qb1ypa": 8.0,
-    "qbrate": 92.8,
-    "qbsack": 5.7,
-    "hon": 6
-   },
-   "rating_model": "SAM team rating",
-   "off_pts": -0.95,
-   "def_pts": 0.72,
-   "parts": {
-    "Offense": 1.07,
-    "Defense": 0.72,
-    "Special teams": -0.04,
-    "Penalties": 0.17,
-    "Quarterback": -2.02
-   },
-   "buckets": {
-    "o_drop": 2.15,
-    "o_rush": 0.19,
-    "d_drop": -0.88,
-    "d_rush": 0.34,
-    "o_st": -0.09,
-    "n_pen": 0.27,
-    "o_int": -0.27,
-    "d_int": -0.07
-   },
-   "traits": [
-    [
-     "Strong passing game",
-     "Dropbacks produce far more than average, after adjusting for the defenses faced."
-    ]
-   ]
-  },
-  {
    "team": "Carolina Panthers",
    "abbr": "CAR",
-   "pos": 16,
+   "pos": 15,
    "prev_pos": 16,
-   "move": 0,
+   "move": 1,
    "record": "6-6",
    "gp": 12,
    "rating": -0.16,
@@ -5525,7 +5184,7 @@
     "Defense": -1.15,
     "Special teams": 0.14,
     "Penalties": 0.14,
-    "Quarterback": 0.37
+    "Quarterback": 0.38
    },
    "buckets": {
     "o_drop": -0.02,
@@ -5542,12 +5201,12 @@
   {
    "team": "Dallas Cowboys",
    "abbr": "DAL",
-   "pos": 17,
+   "pos": 16,
    "prev_pos": 14,
-   "move": -3,
+   "move": -2,
    "record": "5-8",
    "gp": 13,
-   "rating": -0.23,
+   "rating": -0.22,
    "score_rating": -1.4,
    "margin": -0.2,
    "sos": -1.4,
@@ -5854,14 +5513,14 @@
     "hon": 10
    },
    "rating_model": "SAM team rating",
-   "off_pts": 3.18,
+   "off_pts": 3.19,
    "def_pts": -3.73,
    "parts": {
     "Offense": 0.98,
     "Defense": -3.73,
     "Special teams": -0.23,
     "Penalties": 0.55,
-    "Quarterback": 2.2
+    "Quarterback": 2.21
    },
    "buckets": {
     "o_drop": 1.89,
@@ -5881,14 +5540,355 @@
    ]
   },
   {
+   "team": "New England Patriots",
+   "abbr": "NE",
+   "pos": 17,
+   "prev_pos": 18,
+   "move": 1,
+   "record": "7-5",
+   "gp": 12,
+   "rating": -0.33,
+   "score_rating": 2.06,
+   "margin": 0.5,
+   "sos": 0.9,
+   "sos_rank": 4,
+   "sow": 1.36,
+   "sow_rank": 12,
+   "sow_best": {
+    "opp": "BUF",
+    "value": 0.77
+   },
+   "sow_worst": {
+    "opp": "GB",
+    "value": -0.56
+   },
+   "off_avg": 13.6,
+   "def_avg": 10.5,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "22.7",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "374.2",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.352",
+     "rank": 20,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "2.2",
+     "rank": 16,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "31.2",
+     "rank": 2,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "130.7",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.7",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "31.5",
+     "rank": 20,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "243.5",
+     "rank": 10,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "40.5",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "80.0",
+     "rank": 2,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "21.3",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "2.2",
+     "rank": 31,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "7.5",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "59.5",
+     "rank": 16,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "18.8",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "300.8",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.325",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.8",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "23.3",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "91.8",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.8",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "32.4",
+     "rank": 16,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "209.0",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "37.1",
+     "rank": 11,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "42.9",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "18.0",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.2",
+     "rank": 20,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "2.2",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.7",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "-1.0",
+     "rank": 30,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Drake Maye",
+    "qb1rate": 92.8,
+    "qb1ypa": 8.0,
+    "qbrate": 92.8,
+    "qbsack": 5.7,
+    "hon": 6
+   },
+   "rating_model": "SAM team rating",
+   "off_pts": -1.19,
+   "def_pts": 0.72,
+   "parts": {
+    "Offense": 1.07,
+    "Defense": 0.72,
+    "Special teams": -0.04,
+    "Penalties": 0.17,
+    "Quarterback": -2.26
+   },
+   "buckets": {
+    "o_drop": 2.15,
+    "o_rush": 0.19,
+    "d_drop": -0.88,
+    "d_rush": 0.34,
+    "o_st": -0.09,
+    "n_pen": 0.27,
+    "o_int": -0.27,
+    "d_int": -0.07
+   },
+   "traits": [
+    [
+     "Strong passing game",
+     "Dropbacks produce far more than average, after adjusting for the defenses faced."
+    ]
+   ]
+  },
+  {
    "team": "Tampa Bay Buccaneers",
    "abbr": "TB",
    "pos": 18,
-   "prev_pos": 18,
-   "move": 0,
+   "prev_pos": 17,
+   "move": -1,
    "record": "4-8",
    "gp": 12,
-   "rating": -0.66,
+   "rating": -0.65,
    "score_rating": 0.01,
    "margin": 0.3,
    "sos": 0.6,
@@ -6195,14 +6195,14 @@
     "hon": 3
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.12,
+   "off_pts": -1.11,
    "def_pts": 0.51,
    "parts": {
     "Offense": -0.45,
     "Defense": 0.51,
     "Special teams": 0.21,
     "Penalties": -0.26,
-    "Quarterback": -0.67
+    "Quarterback": -0.66
    },
    "buckets": {
     "o_drop": -0.96,
@@ -6229,10 +6229,10 @@
    "move": 0,
    "record": "5-6-1",
    "gp": 12,
-   "rating": -1.3,
+   "rating": -1.29,
    "score_rating": -2.23,
    "margin": -1.8,
-   "sos": -0.7,
+   "sos": -0.6,
    "sos_rank": 24,
    "sow": -0.7,
    "sow_rank": 19,
@@ -6543,7 +6543,7 @@
     "Defense": -0.57,
     "Special teams": -0.08,
     "Penalties": -0.14,
-    "Quarterback": 0.68
+    "Quarterback": 0.69
    },
    "buckets": {
     "o_drop": -1.31,
@@ -6565,7 +6565,7 @@
    "move": 0,
    "record": "4-8",
    "gp": 12,
-   "rating": -1.69,
+   "rating": -1.68,
    "score_rating": -2.6,
    "margin": -4.6,
    "sos": -0.3,
@@ -6872,14 +6872,14 @@
     "hon": 12
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.32,
+   "off_pts": -0.31,
    "def_pts": -1.21,
    "parts": {
     "Offense": 0.05,
     "Defense": -1.21,
     "Special teams": 0.03,
     "Penalties": -0.19,
-    "Quarterback": -0.37
+    "Quarterback": -0.36
    },
    "buckets": {
     "o_drop": -0.27,
@@ -6901,7 +6901,7 @@
    "move": 0,
    "record": "7-4-1",
    "gp": 12,
-   "rating": -2.16,
+   "rating": -2.15,
    "score_rating": -1.22,
    "margin": 0.5,
    "sos": -0.4,
@@ -7215,7 +7215,7 @@
     "Defense": 0.27,
     "Special teams": -0.23,
     "Penalties": 0.14,
-    "Quarterback": -1.99
+    "Quarterback": -1.98
    },
    "buckets": {
     "o_drop": -0.44,
@@ -7237,7 +7237,7 @@
    "move": 0,
    "record": "3-9",
    "gp": 12,
-   "rating": -3.02,
+   "rating": -3.01,
    "score_rating": -4.24,
    "margin": -5.4,
    "sos": 0.3,
@@ -7250,7 +7250,7 @@
    },
    "sow_worst": {
     "opp": "LV",
-    "value": -0.75
+    "value": -0.74
    },
    "off_avg": 12.7,
    "def_avg": 23.3,
@@ -7544,14 +7544,14 @@
     "hon": 4
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.99,
+   "off_pts": -1.98,
    "def_pts": -0.9,
    "parts": {
     "Offense": -2.12,
     "Defense": -0.9,
     "Special teams": -0.56,
     "Penalties": 0.44,
-    "Quarterback": 0.13
+    "Quarterback": 0.14
    },
    "buckets": {
     "o_drop": 0.08,
@@ -7573,10 +7573,10 @@
    "move": 2,
    "record": "7-5",
    "gp": 12,
-   "rating": -3.22,
+   "rating": -3.2,
    "score_rating": -2.66,
    "margin": -1.5,
-   "sos": -0.2,
+   "sos": -0.1,
    "sos_rank": 16,
    "sow": 0.94,
    "sow_rank": 15,
@@ -7586,7 +7586,7 @@
    },
    "sow_worst": {
     "opp": "LV",
-    "value": -0.75
+    "value": -0.74
    },
    "off_avg": 25.3,
    "def_avg": 10.7,
@@ -7880,14 +7880,14 @@
     "hon": 6
    },
    "rating_model": "SAM team rating",
-   "off_pts": -2.94,
+   "off_pts": -2.93,
    "def_pts": 0.07,
    "parts": {
     "Offense": -1.2,
     "Defense": 0.07,
     "Special teams": -0.0,
     "Penalties": -0.34,
-    "Quarterback": -1.74
+    "Quarterback": -1.73
    },
    "buckets": {
     "o_drop": -1.14,
@@ -7909,7 +7909,7 @@
    "move": -1,
    "record": "3-9",
    "gp": 12,
-   "rating": -3.53,
+   "rating": -3.52,
    "score_rating": -3.63,
    "margin": -6.6,
    "sos": 2.6,
@@ -8223,7 +8223,7 @@
     "Defense": -1.5,
     "Special teams": -0.24,
     "Penalties": 0.07,
-    "Quarterback": -0.94
+    "Quarterback": -0.93
    },
    "buckets": {
     "o_drop": -1.85,
@@ -8250,12 +8250,12 @@
    "move": -1,
    "record": "2-10",
    "gp": 12,
-   "rating": -4.18,
+   "rating": -4.17,
    "score_rating": -7.26,
    "margin": -8.6,
    "sos": -0.2,
    "sos_rank": 17,
-   "sow": -4.08,
+   "sow": -4.07,
    "sow_rank": 30,
    "sow_best": {
     "opp": "IND",
@@ -8564,7 +8564,7 @@
     "Defense": -3.13,
     "Special teams": -0.02,
     "Penalties": 0.14,
-    "Quarterback": 0.73
+    "Quarterback": 0.74
    },
    "buckets": {
     "o_drop": -1.16,
@@ -8591,7 +8591,7 @@
    "move": 0,
    "record": "4-8",
    "gp": 12,
-   "rating": -4.47,
+   "rating": -4.46,
    "score_rating": -4.64,
    "margin": -3.8,
    "sos": -1.2,
@@ -8898,14 +8898,14 @@
     "hon": 3
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.93,
+   "off_pts": -1.92,
    "def_pts": -2.89,
    "parts": {
     "Offense": -1.34,
     "Defense": -2.89,
     "Special teams": 0.33,
     "Penalties": 0.03,
-    "Quarterback": -0.59
+    "Quarterback": -0.58
    },
    "buckets": {
     "o_drop": -1.33,
@@ -9234,14 +9234,14 @@
     "hon": 7
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.75,
+   "off_pts": -1.74,
    "def_pts": -2.94,
    "parts": {
     "Offense": -0.67,
     "Defense": -2.94,
     "Special teams": -0.02,
     "Penalties": -0.2,
-    "Quarterback": -1.08
+    "Quarterback": -1.07
    },
    "buckets": {
     "o_drop": -2.34,
@@ -9268,7 +9268,7 @@
    "move": 0,
    "record": "4-8",
    "gp": 12,
-   "rating": -5.54,
+   "rating": -5.53,
    "score_rating": -3.08,
    "margin": -5.8,
    "sos": 0.2,
@@ -9582,7 +9582,7 @@
     "Defense": -0.94,
     "Special teams": -0.11,
     "Penalties": 0.15,
-    "Quarterback": -2.22
+    "Quarterback": -2.21
    },
    "buckets": {
     "o_drop": -2.75,
@@ -9604,7 +9604,7 @@
    "move": 1,
    "record": "5-7",
    "gp": 12,
-   "rating": -6.44,
+   "rating": -6.43,
    "score_rating": -3.7,
    "margin": -4.1,
    "sos": 0.7,
@@ -9911,14 +9911,14 @@
     "hon": 2
    },
    "rating_model": "SAM team rating",
-   "off_pts": -3.94,
+   "off_pts": -3.93,
    "def_pts": -2.62,
    "parts": {
     "Offense": -1.97,
     "Defense": -2.62,
     "Special teams": 0.15,
     "Penalties": -0.03,
-    "Quarterback": -1.96
+    "Quarterback": -1.95
    },
    "buckets": {
     "o_drop": -0.2,
@@ -9940,7 +9940,7 @@
    "move": -1,
    "record": "1-11",
    "gp": 12,
-   "rating": -6.45,
+   "rating": -6.44,
    "score_rating": -5.59,
    "margin": -10.9,
    "sos": 0.5,
@@ -10254,7 +10254,7 @@
     "Defense": -1.88,
     "Special teams": -0.04,
     "Penalties": -0.09,
-    "Quarterback": -1.72
+    "Quarterback": -1.71
    },
    "buckets": {
     "o_drop": -2.7,
@@ -10281,7 +10281,7 @@
    "move": 0,
    "record": "4-9",
    "gp": 13,
-   "rating": -7.59,
+   "rating": -7.58,
    "score_rating": -6.31,
    "margin": -10.8,
    "sos": 1.9,
@@ -10588,14 +10588,14 @@
     "hon": 4
    },
    "rating_model": "SAM team rating",
-   "off_pts": -4.02,
+   "off_pts": -4.01,
    "def_pts": -3.66,
    "parts": {
     "Offense": -1.4,
     "Defense": -3.66,
     "Special teams": -0.06,
     "Penalties": 0.15,
-    "Quarterback": -2.62
+    "Quarterback": -2.61
    },
    "buckets": {
     "o_drop": -1.63,
@@ -10622,7 +10622,7 @@
    "margin": -11.2,
    "sos": 1.5,
    "sos_rank": 3,
-   "sow": -4.36,
+   "sow": -4.37,
    "sow_rank": 31,
    "sow_best": {
     "opp": "NYJ",
@@ -10931,7 +10931,7 @@
     "Defense": -2.35,
     "Special teams": -0.05,
     "Penalties": -0.1,
-    "Quarterback": -2.58
+    "Quarterback": -2.57
    },
    "buckets": {
     "o_drop": -3.01,
@@ -10960,7 +10960,7 @@
    "home": "NE",
    "neutral": false,
    "home_margin": -1.8,
-   "home_win": 0.445,
+   "home_win": 0.444,
    "line": -5.5,
    "results_margin": 0.9,
    "lineup_margin": -1.8,
@@ -10979,9 +10979,9 @@
     "to_margin": -1.25,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": -9.598,
-    "qb538_level": -5.255,
-    "wepa": -2.091,
+    "qb538": -9.507,
+    "qb538_level": -5.164,
+    "wepa": -2.284,
     "wt": 1.019,
     "wt_early": 0.0,
     "home": 1.0,
@@ -11043,7 +11043,7 @@
    "home": "BAL",
    "neutral": false,
    "home_margin": 2.1,
-   "home_win": 0.565,
+   "home_win": 0.563,
    "line": 2.5,
    "results_margin": -0.6,
    "lineup_margin": -1.3,
@@ -11062,9 +11062,9 @@
     "to_margin": -0.583,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -0.755,
-    "qb538_level": 0.689,
-    "wepa": -0.111,
+    "qb538": -0.754,
+    "qb538_level": 0.691,
+    "wepa": -0.327,
     "wt": 1.649,
     "wt_early": 0.0,
     "home": 1.0,
@@ -11121,7 +11121,7 @@
    "home": "CAR",
    "neutral": false,
    "home_margin": 4.3,
-   "home_win": 0.629,
+   "home_win": 0.63,
    "line": 5.5,
    "results_margin": 4.9,
    "lineup_margin": 5.7,
@@ -11140,9 +11140,9 @@
     "to_margin": 1.583,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 0.334,
-    "qb538_level": 0.788,
-    "wepa": 0.571,
+    "qb538": 0.335,
+    "qb538_level": 0.789,
+    "wepa": 0.72,
     "wt": -0.08,
     "wt_early": -0.0,
     "home": 1.0,
@@ -11200,8 +11200,8 @@
    "away": "KC",
    "home": "CIN",
    "neutral": false,
-   "home_margin": 2.1,
-   "home_win": 0.563,
+   "home_margin": 1.8,
+   "home_win": 0.556,
    "line": -3.0,
    "results_margin": -1.3,
    "lineup_margin": -1.6,
@@ -11220,9 +11220,9 @@
     "to_margin": -0.333,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": -0.345,
-    "qb538_level": 1.448,
-    "wepa": 0.976,
+    "qb538": -0.344,
+    "qb538_level": 1.447,
+    "wepa": 0.106,
     "wt": 0.0,
     "wt_early": 0.0,
     "home": 1.0,
@@ -11243,8 +11243,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": -2.2,
-    "win": 0.431,
+    "margin": -2.3,
+    "win": 0.43,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11280,8 +11280,8 @@
    "away": "ATL",
    "home": "CLE",
    "neutral": false,
-   "home_margin": 0.7,
-   "home_win": 0.522,
+   "home_margin": 0.9,
+   "home_win": 0.529,
    "line": 4.5,
    "results_margin": 3.0,
    "lineup_margin": 3.5,
@@ -11300,9 +11300,9 @@
     "to_margin": 0.917,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": -4.536,
-    "qb538_level": -3.725,
-    "wepa": 1.048,
+    "qb538": -4.537,
+    "qb538_level": -3.726,
+    "wepa": 1.866,
     "wt": -1.001,
     "wt_early": -0.0,
     "home": 1.0,
@@ -11323,8 +11323,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 3.9,
-    "win": 0.619,
+    "margin": 4.0,
+    "win": 0.62,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11376,9 +11376,9 @@
     "to_margin": 0.417,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": 0.301,
-    "qb538_level": 1.709,
-    "wepa": 6.855,
+    "qb538": 0.297,
+    "qb538_level": 1.704,
+    "wepa": 6.885,
     "wt": 2.238,
     "wt_early": 0.0,
     "home": 1.0,
@@ -11400,7 +11400,7 @@
    },
    "sam_market": {
     "margin": 8.7,
-    "win": 0.748,
+    "win": 0.749,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11437,8 +11437,8 @@
    "away": "CHI",
    "home": "MIA",
    "neutral": false,
-   "home_margin": -13.6,
-   "home_win": 0.148,
+   "home_margin": -14.1,
+   "home_win": 0.14,
    "line": -16.5,
    "results_margin": -9.3,
    "lineup_margin": -13.1,
@@ -11457,9 +11457,9 @@
     "to_margin": 0.167,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -0.953,
-    "qb538_level": -6.201,
-    "wepa": -6.561,
+    "qb538": -0.952,
+    "qb538_level": -6.2,
+    "wepa": -8.137,
     "wt": -3.217,
     "wt_early": -0.0,
     "home": 1.0,
@@ -11481,7 +11481,7 @@
    },
    "sam_market": {
     "margin": -16.1,
-    "win": 0.107,
+    "win": 0.106,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11519,8 +11519,8 @@
    "away": "DEN",
    "home": "NYJ",
    "neutral": false,
-   "home_margin": -3.1,
-   "home_win": 0.405,
+   "home_margin": -3.4,
+   "home_win": 0.396,
    "line": -3.0,
    "results_margin": -5.8,
    "lineup_margin": -6.1,
@@ -11539,9 +11539,9 @@
     "to_margin": -0.25,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 0.775,
-    "qb538_level": -1.38,
-    "wepa": -5.123,
+    "qb538": 0.776,
+    "qb538_level": -1.379,
+    "wepa": -6.234,
     "wt": -2.203,
     "wt_early": -0.0,
     "home": 1.0,
@@ -11562,8 +11562,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -3.0,
-    "win": 0.408,
+    "margin": -3.1,
+    "win": 0.406,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11596,8 +11596,8 @@
    "away": "IND",
    "home": "PHI",
    "neutral": false,
-   "home_margin": 5.2,
-   "home_win": 0.655,
+   "home_margin": 5.1,
+   "home_win": 0.653,
    "line": 3.0,
    "results_margin": 3.0,
    "lineup_margin": 5.0,
@@ -11616,9 +11616,9 @@
     "to_margin": 0.5,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 2.237,
-    "qb538_level": 2.442,
-    "wepa": 0.813,
+    "qb538": 2.226,
+    "qb538_level": 2.431,
+    "wepa": 0.622,
     "wt": 1.533,
     "wt_early": 0.0,
     "home": 1.0,
@@ -11640,7 +11640,7 @@
    },
    "sam_market": {
     "margin": 3.3,
-    "win": 0.602,
+    "win": 0.601,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11679,8 +11679,8 @@
    "away": "HOU",
    "home": "WAS",
    "neutral": false,
-   "home_margin": -0.0,
-   "home_win": 0.499,
+   "home_margin": -0.1,
+   "home_win": 0.497,
    "line": -2.5,
    "results_margin": -2.6,
    "lineup_margin": -1.7,
@@ -11699,9 +11699,9 @@
     "to_margin": 0.583,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 0.687,
-    "qb538_level": -0.572,
-    "wepa": -3.428,
+    "qb538": 0.686,
+    "qb538_level": -0.574,
+    "wepa": -3.687,
     "wt": -1.211,
     "wt_early": -0.0,
     "home": 1.0,
@@ -11723,7 +11723,7 @@
    },
    "sam_market": {
     "margin": -2.1,
-    "win": 0.435,
+    "win": 0.434,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11780,9 +11780,9 @@
     "to_margin": 0.917,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -2.824,
-    "qb538_level": -0.255,
-    "wepa": 3.854,
+    "qb538": -2.82,
+    "qb538_level": -0.256,
+    "wepa": 3.914,
     "wt": -1.792,
     "wt_early": -0.0,
     "home": 1.0,
@@ -11841,11 +11841,11 @@
    "away": "NYG",
    "home": "SEA",
    "neutral": false,
-   "home_margin": 8.9,
-   "home_win": 0.752,
-   "line": 7.5,
+   "home_margin": 9.0,
+   "home_win": 0.756,
+   "line": 7.0,
    "results_margin": 8.7,
-   "lineup_margin": 12.0,
+   "lineup_margin": 11.8,
    "model": "SAM multi-factor",
    "factors": {
     "base": 6.044,
@@ -11861,14 +11861,14 @@
     "to_margin": -0.25,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": 0.097,
+    "qb538": 0.099,
     "qb538_level": 0.241,
-    "wepa": 2.012,
+    "wepa": 3.1,
     "wt": 1.664,
     "wt_early": 0.0,
     "home": 1.0,
     "qb": 0.0,
-    "miss_OL": -0.16,
+    "miss_OL": 0.109,
     "miss_WR": 0.0,
     "miss_TE": 0.0,
     "miss_RB": -0.461,
@@ -11876,7 +11876,7 @@
     "miss_DL": -0.155,
     "miss_LB": -1.301,
     "miss_CB": -0.718,
-    "miss_S": -0.162,
+    "miss_S": -0.169,
     "rest": -1.0,
     "bye": 0.0,
     "tz_shift": -3.0,
@@ -11884,17 +11884,18 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 7.7,
-    "win": 0.724,
+    "margin": 7.3,
+    "win": 0.714,
     "weight_on_sam": 0.15
    },
    "lineup": {
     "SEA": {
-     "points": -0.7,
+     "points": -0.9,
      "qb": 0.0,
-     "injuries": -0.7,
+     "injuries": -0.9,
      "notes": [
       "Abraham Lucas (T, missed last game)",
+      "Anthony Bradford (G, missed last game)",
       "Christian Haynes (G, missed last game)",
       "AJ Finley (S, missed last game)"
      ]
@@ -11921,7 +11922,7 @@
    "home": "SF",
    "neutral": false,
    "home_margin": 5.4,
-   "home_win": 0.66,
+   "home_win": 0.662,
    "line": 5.5,
    "results_margin": 3.7,
    "lineup_margin": 4.5,
@@ -11941,8 +11942,8 @@
     "new_coach": 0.0,
     "mid_change": 0.0,
     "qb538": 0.208,
-    "qb538_level": 3.905,
-    "wepa": 4.094,
+    "qb538_level": 3.906,
+    "wepa": 4.326,
     "wt": -1.076,
     "wt_early": -0.0,
     "home": 1.0,
@@ -11999,8 +12000,8 @@
    "away": "BUF",
    "home": "GB",
    "neutral": false,
-   "home_margin": -2.6,
-   "home_win": 0.421,
+   "home_margin": -2.4,
+   "home_win": 0.428,
    "line": -2.5,
    "results_margin": -3.2,
    "lineup_margin": -3.2,
@@ -12021,7 +12022,7 @@
     "mid_change": 0.0,
     "qb538": -0.03,
     "qb538_level": -0.569,
-    "wepa": -4.81,
+    "wepa": -3.978,
     "wt": -0.528,
     "wt_early": -0.0,
     "home": 1.0,
@@ -12043,7 +12044,7 @@
    },
    "sam_market": {
     "margin": -2.5,
-    "win": 0.423,
+    "win": 0.424,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -12076,8 +12077,8 @@
    "away": "PIT",
    "home": "JAX",
    "neutral": false,
-   "home_margin": 5.3,
-   "home_win": 0.657,
+   "home_margin": 5.1,
+   "home_win": 0.652,
    "line": 6.5,
    "results_margin": 6.9,
    "lineup_margin": 5.4,
@@ -12096,9 +12097,9 @@
     "to_margin": -0.167,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": -0.071,
+    "qb538": -0.072,
     "qb538_level": 1.327,
-    "wepa": 5.365,
+    "wepa": 4.812,
     "wt": 0.106,
     "wt_early": 0.0,
     "home": 1.0,

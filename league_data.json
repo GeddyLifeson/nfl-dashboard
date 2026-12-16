@@ -11342,7 +11342,7 @@
    "neutral": false,
    "home_margin": -3.9,
    "home_win": 0.382,
-   "line": 3.5,
+   "line": 3.0,
    "results_margin": -2.8,
    "lineup_margin": -3.6,
    "model": "SAM multi-factor",
@@ -11383,8 +11383,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": 2.4,
-    "win": 0.573,
+    "margin": 2.0,
+    "win": 0.56,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11662,7 +11662,7 @@
    "neutral": false,
    "home_margin": 1.1,
    "home_win": 0.532,
-   "line": 1.5,
+   "line": -1.5,
    "results_margin": -2.1,
    "lineup_margin": -1.5,
    "model": "SAM multi-factor",
@@ -11703,8 +11703,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 1.4,
-    "win": 0.544,
+    "margin": -1.1,
+    "win": 0.466,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11983,7 +11983,7 @@
    "neutral": false,
    "home_margin": -4.7,
    "home_win": 0.36,
-   "line": -6.5,
+   "line": -7.0,
    "results_margin": -5.9,
    "lineup_margin": -7.5,
    "model": "SAM multi-factor",
@@ -12024,8 +12024,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": -6.2,
-    "win": 0.315,
+    "margin": -6.6,
+    "win": 0.304,
     "weight_on_sam": 0.15
    },
    "lineup": {

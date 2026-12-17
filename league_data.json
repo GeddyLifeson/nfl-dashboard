@@ -10946,7 +10946,7 @@
    "neutral": false,
    "home_margin": -10.5,
    "home_win": 0.211,
-   "line": -10.5,
+   "line": -10.0,
    "results_margin": -9.4,
    "lineup_margin": -10.2,
    "model": "SAM multi-factor",
@@ -10987,8 +10987,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -10.5,
-    "win": 0.208,
+    "margin": -10.1,
+    "win": 0.218,
     "weight_on_sam": 0.15
    },
    "lineup": {

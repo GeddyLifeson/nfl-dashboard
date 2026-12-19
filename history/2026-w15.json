@@ -242,7 +242,7 @@
    "home_win": 0.383,
    "line": -3.5,
    "results_margin": -1.8,
-   "lineup_margin": -3.5,
+   "lineup_margin": -4.6,
    "model": "SAM multi-factor",
    "factors": {
     "base": -2.235,
@@ -287,23 +287,24 @@
    },
    "lineup": {
     "CAR": {
-     "points": -1.9,
+     "points": -3.1,
      "qb": 0.0,
-     "injuries": -1.9,
+     "injuries": -3.1,
      "notes": [
-      "Darren Waller (TE, missed last game)",
-      "Patrick Jones II (LB, missed last game)",
+      "Devin Lloyd (LB, Out)",
+      "Patrick Jones II (LB, Out)",
+      "Darren Waller (TE, Doubtful)",
       "Akayleb Evans (CB, missed last game)",
-      "Marco Wilson (CB, missed last game)",
-      "Jaycee Horn (CB, missed last game)"
+      "Marco Wilson (CB, missed last game)"
      ]
     },
     "CIN": {
-     "points": -0.2,
+     "points": -0.3,
      "qb": 0.0,
-     "injuries": -0.2,
+     "injuries": -0.3,
      "notes": [
-      "Jalen Davis (CB, missed last game)"
+      "Jalen Davis (CB, missed last game)",
+      "Oren Burks (LB, Doubtful)"
      ]
     }
    }
@@ -319,7 +320,7 @@
    "home_win": 0.857,
    "line": 14.0,
    "results_margin": 9.8,
-   "lineup_margin": 12.7,
+   "lineup_margin": 11.6,
    "model": "SAM multi-factor",
    "factors": {
     "base": 8.394,
@@ -364,27 +365,27 @@
    },
    "lineup": {
     "GB": {
-     "points": -1.2,
+     "points": -2.3,
      "qb": 0.0,
-     "injuries": -1.2,
+     "injuries": -2.3,
      "notes": [
+      "Brandon Cisse (CB, Out)",
+      "Karl Brooks (DT, Out)",
       "Travis Glover (G, missed last game)",
       "John Williams (G, missed last game)",
-      "Edgerrin Cooper (LB, missed last game)",
-      "Aaron Banks (G, missed last game)",
-      "Jacob Monk (C, missed last game)"
+      "Edgerrin Cooper (LB, missed last game)"
      ]
     },
     "MIA": {
      "points": -4.1,
      "qb": -1.7,
-     "injuries": -2.4,
+     "injuries": -2.3,
      "notes": [
       "Kyle McCord starting instead of the usual QB (-1.7)",
       "Chris Johnson (CB, missed last game)",
       "Austin Jackson (T, missed last game)",
+      "Dante Trader (S, Doubtful)",
       "Malik Washington (WR, missed last game)",
-      "Ollie Gordon (RB, missed last game)",
       "Zach Sieler (DL, missed last game)"
      ]
     }
@@ -401,7 +402,7 @@
    "home_win": 0.381,
    "line": 3.5,
    "results_margin": -2.8,
-   "lineup_margin": -3.6,
+   "lineup_margin": -3.1,
    "model": "SAM multi-factor",
    "factors": {
     "base": -3.741,
@@ -446,15 +447,15 @@
    },
    "lineup": {
     "HOU": {
-     "points": -3.3,
+     "points": -2.8,
      "qb": 0.0,
-     "injuries": -3.3,
+     "injuries": -2.8,
      "notes": [
-      "Aireontae Ersery (T, missed last game)",
-      "Trent Brown (T, missed last game)",
-      "Jake Hansen (LB, missed last game)",
+      "Ed Ingram (G, Out)",
       "Azeez Al-Shaair (LB, missed last game)",
-      "Kayshon Boutte (WR, missed last game)"
+      "Kayshon Boutte (WR, missed last game)",
+      "David Montgomery (RB, missed last game)",
+      "Aireontae Ersery (T, Questionable)"
      ]
     },
     "JAX": {
@@ -482,7 +483,7 @@
    "home_win": 0.611,
    "line": 3.0,
    "results_margin": 2.1,
-   "lineup_margin": 2.4,
+   "lineup_margin": 1.2,
    "model": "SAM multi-factor",
    "factors": {
     "base": 1.651,
@@ -527,25 +528,27 @@
    },
    "lineup": {
     "NYG": {
-     "points": -2.0,
+     "points": -3.4,
      "qb": 0.0,
-     "injuries": -2.0,
+     "injuries": -3.4,
      "notes": [
+      "Francis Mauigoa (OL, Out)",
+      "Darnell Mooney (WR, Out)",
       "Greg Newsome II (CB, missed last game)",
       "Tremaine Edmunds (LB, missed last game)",
-      "Jason Pinnock (S, missed last game)",
-      "Chauncey Golston (DL, missed last game)",
-      "Colton Hood (CB, missed last game)"
+      "Jason Pinnock (S, missed last game)"
      ]
     },
     "CLE": {
-     "points": -2.3,
+     "points": -2.5,
      "qb": -1.0,
-     "injuries": -1.3,
+     "injuries": -1.4,
      "notes": [
       "Shedeur Sanders starting instead of the usual QB (-1.0)",
       "Carson Schwesinger (LB, missed last game)",
-      "Quinshon Judkins (RB, missed last game)"
+      "Quinshon Judkins (RB, Out)",
+      "Michael Hall (DT, Out)",
+      "Denzel Boston (WR, Questionable)"
      ]
     }
    }
@@ -561,7 +564,7 @@
    "home_win": 0.6,
    "line": 2.5,
    "results_margin": 5.6,
-   "lineup_margin": 7.0,
+   "lineup_margin": 9.2,
    "model": "SAM multi-factor",
    "factors": {
     "base": 5.505,
@@ -606,26 +609,27 @@
    },
    "lineup": {
     "PIT": {
-     "points": -1.0,
+     "points": -1.4,
      "qb": -0.4,
-     "injuries": -0.5,
+     "injuries": -0.9,
      "notes": [
       "Mason Rudolph starting instead of the usual QB (-0.4)",
       "Mason McCormick (G, missed last game)",
+      "Jack Sawyer (LB, Out)",
       "Rayshawn Jenkins (S, missed last game)",
       "Dylan Cook (T, missed last game)"
      ]
     },
     "BAL": {
-     "points": -2.4,
+     "points": -5.0,
      "qb": 0.0,
-     "injuries": -2.4,
+     "injuries": -5.0,
      "notes": [
+      "Nate Wiggins (CB, Out)",
       "Olaivavega Ioane (G, missed last game)",
       "Rashod Bateman (WR, missed last game)",
-      "Trey Hendrickson (LB, missed last game)",
-      "Tavius Robinson (LB, missed last game)",
-      "Jovaughn Gwyn (OL, missed last game)"
+      "Trey Hendrickson (LB, Out)",
+      "Devontez Walker (WR, Out)"
      ]
     }
    }
@@ -641,7 +645,7 @@
    "home_win": 0.623,
    "line": 6.5,
    "results_margin": 7.0,
-   "lineup_margin": 6.7,
+   "lineup_margin": 7.4,
    "model": "SAM multi-factor",
    "factors": {
     "base": 5.086,
@@ -686,26 +690,27 @@
    },
    "lineup": {
     "TB": {
-     "points": -1.2,
+     "points": -1.8,
      "qb": 0.0,
-     "injuries": -1.2,
+     "injuries": -1.8,
      "notes": [
       "Chris Godwin (WR, missed last game)",
-      "Antoine Winfield Jr. (S, missed last game)",
-      "Benjamin Morrison (CB, missed last game)",
-      "Benjamin Chukwuma (T, missed last game)"
+      "Bucky Irving (RB, Out)",
+      "Antoine Winfield Jr. (S, Out)",
+      "Alex Anzalone (LB, Questionable)",
+      "Benjamin Morrison (CB, missed last game)"
      ]
     },
     "NO": {
-     "points": -0.9,
+     "points": -2.2,
      "qb": 0.0,
-     "injuries": -0.9,
+     "injuries": -2.2,
      "notes": [
+      "Pete Werner (LB, Out)",
       "Justin Reid (S, missed last game)",
       "Asim Richards (OL, missed last game)",
-      "Martin Emerson (CB, missed last game)",
-      "Nathan Shepherd (DL, missed last game)",
-      "Jeremiah Wright (G, missed last game)"
+      "Martin Emerson (CB, Out)",
+      "Nathan Shepherd (DL, missed last game)"
      ]
     }
    }
@@ -766,28 +771,28 @@
    },
    "lineup": {
     "TEN": {
-     "points": -2.3,
+     "points": -2.6,
      "qb": 0.0,
-     "injuries": -2.3,
+     "injuries": -2.6,
      "notes": [
       "Dan Moore (T, missed last game)",
-      "Peter Skoronski (G, missed last game)",
       "Alontae Taylor (CB, missed last game)",
       "Amani Hooker (S, missed last game)",
-      "Jeffery Simmons (DT, missed last game)"
+      "Jeffery Simmons (DT, missed last game)",
+      "Wan'Dale Robinson (WR, missed last game)"
      ]
     },
     "IND": {
-     "points": -2.9,
+     "points": -3.2,
      "qb": -0.4,
-     "injuries": -2.5,
+     "injuries": -2.9,
      "notes": [
       "Anthony Richardson Sr. starting instead of the usual QB (-0.4)",
       "Akeem Davis-Gaither (LB, missed last game)",
       "Josh Downs (WR, missed last game)",
       "Quenton Nelson (G, missed last game)",
       "DeForest Buckner (DT, missed last game)",
-      "Keenan Allen (WR, missed last game)"
+      "Andrew Ogletree (TE, Out)"
      ]
     }
    }
@@ -803,7 +808,7 @@
    "home_win": 0.621,
    "line": 5.5,
    "results_margin": 4.1,
-   "lineup_margin": 4.6,
+   "lineup_margin": 4.8,
    "model": "SAM multi-factor",
    "factors": {
     "base": 3.47,
@@ -848,26 +853,28 @@
    },
    "lineup": {
     "WAS": {
-     "points": -1.3,
+     "points": -1.4,
      "qb": 0.0,
-     "injuries": -1.3,
+     "injuries": -1.4,
      "notes": [
-      "Antonio Williams (WR, missed last game)",
-      "Charles Omenihu (DE, missed last game)",
+      "Charles Omenihu (DE, Out)",
       "Daron Payne (DT, missed last game)",
+      "Dyami Brown (WR, Out)",
       "Javon Kinlaw (DT, missed last game)",
       "Terry McLaurin (WR, missed last game)"
      ]
     },
     "ATL": {
-     "points": -1.8,
+     "points": -2.1,
      "qb": -0.7,
-     "injuries": -1.1,
+     "injuries": -1.4,
      "notes": [
       "Andy Dalton starting instead of the usual QB (-0.7)",
       "Ryan Neuzil (OL, missed last game)",
       "Jessie Bates III (S, missed last game)",
-      "Divine Deablo (LB, missed last game)"
+      "Divine Deablo (LB, missed last game)",
+      "Billy Bowman (CB, Out)",
+      "Bijan Robinson (RB, Questionable)"
      ]
     }
    }
@@ -946,7 +953,9 @@
      "injuries": -0.3,
      "notes": [
       "Jordan Meredith (OL, missed last game)",
-      "Jarvis Brownlee (DB, missed last game)"
+      "Jarvis Brownlee (DB, missed last game)",
+      "Marcelino McCrary-Ball (LB, Questionable)",
+      "Max Mitchell (OL, Questionable)"
      ]
     }
    }
@@ -962,7 +971,7 @@
    "home_win": 0.582,
    "line": 3.5,
    "results_margin": 7.6,
-   "lineup_margin": 6.5,
+   "lineup_margin": 5.7,
    "model": "SAM multi-factor",
    "factors": {
     "base": 5.883,
@@ -1007,15 +1016,15 @@
    },
    "lineup": {
     "LAR": {
-     "points": -3.0,
+     "points": -3.8,
      "qb": 0.0,
-     "injuries": -3.0,
+     "injuries": -3.8,
      "notes": [
-      "Josh Wallace (CB, missed last game)",
+      "Josh Wallace (CB, Out)",
       "Puka Nacua (WR, missed last game)",
       "Jaylen Watson (CB, missed last game)",
-      "Davante Adams (WR, missed last game)",
-      "Beaux Limmer (OL, missed last game)"
+      "Omar Speights (LB, Out)",
+      "Davante Adams (WR, missed last game)"
      ]
     },
     "DAL": {
@@ -1025,8 +1034,9 @@
      "notes": [
       "DaRon Bland (CB, missed last game)",
       "T.J. Bass (G, missed last game)",
-      "Jake Ferguson (TE, missed last game)",
-      "Jaishawn Barham (LB, missed last game)"
+      "Jaishawn Barham (LB, missed last game)",
+      "Jake Ferguson (TE, Questionable)",
+      "KaVontae Turpin (WR, Questionable)"
      ]
     }
    }
@@ -1042,7 +1052,7 @@
    "home_win": 0.368,
    "line": -7.0,
    "results_margin": -5.9,
-   "lineup_margin": -7.5,
+   "lineup_margin": -7.2,
    "model": "SAM multi-factor",
    "factors": {
     "base": -3.648,
@@ -1087,20 +1097,24 @@
    },
    "lineup": {
     "LV": {
-     "points": -2.3,
+     "points": -2.5,
      "qb": -1.5,
-     "injuries": -0.8,
+     "injuries": -1.0,
      "notes": [
       "Fernando Mendoza starting instead of the usual QB (-1.5)",
       "Darien Porter (CB, missed last game)",
-      "Jackson Powers-Johnson (G, missed last game)"
+      "Jackson Powers-Johnson (G, missed last game)",
+      "Trey Zuhn (G, Questionable)",
+      "Jack Bech (WR, Questionable)",
+      "JJ Pegues (DT, Questionable)"
      ]
     },
     "DEN": {
-     "points": -0.7,
+     "points": -1.2,
      "qb": 0.0,
-     "injuries": -0.7,
+     "injuries": -1.2,
      "notes": [
+      "Jonathon Cooper (LB, Out)",
       "Jonah Elliss (LB, missed last game)",
       "Taylor Rapp (S, missed last game)",
       "Kris Abrams-Draine (CB, missed last game)"
@@ -1119,7 +1133,7 @@
    "home_win": 0.532,
    "line": 4.5,
    "results_margin": 1.3,
-   "lineup_margin": 1.0,
+   "lineup_margin": 1.7,
    "model": "SAM multi-factor",
    "factors": {
     "base": 2.553,
@@ -1176,15 +1190,15 @@
      ]
     },
     "DET": {
-     "points": -2.3,
+     "points": -3.0,
      "qb": 0.0,
-     "injuries": -2.3,
+     "injuries": -3.0,
      "notes": [
+      "Blake Miller (T, Out)",
       "Penei Sewell (T, missed last game)",
       "Jahmyr Gibbs (RB, missed last game)",
       "Aidan Hutchinson (DE, missed last game)",
-      "Jack Campbell (LB, missed last game)",
-      "Ben Bartch (OL, missed last game)"
+      "Jack Campbell (LB, missed last game)"
      ]
     }
    }

@@ -1,9 +1,8 @@
 {
  "season": 2026,
  "week": 15,
- "through": "Dec 17",
+ "through": "Dec 19",
  "not_yet_played": [
-  "Seattle Seahawks at Philadelphia Eagles",
   "Chicago Bears at Buffalo Bills",
   "Cincinnati Bengals at Carolina Panthers",
   "Miami Dolphins at Green Bay Packers",
@@ -806,7 +805,7 @@
    "move": 1,
    "record": "9-4",
    "gp": 13,
-   "rating": 6.97,
+   "rating": 6.96,
    "score_rating": 2.92,
    "margin": 6.6,
    "sos": -0.9,
@@ -1801,7 +1800,7 @@
     "Defense": 3.02,
     "Special teams": -0.26,
     "Penalties": -0.24,
-    "Quarterback": 1.81
+    "Quarterback": 1.82
    },
    "buckets": {
     "o_drop": 0.95,
@@ -2142,7 +2141,7 @@
     "Defense": 1.56,
     "Special teams": -0.05,
     "Penalties": 0.09,
-    "Quarterback": 1.19
+    "Quarterback": 1.18
    },
    "buckets": {
     "o_drop": 1.28,
@@ -2171,15 +2170,15 @@
    "pos": 7,
    "prev_pos": 7,
    "move": 0,
-   "record": "8-5",
-   "gp": 13,
+   "record": "9-5",
+   "gp": 14,
    "rating": 4.4,
-   "score_rating": 6.33,
+   "score_rating": 6.29,
    "margin": 7.6,
-   "sos": 0.3,
-   "sos_rank": 13,
-   "sow": 1.39,
-   "sow_rank": 11,
+   "sos": -0.3,
+   "sos_rank": 19,
+   "sow": 1.73,
+   "sow_rank": 10,
    "sow_best": {
     "opp": "KC",
     "value": 0.62
@@ -2517,7 +2516,7 @@
    "rating": 4.2,
    "score_rating": 3.94,
    "margin": 6.1,
-   "sos": -1.1,
+   "sos": -1.2,
    "sos_rank": 31,
    "sow": 2.91,
    "sow_rank": 6,
@@ -2859,7 +2858,7 @@
    "score_rating": 4.2,
    "margin": 4.0,
    "sos": 0.0,
-   "sos_rank": 16,
+   "sos_rank": 15,
    "sow": 0.47,
    "sow_rank": 16,
    "sow_best": {
@@ -3196,7 +3195,7 @@
    "move": 0,
    "record": "10-3",
    "gp": 13,
-   "rating": 2.94,
+   "rating": 2.93,
    "score_rating": 3.25,
    "margin": 4.1,
    "sos": 0.5,
@@ -3533,7 +3532,7 @@
    "record": "10-3",
    "gp": 13,
    "rating": 1.67,
-   "score_rating": 3.05,
+   "score_rating": 3.04,
    "margin": 2.8,
    "sos": 0.5,
    "sos_rank": 7,
@@ -4214,7 +4213,7 @@
    "record": "7-6",
    "gp": 13,
    "rating": 1.01,
-   "score_rating": -0.91,
+   "score_rating": -0.9,
    "margin": 0.5,
    "sos": -0.8,
    "sos_rank": 25,
@@ -4891,19 +4890,19 @@
    "record": "8-5",
    "gp": 13,
    "rating": 0.7,
-   "score_rating": 1.15,
+   "score_rating": 1.16,
    "margin": 1.5,
    "sos": -0.1,
-   "sos_rank": 19,
+   "sos_rank": 18,
    "sow": 1.46,
-   "sow_rank": 10,
+   "sow_rank": 11,
    "sow_best": {
     "opp": "CIN",
     "value": 0.65
    },
    "sow_worst": {
     "opp": "PHI",
-    "value": -0.66
+    "value": -0.67
    },
    "off_avg": 17.9,
    "def_avg": 10.1,
@@ -5204,7 +5203,7 @@
     "Defense": 1.83,
     "Special teams": 0.21,
     "Penalties": -0.3,
-    "Quarterback": -1.1
+    "Quarterback": -1.09
    },
    "buckets": {
     "o_drop": -2.08,
@@ -5567,7 +5566,7 @@
    "move": 0,
    "record": "5-8",
    "gp": 13,
-   "rating": -0.07,
+   "rating": -0.08,
    "score_rating": -1.41,
    "margin": -0.2,
    "sos": -1.3,
@@ -5909,7 +5908,7 @@
    "record": "6-6-1",
    "gp": 13,
    "rating": -0.39,
-   "score_rating": -2.05,
+   "score_rating": -2.04,
    "margin": -1.5,
    "sos": -0.6,
    "sos_rank": 21,
@@ -5921,7 +5920,7 @@
    },
    "sow_worst": {
     "opp": "PHI",
-    "value": -0.66
+    "value": -0.67
    },
    "off_avg": 15.5,
    "def_avg": 21.7,
@@ -6245,7 +6244,7 @@
    "record": "7-6",
    "gp": 13,
    "rating": -0.6,
-   "score_rating": 2.01,
+   "score_rating": 2.0,
    "margin": 0.4,
    "sos": 1.2,
    "sos_rank": 4,
@@ -6887,7 +6886,7 @@
     "hon": 6
    },
    "rating_model": "SAM team rating",
-   "off_pts": -1.59,
+   "off_pts": -1.58,
    "def_pts": 0.6,
    "parts": {
     "Offense": -0.34,
@@ -6920,7 +6919,7 @@
    "score_rating": -2.45,
    "margin": -4.3,
    "sos": -0.0,
-   "sos_rank": 17,
+   "sos_rank": 16,
    "sow": -2.52,
    "sow_rank": 24,
    "sow_best": {
@@ -7252,11 +7251,11 @@
    "move": 0,
    "record": "7-5-1",
    "gp": 13,
-   "rating": -2.73,
+   "rating": -2.74,
    "score_rating": -2.09,
    "margin": -1.7,
    "sos": -0.1,
-   "sos_rank": 18,
+   "sos_rank": 17,
    "sow": 0.92,
    "sow_rank": 15,
    "sow_best": {
@@ -7588,13 +7587,13 @@
    "move": 0,
    "record": "4-9",
    "gp": 13,
-   "rating": -3.3,
-   "score_rating": -2.76,
+   "rating": -3.29,
+   "score_rating": -2.75,
    "margin": -4.8,
    "sos": -0.6,
    "sos_rank": 20,
    "sow": -2.71,
-   "sow_rank": 27,
+   "sow_rank": 26,
    "sow_best": {
     "opp": "WAS",
     "value": 0.49
@@ -7895,7 +7894,7 @@
     "hon": 7
    },
    "rating_model": "SAM team rating",
-   "off_pts": -0.69,
+   "off_pts": -0.68,
    "def_pts": -2.15,
    "parts": {
     "Offense": -0.01,
@@ -7935,7 +7934,7 @@
    "sos": -0.8,
    "sos_rank": 26,
    "sow": -2.71,
-   "sow_rank": 28,
+   "sow_rank": 27,
    "sow_best": {
     "opp": "TEN",
     "value": 0.45
@@ -8605,7 +8604,7 @@
    "score_rating": -4.88,
    "margin": -6.3,
    "sos": 0.3,
-   "sos_rank": 12,
+   "sos_rank": 13,
    "sow": -3.39,
    "sow_rank": 29,
    "sow_best": {
@@ -9278,7 +9277,7 @@
    "move": 0,
    "record": "3-10",
    "gp": 13,
-   "rating": -5.78,
+   "rating": -5.79,
    "score_rating": -4.15,
    "margin": -7.2,
    "sos": 2.3,
@@ -9619,8 +9618,8 @@
    "move": 0,
    "record": "4-9",
    "gp": 13,
-   "rating": -6.11,
-   "score_rating": -6.35,
+   "rating": -6.1,
+   "score_rating": -6.36,
    "margin": -10.8,
    "sos": 1.7,
    "sos_rank": 3,
@@ -9933,7 +9932,7 @@
     "Defense": -3.14,
     "Special teams": -0.01,
     "Penalties": 0.14,
-    "Quarterback": -1.78
+    "Quarterback": -1.77
    },
    "buckets": {
     "o_drop": -1.55,
@@ -9953,15 +9952,15 @@
    "pos": 30,
    "prev_pos": 30,
    "move": 0,
-   "record": "4-9",
-   "gp": 13,
-   "rating": -7.45,
-   "score_rating": -4.47,
+   "record": "4-10",
+   "gp": 14,
+   "rating": -7.46,
+   "score_rating": -4.44,
    "margin": -7.5,
-   "sos": 0.0,
-   "sos_rank": 15,
-   "sow": -2.63,
-   "sow_rank": 26,
+   "sos": 0.3,
+   "sos_rank": 12,
+   "sow": -3.05,
+   "sow_rank": 28,
    "sow_best": {
     "opp": "DAL",
     "value": 0.56
@@ -10269,7 +10268,7 @@
     "Defense": -1.74,
     "Special teams": -0.14,
     "Penalties": -0.0,
-    "Quarterback": -2.69
+    "Quarterback": -2.7
    },
    "buckets": {
     "o_drop": -3.21,
@@ -10605,7 +10604,7 @@
     "Defense": -2.95,
     "Special teams": 0.28,
     "Penalties": -0.07,
-    "Quarterback": -2.25
+    "Quarterback": -2.24
    },
    "buckets": {
     "o_drop": -0.05,
@@ -10628,7 +10627,7 @@
    "record": "1-12",
    "gp": 13,
    "rating": -8.59,
-   "score_rating": -6.49,
+   "score_rating": -6.5,
    "margin": -10.8,
    "sos": 1.9,
    "sos_rank": 2,
@@ -10963,88 +10962,6 @@
  ],
  "upcoming": [
   {
-   "id": "2026_15_SEA_PHI",
-   "week": 15,
-   "day": "2026-12-19",
-   "away": "SEA",
-   "home": "PHI",
-   "neutral": false,
-   "home_margin": -7.4,
-   "home_win": 0.286,
-   "line": -11.5,
-   "results_margin": -8.8,
-   "lineup_margin": -12.6,
-   "model": "SAM multi-factor",
-   "factors": {
-    "base": -7.632,
-    "off_epa": -0.1,
-    "def_epa": 0.158,
-    "off_pass_epa": -0.167,
-    "def_pass_epa": 0.197,
-    "off_rush_epa": 0.0,
-    "def_rush_epa": 0.078,
-    "off_success": -0.072,
-    "def_success": 0.064,
-    "st": -0.814,
-    "to_margin": -0.308,
-    "new_coach": 0.0,
-    "mid_change": 0.0,
-    "qb538": 4.532,
-    "qb538_level": 1.989,
-    "wepa": -7.921,
-    "wt": -0.071,
-    "wt_early": -0.0,
-    "home": 1.0,
-    "qb": -4.789,
-    "miss_OL": -0.549,
-    "miss_WR": 0.332,
-    "miss_TE": 0.421,
-    "miss_RB": 0.163,
-    "miss_EDGE": 0.0,
-    "miss_DL": 0.325,
-    "miss_LB": 0.926,
-    "miss_CB": 0.719,
-    "miss_S": -0.072,
-    "rest": 0.0,
-    "bye": 0.0,
-    "tz_shift": 3.0,
-    "west_early": 0.0,
-    "wind_x_pass": -0.0
-   },
-   "sam_market": {
-    "margin": -10.9,
-    "win": 0.2,
-    "weight_on_sam": 0.15
-   },
-   "lineup": {
-    "PHI": {
-     "points": -6.2,
-     "qb": -1.6,
-     "injuries": -4.6,
-     "notes": [
-      "Joe Milton III starting instead of the usual QB (-1.6)",
-      "Riq Woolen (CB, Out)",
-      "Darius Cooper (WR, Out)",
-      "Zack Baun (LB, missed last game)",
-      "Dallas Goedert (TE, Out)",
-      "Jeremiah Trotter Jr. (LB, missed last game)"
-     ]
-    },
-    "SEA": {
-     "points": -2.4,
-     "qb": 0.0,
-     "injuries": -2.4,
-     "notes": [
-      "Ty Okada (S, Out)",
-      "Abraham Lucas (T, missed last game)",
-      "DeMarcus Lawrence (LB, Out)",
-      "Anthony Bradford (G, missed last game)",
-      "Nehemiah Pritchett (CB, Out)"
-     ]
-    }
-   }
-  },
-  {
    "id": "2026_15_CHI_BUF",
    "week": 15,
    "day": "2026-12-19",
@@ -11072,7 +10989,7 @@
     "new_coach": 1.0,
     "mid_change": 0.0,
     "qb538": -0.297,
-    "qb538_level": 1.999,
+    "qb538_level": 1.996,
     "wepa": 0.971,
     "wt": 0.608,
     "wt_early": 0.0,
@@ -11132,7 +11049,7 @@
    "neutral": false,
    "home_margin": -3.9,
    "home_win": 0.383,
-   "line": -3.5,
+   "line": -3.0,
    "results_margin": -1.8,
    "lineup_margin": -4.6,
    "model": "SAM multi-factor",
@@ -11150,7 +11067,7 @@
     "to_margin": 0.462,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": -0.243,
+    "qb538": -0.242,
     "qb538_level": -3.402,
     "wepa": -2.762,
     "wt": -1.649,
@@ -11173,8 +11090,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -3.6,
-    "win": 0.392,
+    "margin": -3.1,
+    "win": 0.404,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11228,7 +11145,7 @@
     "to_margin": 0.615,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": 0.538,
+    "qb538": 0.533,
     "qb538_level": 6.386,
     "wepa": 5.752,
     "wt": 3.297,
@@ -11373,7 +11290,7 @@
    "neutral": false,
    "home_margin": 3.7,
    "home_win": 0.611,
-   "line": 3.0,
+   "line": 2.5,
    "results_margin": 2.1,
    "lineup_margin": 1.2,
    "model": "SAM multi-factor",
@@ -11391,8 +11308,8 @@
     "to_margin": -0.154,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 3.293,
-    "qb538_level": 1.689,
+    "qb538": 3.297,
+    "qb538_level": 1.699,
     "wepa": -0.369,
     "wt": 1.067,
     "wt_early": 0.0,
@@ -11414,8 +11331,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": 3.1,
-    "win": 0.595,
+    "margin": 2.7,
+    "win": 0.582,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11453,13 +11370,13 @@
    "home": "PIT",
    "neutral": false,
    "home_margin": 3.3,
-   "home_win": 0.601,
+   "home_win": 0.6,
    "line": 2.5,
    "results_margin": 5.6,
    "lineup_margin": 9.2,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 5.505,
+    "base": 5.504,
     "off_epa": -0.04,
     "def_epa": -0.07,
     "off_pass_epa": -0.079,
@@ -11472,8 +11389,8 @@
     "to_margin": 1.231,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 0.367,
-    "qb538_level": -0.407,
+    "qb538": 0.208,
+    "qb538_level": -0.541,
     "wepa": 1.477,
     "wt": -1.638,
     "wt_early": -0.0,
@@ -11496,7 +11413,7 @@
    },
    "sam_market": {
     "margin": 2.6,
-    "win": 0.581,
+    "win": 0.58,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11535,7 +11452,7 @@
    "neutral": false,
    "home_margin": 4.1,
    "home_win": 0.623,
-   "line": 6.5,
+   "line": 7.0,
    "results_margin": 7.0,
    "lineup_margin": 7.4,
    "model": "SAM multi-factor",
@@ -11576,8 +11493,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": 6.1,
-    "win": 0.683,
+    "margin": 6.6,
+    "win": 0.694,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11616,7 +11533,7 @@
    "neutral": false,
    "home_margin": 1.1,
    "home_win": 0.534,
-   "line": -1.5,
+   "line": 1.5,
    "results_margin": -2.1,
    "lineup_margin": -1.5,
    "model": "SAM multi-factor",
@@ -11634,8 +11551,8 @@
     "to_margin": 0.769,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -2.373,
-    "qb538_level": 0.975,
+    "qb538": -2.372,
+    "qb538_level": 0.973,
     "wepa": -2.16,
     "wt": -0.634,
     "wt_early": -0.0,
@@ -11657,8 +11574,8 @@
     "wind_x_pass": 0.0
    },
    "sam_market": {
-    "margin": -1.1,
-    "win": 0.466,
+    "margin": 1.4,
+    "win": 0.544,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -11703,7 +11620,7 @@
    "lineup_margin": 4.8,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 3.47,
+    "base": 3.468,
     "off_epa": 0.034,
     "def_epa": 0.029,
     "off_pass_epa": 0.089,
@@ -11716,8 +11633,8 @@
     "to_margin": 1.769,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": 1.017,
-    "qb538_level": 2.998,
+    "qb538": 1.015,
+    "qb538_level": 2.996,
     "wepa": 1.085,
     "wt": 0.032,
     "wt_early": 0.0,
@@ -11785,7 +11702,7 @@
    "lineup_margin": -3.0,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -0.388,
+    "base": -0.387,
     "off_epa": -0.013,
     "def_epa": 0.027,
     "off_pass_epa": -0.04,
@@ -11798,7 +11715,7 @@
     "to_margin": -0.923,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": 4.239,
+    "qb538": 4.242,
     "qb538_level": 3.452,
     "wepa": -1.561,
     "wt": -1.056,
@@ -11866,7 +11783,7 @@
    "lineup_margin": 5.7,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 5.883,
+    "base": 5.884,
     "off_epa": -0.029,
     "def_epa": -0.199,
     "off_pass_epa": -0.051,
@@ -12109,7 +12026,7 @@
    "lineup_margin": 8.0,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 3.589,
+    "base": 3.59,
     "off_epa": 0.011,
     "def_epa": -0.058,
     "off_pass_epa": -0.04,
@@ -12122,8 +12039,8 @@
     "to_margin": 0.923,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 6.25,
-    "qb538_level": 7.708,
+    "qb538": 6.248,
+    "qb538_level": 7.706,
     "wepa": 1.922,
     "wt": 0.0,
     "wt_early": 0.0,
@@ -12184,12 +12101,12 @@
    "neutral": false,
    "home_margin": -2.0,
    "home_win": 0.438,
-   "line": -6.5,
-   "results_margin": -4.8,
-   "lineup_margin": -6.4,
+   "line": -8.5,
+   "results_margin": -4.7,
+   "lineup_margin": -6.3,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -3.919,
+    "base": -3.935,
     "off_epa": -0.102,
     "def_epa": 0.015,
     "off_pass_epa": -0.174,
@@ -12203,7 +12120,7 @@
     "new_coach": 0.0,
     "mid_change": 0.0,
     "qb538": 4.127,
-    "qb538_level": -1.01,
+    "qb538_level": -1.008,
     "wepa": -5.057,
     "wt": 0.416,
     "wt_early": 0.0,
@@ -12225,8 +12142,8 @@
     "wind_x_pass": -0.0
    },
    "sam_market": {
-    "margin": -5.8,
-    "win": 0.326,
+    "margin": -7.5,
+    "win": 0.28,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -12266,7 +12183,7 @@
    "neutral": false,
    "home_margin": 5.1,
    "home_win": 0.653,
-   "line": 4.5,
+   "line": null,
    "results_margin": 5.1,
    "lineup_margin": 6.1,
    "model": "SAM multi-factor",
@@ -12306,11 +12223,7 @@
     "west_early": 0.0,
     "wind_x_pass": -0.0
    },
-   "sam_market": {
-    "margin": 4.6,
-    "win": 0.639,
-    "weight_on_sam": 0.15
-   },
+   "sam_market": null,
    "lineup": {
     "CHI": {
      "points": -0.2,
@@ -12347,12 +12260,12 @@
    "neutral": false,
    "home_margin": -1.6,
    "home_win": 0.451,
-   "line": -2.5,
+   "line": null,
    "results_margin": -1.5,
    "lineup_margin": -1.3,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -0.985,
+    "base": -0.984,
     "off_epa": -0.096,
     "def_epa": -0.046,
     "off_pass_epa": -0.1,
@@ -12366,7 +12279,7 @@
     "new_coach": -1.0,
     "mid_change": 0.0,
     "qb538": 0.007,
-    "qb538_level": -3.559,
+    "qb538_level": -3.556,
     "wepa": -2.459,
     "wt": -0.562,
     "wt_early": -0.0,
@@ -12387,11 +12300,7 @@
     "west_early": 0.0,
     "wind_x_pass": -0.0
    },
-   "sam_market": {
-    "margin": -2.4,
-    "win": 0.427,
-    "weight_on_sam": 0.15
-   },
+   "sam_market": null,
    "lineup": {
     "DEN": {
      "points": -0.7,
@@ -12428,7 +12337,7 @@
    "lineup_margin": 6.3,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 4.636,
+    "base": 4.653,
     "off_epa": -0.061,
     "def_epa": -0.087,
     "off_pass_epa": -0.005,
@@ -12586,7 +12495,7 @@
    "lineup_margin": 6.0,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 6.93,
+    "base": 6.932,
     "off_epa": -0.031,
     "def_epa": -0.177,
     "off_pass_epa": -0.031,
@@ -12599,8 +12508,8 @@
     "to_margin": -0.385,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 2.387,
-    "qb538_level": -1.351,
+    "qb538": 2.388,
+    "qb538_level": -1.348,
     "wepa": 4.647,
     "wt": 0.608,
     "wt_early": 0.0,
@@ -12680,8 +12589,8 @@
     "to_margin": -1.308,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -0.999,
-    "qb538_level": -1.039,
+    "qb538": -0.996,
+    "qb538_level": -1.036,
     "wepa": -2.111,
     "wt": -0.56,
     "wt_early": -0.0,
@@ -12759,8 +12668,8 @@
     "to_margin": -0.538,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 3.701,
-    "qb538_level": 4.286,
+    "qb538": 3.711,
+    "qb538_level": 4.293,
     "wepa": -1.751,
     "wt": 3.211,
     "wt_early": 0.0,
@@ -12838,7 +12747,7 @@
     "to_margin": 0.495,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": -1.043,
+    "qb538": -1.039,
     "qb538_level": -2.052,
     "wepa": -1.251,
     "wt": -3.311,
@@ -12907,7 +12816,7 @@
    "lineup_margin": 6.0,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 5.409,
+    "base": 5.408,
     "off_epa": -0.003,
     "def_epa": -0.057,
     "off_pass_epa": 0.057,
@@ -12920,8 +12829,8 @@
     "to_margin": -0.154,
     "new_coach": -1.0,
     "mid_change": 0.0,
-    "qb538": -5.7,
-    "qb538_level": -3.004,
+    "qb538": -5.703,
+    "qb538_level": -3.007,
     "wepa": 3.25,
     "wt": 2.17,
     "wt_early": 0.0,
@@ -13002,8 +12911,8 @@
     "to_margin": 0.692,
     "new_coach": 0.0,
     "mid_change": 0.0,
-    "qb538": 6.327,
-    "qb538_level": 4.117,
+    "qb538": 6.325,
+    "qb538_level": 4.118,
     "wepa": -4.186,
     "wt": -2.683,
     "wt_early": -0.0,
@@ -13060,8 +12969,8 @@
    "away": "CAR",
    "home": "PIT",
    "neutral": false,
-   "home_margin": 1.8,
-   "home_win": 0.555,
+   "home_margin": 1.7,
+   "home_win": 0.553,
    "line": 1.5,
    "results_margin": 4.1,
    "lineup_margin": 5.0,
@@ -13080,8 +12989,8 @@
     "to_margin": -0.385,
     "new_coach": 1.0,
     "mid_change": 0.0,
-    "qb538": 0.219,
-    "qb538_level": -1.584,
+    "qb538": 0.065,
+    "qb538_level": -1.721,
     "wepa": 0.243,
     "wt": 0.562,
     "wt_early": 0.0,
@@ -13104,7 +13013,7 @@
    },
    "sam_market": {
     "margin": 1.5,
-    "win": 0.548,
+    "win": 0.547,
     "weight_on_sam": 0.15
    },
    "lineup": {
@@ -13147,7 +13056,7 @@
    "lineup_margin": 4.0,
    "model": "SAM multi-factor",
    "factors": {
-    "base": 3.651,
+    "base": 3.653,
     "off_epa": 0.007,
     "def_epa": -0.015,
     "off_pass_epa": 0.059,
@@ -13161,7 +13070,7 @@
     "new_coach": 0.0,
     "mid_change": 0.0,
     "qb538": -1.772,
-    "qb538_level": -4.226,
+    "qb538_level": -4.224,
     "wepa": 4.278,
     "wt": -0.056,
     "wt_early": -0.0,
@@ -13226,7 +13135,7 @@
    "lineup_margin": -0.6,
    "model": "SAM multi-factor",
    "factors": {
-    "base": -0.537,
+    "base": -0.538,
     "off_epa": -0.156,
     "def_epa": -0.059,
     "off_pass_epa": -0.231,
@@ -13240,7 +13149,7 @@
     "new_coach": 0.0,
     "mid_change": 0.0,
     "qb538": 0.435,
-    "qb538_level": -2.384,
+    "qb538_level": -2.387,
     "wepa": -1.301,
     "wt": 0.42,
     "wt_early": 0.0,
@@ -13318,7 +13227,7 @@
     "new_coach": 0.0,
     "mid_change": 0.0,
     "qb538": 0.185,
-    "qb538_level": 2.231,
+    "qb538_level": 2.234,
     "wepa": -6.647,
     "wt": 0.467,
     "wt_early": 0.0,
@@ -13453,7 +13362,7 @@
   }
  ],
  "pick_record": {
-  "right": 80,
+  "right": 81,
   "wrong": 37
  }
 }

@@ -432,7 +432,8 @@ def week(season=None, wk=None, sc=SCORING['league']):
     out = []
     for pid, h in d.hist.items():
         cur = [g for g in h if g['season'] == season and g['week'] < wk]
-        if not cur and not (wk == 1 and pid in now and h[-1]['season'] == season - 1):
+        before = [g for g in h if (g['season'], g['week']) < (season, wk)]   # week 1: data may hold this week's opener
+        if not cur and not (wk == 1 and pid in now and before and before[-1]['season'] == season - 1):
             continue
         team = now.get(pid, (h[-1]['team'], ''))[0]
         g = d.games.get((season, wk, team))

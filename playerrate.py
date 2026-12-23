@@ -8,10 +8,9 @@ How it differs from the old position scores (players.rankings):
   * The weights are fitted, not hand-picked: for each position they are the mix of stats that best predicted the
     player's efficiency over the REST of past seasons (2006-2022), then checked on 2023-2025.
   * Value = (efficiency - a replacement-level player's) x expected workload, in expected points per game.
-  * Defenders are credited with the measured point value of each play they make (sack, QB hit, tackle for loss,
-    stop, pass defended, interception, forced fumble), each stat trusted according to how repeatable it is.
-    Public data has no coverage or blocking grades, so corners and linemen are judged only on plays they make.
-  * Defenders' value is what they are expected to make from here, from those rates and their share of snaps.
+  * Defenders' value is the points of plays they are expected to make from here, above an average player: a line over
+    their steadied event rates and snap share, with weights fitted to predict later production and held at zero or above.
+    Public data has no coverage or blocking grades, so corners and linemen are judged only on plays and snaps.
   * Kickers: field goals made above expected for the distance of each kick.
   * Each player gets a likely rank range: how far his place could move given how little some samples say.
 
@@ -350,12 +349,14 @@ def defense_value_from(q, pos, pp, x):
 
 
 def likely_ranks(value, games, pp, draws=2000, seed=1):
-    """10th and 90th percentile rank of each player when every value is uncertain by what its sample size leaves."""
+    """10th and 90th percentile rank of each player when every value is uncertain, widened to hold his shown rank."""
     tau2, m = pp['unc']
     sd = np.sqrt(tau2 * m / (np.asarray(games, float) + m))
     sim = np.asarray(value, float) + sd * np.random.default_rng(seed).standard_normal((draws, len(sd)))
     ranks = (-sim).argsort(1).argsort(1) + 1
-    return np.percentile(ranks, 10, axis=0).round().astype(int), np.percentile(ranks, 90, axis=0).round().astype(int)
+    shown = (-np.asarray(value, float)).argsort(kind='stable').argsort() + 1
+    best, worst = (np.percentile(ranks, p, axis=0).round().astype(int) for p in (10, 90))
+    return np.minimum(best, shown), np.maximum(worst, shown)
 
 
 def load():

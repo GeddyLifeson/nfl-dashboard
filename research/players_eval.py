@@ -54,6 +54,7 @@ def main():
     def say(*a):
         s = ' '.join(str(x) for x in a); print(s, flush=True); lines.append(s)
     df = pr.all_weeks(pr.FIRST, 2026)
+    final, pr.PARAMS = pr.PARAMS, pr.PARAMS + '.tmp'                 # an interrupted run leaves the shipped file alone
     P = dict(pos={})
     say('Repeatability (units before a player\'s own number gets half the weight; split-half correlation in brackets)')
     for pos in pr.POSITIONS:
@@ -214,6 +215,8 @@ def main():
     P.update(made=str(__import__('datetime').date.today()), trained_on=[TRAIN[0], TRAIN[-1]], tested_on=list(TEST), event_points=pr.EVENT_PTS, test=summary)
     json.dump(P, open(pr.PARAMS, 'w'), indent=1)
     fitted_part.write(snapshots, recent)
+    os.replace(pr.PARAMS, final)
+    pr.PARAMS = final
     open(os.path.join(HERE, 'players_results.txt'), 'w').write('\n'.join(lines) + '\n')
 
 

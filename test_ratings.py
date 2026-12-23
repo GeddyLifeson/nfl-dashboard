@@ -74,6 +74,15 @@ def test_likely_ranks():
     assert list(best) == [1, 2, 2] and list(worst) == [1, 3, 3], 'a clear leader is certain, a near-tie is not'
     few, many = (pr.likely_ranks(np.linspace(2, 0, 20), [g] * 20, dict(unc=[1.0, 8])) for g in (2, 200))
     assert (few[1] - few[0]).sum() > (many[1] - many[0]).sum(), 'more games, narrower ranges'
+    value = np.linspace(2, 0, 30)
+    best, worst = pr.likely_ranks(value, [8] * 30, dict(unc=[4.0, 8]))
+    assert all(best[i] <= i + 1 <= worst[i] for i in range(30)), 'the range holds the shown rank'
+
+
+def test_no_wrong_way_defender_weights():
+    P = pr.load()
+    for pos in ('EDGE', 'DL', 'LB', 'CB', 'S'):
+        assert min(P['pos'][pos]['line'][1:]) >= 0, (pos, 'a play or a snap never lowers a defender', P['pos'][pos]['line'])
 
 
 def test_defender_value_uses_snap_share():

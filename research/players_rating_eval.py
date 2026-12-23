@@ -77,7 +77,15 @@ def fit(S, pos, names, season, ridge):
         if p == pos and s < season:
             ok = (f.games >= 4).values
             X.append(feats[names].values[ok]); y.append(target(pos, f)[ok])
-    return players.fit_line(np.vstack(X), np.concatenate(y), ridge)
+    X, y = np.vstack(X), np.concatenate(y)
+    # EDGE and DL interceptions repeat too little (split-half 0.02 and 0.03) to carry a weight
+    use = [i for i, n in enumerate(names) if not (n == 'r_int' and pos in ('EDGE', 'DL'))]
+    line = players.fit_line(X[:, use], y, ridge)
+    while pos in DEFENSE and min(line[1:]) < 0:                      # a good play or more snaps must never lower a defender
+        use.pop(int(np.argmin(line[1:])))
+        line = players.fit_line(X[:, use], y, ridge)
+    weights = dict(zip(use, line[1:]))
+    return line[:1] + [weights.get(i, 0.0) for i in range(len(names))]
 
 
 def rate_new(S, pos, names, season, week, ridge):

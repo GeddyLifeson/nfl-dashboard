@@ -36,24 +36,40 @@ plays made per game over the rest of the season. Rank correlation gap, new minus
 
 | Years | yardsticks ahead | clearly ahead | clearly behind | mean gap |
 |---|---|---|---|---|
-| choose 2014-2020 | 10 of 11 | 5 | 0 | +0.019 |
-| confirm 2021-2024 | 11 of 11 | 6 | 0 | +0.030 |
-| sanity 2025-2026 | 10 of 11 | 4 | 0 | +0.034 |
+| choose 2014-2020 | 10 of 11 | 5 | 0 | +0.022 |
+| confirm 2021-2024 | 11 of 11 | 6 | 0 | +0.031 |
+| sanity 2025-2026 | 11 of 11 | 4 | 0 | +0.035 |
 
-Confirm sacks per game: EDGE +0.065 [+0.038, +0.091], DL +0.048 [+0.020, +0.075]. Passes defended + INT: CB +0.031
-[+0.011, +0.051], S +0.020 [-0.018, +0.055]. CB plays made was level on choose (-0.001).
+Confirm sacks per game: EDGE +0.066 [+0.038, +0.092], DL +0.049 [+0.021, +0.076]. Passes defended + INT: CB +0.031
+[+0.011, +0.051], S +0.026 [-0.011, +0.060]. CB plays made was level on choose (-0.001).
 
-Against the old position score (`players_results.txt`, after week 8 of 2023-2025) LB is now a little behind on plays
-made (0.764 vs 0.767, previously 0.782) and stops (0.734 vs 0.744), unlike the three-snapshot test above, where LB is
-ahead. LB is the weakest of the five gains.
+No weight in a defender line is negative: a play or a snap never lowers a player (tested in `test_ratings.py`). The
+first fit had four such signs (LB QB hit -0.53, S forced fumble -0.80, and last-season snap share for EDGE, DL, LB and
+S). Negative terms are now dropped one at a time and the line refitted. EDGE and DL interceptions are left out of the
+line as well: split-half 0.02 and 0.03, yet they carried more weight than a sack. Against the unconstrained fit the mean
+rank-correlation gap is +0.003 on choose years (LB sacks +0.009 [+0.003, +0.014], EDGE plays made +0.005 [+0.001,
++0.010], nothing clearly worse) and +0.0004 on confirm (no interval excludes zero).
+
+The weights are fitted to predict later production, so they are not the points a play was worth. Large ones on rare
+plays (DL forced fumble, LB forced fumble) sit on rates that are shrunk heavily.
+
+LB and EDGE are told apart from the whole season's pressures and tackles (`playerrate.weekly`), so a week 5, 9 or 13
+snapshot in the rating test uses later weeks to pick the class. This predates these changes and affects the old and new
+rating alike.
+
+Against the old position score (`players_results.txt`, after week 8 of 2023-2025) LB is a little behind on plays made
+(0.762 vs 0.767, previous rating 0.782) and stops (0.733 vs 0.744, previous 0.763), unlike the three-snapshot test
+above, where LB is ahead. LB is the weakest of the five gains.
 
 ### Likely rank range
 
 Each value gets a standard deviation sqrt(tau2 x m / (games + m)), with tau2 and m fitted on 2013-2020 after removing
-game-to-game noise. The page shows the 10th to 90th percentile rank from 2000 draws. Coverage check: the share of
-players whose later games fell inside the 80% range was 0.79-0.85 on 2014-2020 and 0.79-0.85 on 2021-2024.
-The ranges are wide, which is the point: most neighbouring ranks are ties. Kickers span almost the whole table
-(split-half correlation of kick accuracy is 0.02), and the page says not to read their order as skill.
+game-to-game noise. The page shows the 10th to 90th percentile rank from 2000 draws, widened to hold the shown rank.
+For 8 of 10 positions the fitted m is 64 games, the top of the search grid, so games played barely change the width;
+only TE and kickers narrow much with more games. Coverage check: the share of players whose later per-game value
+(game noise included) fell inside the 80% interval was 0.79-0.85 on 2014-2020 and 0.79-0.85 on 2021-2024. That tests
+the values, not the finishing ranks. Kickers span almost the whole table (split-half correlation of kick accuracy is
+0.02), and the page says not to read their order as skill.
 
 ## Tried and dropped
 
@@ -77,10 +93,12 @@ Ratings, choose years, rank correlation gap on the yardsticks:
 
 | Idea | Result |
 |---|---|
-| Refit event weights without snaps | CB -0.014 / -0.014, EDGE -0.001 / +0.008 |
+| Refit event weights without snaps | CB -0.013 / -0.013, EDGE +0.002 / +0.010 |
 | Add per-snap rate, or the current value, to the snap-share line | within 0.003 of snap share alone |
 | Recent workload for RB, WR, TE value | RB +0.008 / -0.019 / -0.023, WR -0.005 / -0.013, TE -0.011 / -0.026 |
 | The same plus snap share | RB +0.008 / -0.021 / -0.025, WR +0.002 / -0.003, TE -0.008 / -0.028 |
+| Unconstrained line (negative weights allowed) | mean 0.003 below the constrained line |
+| EDGE and DL interception weight kept | EDGE plays made 0.0014 below leaving it out, DL level |
 
 Offensive ratings, the QB rating, kickers, tags and the All-time tab are unchanged.
 

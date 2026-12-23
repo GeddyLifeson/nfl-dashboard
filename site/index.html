@@ -501,10 +501,10 @@ function players() {
     WR: 'fitted efficiency per target above a bench receiver, times his targets per game; minimum 20 targets',
     TE: 'fitted efficiency per target above a bench tight end, times his targets per game; minimum 15 targets',
     K: 'field goals and extra points made above expected for their distance, over the last three seasons'
-  }[pos] || 'each sack, QB hit, tackle for loss, stop, pass broken up, interception and forced fumble counted at its measured point value, against the average ' + pos + '. Box score only: public data has no coverage or blocking grades') +
+  }[pos] || 'sacks, QB hits, tackles for loss, stops, passes broken up, interceptions, forced fumbles and share of snaps, weighted by how well each predicted the plays defenders made later, against the average ' + pos + '. Box score and snap counts only: public data has no coverage or blocking grades') +
     '). Every stat is pulled toward the position average until there is enough of it to trust, and last season counts at a discount where testing showed it helps. Rating 100 = best at the position.' +
-    ((pos === 'EDGE' || pos === 'DL' || pos === 'LB' || pos === 'CB' || pos === 'S') ? ' For defenders it is what he is expected to make per game from here, which also weighs how many of the snaps he plays.' : '') +
-    ' Likely rank is where he would land 8 times in 10, given how little a small sample says; overlapping ranges are near-ties.' +
+    ((pos === 'EDGE' || pos === 'DL' || pos === 'LB' || pos === 'CB' || pos === 'S') ? ' For defenders it is the points of plays he is expected to make per game from here, not a count of what he has already made.' : '') +
+    ' Likely rank shows how far his place moves in 8 of 10 redraws when every value is blurred by how much ratings have missed later play; at most positions more games narrow it only a little. Overlapping ranges are near-ties.' +
     (pos === 'K' ? ' Kicking barely repeats from one half-season to the next, so do not read this order as skill.' : '');
   if (view === 'table') {
     const rows = (D.players[pos] || []).filter(match);

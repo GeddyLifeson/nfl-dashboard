@@ -1,62 +1,62 @@
 Choose 2014-2020: mean rank correlation gap (new - current) over the yardsticks, per candidate
-  EDGE refit event weights: -0.001 / +0.008; +snap share: +0.033 / +0.024; +per-snap rate: +0.031 / +0.023; +current value: +0.031 / +0.023
-  DL   refit event weights: +0.007 / +0.049; +snap share: +0.010 / +0.051; +per-snap rate: +0.009 / +0.050; +current value: +0.009 / +0.050
-  LB   refit event weights: +0.002 / +0.001 / -0.005; +snap share: +0.014 / +0.004 / +0.002; +per-snap rate: +0.014 / +0.005 / +0.002; +current value: +0.015 / +0.006 / +0.003
-  CB   refit event weights: -0.014 / -0.014; +snap share: -0.001 / +0.009; +per-snap rate: -0.001 / +0.011; +current value: -0.001 / +0.011
-  S    refit event weights: -0.005 / +0.005; +snap share: +0.020 / +0.039; +per-snap rate: +0.018 / +0.036; +current value: +0.019 / +0.037
+  EDGE refit event weights: +0.002 / +0.010; +snap share: +0.038 / +0.028; +per-snap rate: +0.038 / +0.028; +current value: +0.038 / +0.028
+  DL   refit event weights: +0.008 / +0.051; +snap share: +0.013 / +0.055; +per-snap rate: +0.013 / +0.055; +current value: +0.015 / +0.055
+  LB   refit event weights: +0.003 / +0.006 / -0.005; +snap share: +0.016 / +0.013 / +0.004; +per-snap rate: +0.016 / +0.014 / +0.003; +current value: +0.016 / +0.014 / +0.004
+  CB   refit event weights: -0.013 / -0.013; +snap share: -0.001 / +0.009; +per-snap rate: -0.000 / +0.011; +current value: -0.000 / +0.011
+  S    refit event weights: -0.004 / +0.011; +snap share: +0.020 / +0.044; +per-snap rate: +0.019 / +0.043; +current value: +0.019 / +0.043
   RB   recent workload: +0.008 / -0.019 / -0.023; +snap share: +0.008 / -0.021 / -0.025
   WR   recent workload: -0.005 / -0.013; +snap share: +0.002 / -0.003
   TE   recent workload: -0.011 / -0.026; +snap share: -0.008 / -0.028
 
 == choose 2014-2020: rank correlation with what happened next (picked candidate against the current rating)
-  EDGE points of plays made per game      n= 2480 new 0.596 current 0.563 gap +0.033 [+0.013, +0.053]
-  EDGE sacks per game                     n= 2480 new 0.477 current 0.454 gap +0.024 [+0.003, +0.044]
-  DL   points of plays made per game      n= 1588 new 0.556 current 0.546 gap +0.010 [-0.019, +0.037]
-  DL   sacks per game                     n= 1588 new 0.423 current 0.373 gap +0.051 [+0.019, +0.082]
-  LB   points of plays made per game      n= 2274 new 0.711 current 0.697 gap +0.014 [+0.002, +0.026]
-  LB   sacks per game                     n= 2274 new 0.266 current 0.261 gap +0.004 [-0.012, +0.021]
-  LB   stops per game                     n= 2274 new 0.705 current 0.703 gap +0.002 [-0.010, +0.014]
-  CB   points of plays made per game      n= 2567 new 0.519 current 0.520 gap -0.001 [-0.026, +0.023]
+  EDGE points of plays made per game      n= 2480 new 0.602 current 0.563 gap +0.038 [+0.018, +0.058]
+  EDGE sacks per game                     n= 2480 new 0.482 current 0.454 gap +0.028 [+0.008, +0.048]
+  DL   points of plays made per game      n= 1588 new 0.559 current 0.546 gap +0.013 [-0.014, +0.040]
+  DL   sacks per game                     n= 1588 new 0.428 current 0.373 gap +0.055 [+0.026, +0.085]
+  LB   points of plays made per game      n= 2274 new 0.714 current 0.697 gap +0.016 [+0.005, +0.028]
+  LB   sacks per game                     n= 2274 new 0.274 current 0.261 gap +0.013 [-0.002, +0.029]
+  LB   stops per game                     n= 2274 new 0.707 current 0.703 gap +0.004 [-0.007, +0.015]
+  CB   points of plays made per game      n= 2567 new 0.519 current 0.520 gap -0.001 [-0.025, +0.022]
   CB   passes defended + INT per game     n= 2567 new 0.491 current 0.482 gap +0.009 [-0.013, +0.032]
-  S    points of plays made per game      n= 1528 new 0.447 current 0.427 gap +0.020 [-0.016, +0.055]
-  S    passes defended + INT per game     n= 1528 new 0.282 current 0.243 gap +0.039 [+0.002, +0.076]
+  S    points of plays made per game      n= 1528 new 0.447 current 0.427 gap +0.020 [-0.008, +0.048]
+  S    passes defended + INT per game     n= 1528 new 0.287 current 0.243 gap +0.044 [+0.013, +0.074]
 
 == confirm 2021-2024: rank correlation with what happened next (picked candidate against the current rating)
-  EDGE points of plays made per game      n= 1527 new 0.636 current 0.570 gap +0.066 [+0.041, +0.090]
-  EDGE sacks per game                     n= 1527 new 0.509 current 0.445 gap +0.065 [+0.038, +0.091]
-  DL   points of plays made per game      n= 1053 new 0.653 current 0.622 gap +0.031 [+0.007, +0.056]
-  DL   sacks per game                     n= 1053 new 0.466 current 0.418 gap +0.048 [+0.020, +0.075]
-  LB   points of plays made per game      n= 1293 new 0.737 current 0.722 gap +0.015 [+0.000, +0.030]
-  LB   sacks per game                     n= 1293 new 0.315 current 0.310 gap +0.005 [-0.016, +0.025]
-  LB   stops per game                     n= 1293 new 0.730 current 0.715 gap +0.014 [-0.000, +0.029]
-  CB   points of plays made per game      n= 1501 new 0.552 current 0.537 gap +0.015 [-0.005, +0.036]
+  EDGE points of plays made per game      n= 1527 new 0.635 current 0.570 gap +0.064 [+0.040, +0.088]
+  EDGE sacks per game                     n= 1527 new 0.510 current 0.445 gap +0.066 [+0.038, +0.092]
+  DL   points of plays made per game      n= 1053 new 0.654 current 0.622 gap +0.032 [+0.007, +0.057]
+  DL   sacks per game                     n= 1053 new 0.468 current 0.418 gap +0.049 [+0.021, +0.076]
+  LB   points of plays made per game      n= 1293 new 0.736 current 0.722 gap +0.014 [+0.000, +0.029]
+  LB   sacks per game                     n= 1293 new 0.319 current 0.310 gap +0.009 [-0.011, +0.029]
+  LB   stops per game                     n= 1293 new 0.727 current 0.715 gap +0.012 [-0.003, +0.026]
+  CB   points of plays made per game      n= 1501 new 0.553 current 0.537 gap +0.015 [-0.004, +0.036]
   CB   passes defended + INT per game     n= 1501 new 0.447 current 0.416 gap +0.031 [+0.011, +0.051]
-  S    points of plays made per game      n=  955 new 0.493 current 0.469 gap +0.023 [-0.014, +0.058]
-  S    passes defended + INT per game     n=  955 new 0.268 current 0.248 gap +0.020 [-0.018, +0.055]
+  S    points of plays made per game      n=  955 new 0.489 current 0.469 gap +0.020 [-0.014, +0.053]
+  S    passes defended + INT per game     n=  955 new 0.274 current 0.248 gap +0.026 [-0.011, +0.060]
 
 == sanity 2025-2026: rank correlation with what happened next (picked candidate against the current rating)
-  EDGE points of plays made per game      n=  632 new 0.611 current 0.535 gap +0.076 [+0.031, +0.123]
-  EDGE sacks per game                     n=  632 new 0.462 current 0.403 gap +0.059 [+0.011, +0.109]
-  DL   points of plays made per game      n=  429 new 0.573 current 0.502 gap +0.070 [+0.025, +0.118]
-  DL   sacks per game                     n=  429 new 0.385 current 0.323 gap +0.062 [+0.009, +0.116]
-  LB   points of plays made per game      n=  608 new 0.787 current 0.778 gap +0.008 [-0.009, +0.028]
-  LB   sacks per game                     n=  608 new 0.408 current 0.410 gap -0.003 [-0.026, +0.021]
-  LB   stops per game                     n=  608 new 0.792 current 0.783 gap +0.009 [-0.009, +0.030]
+  EDGE points of plays made per game      n=  632 new 0.609 current 0.535 gap +0.074 [+0.029, +0.120]
+  EDGE sacks per game                     n=  632 new 0.458 current 0.403 gap +0.055 [+0.008, +0.103]
+  DL   points of plays made per game      n=  429 new 0.574 current 0.502 gap +0.071 [+0.025, +0.120]
+  DL   sacks per game                     n=  429 new 0.386 current 0.323 gap +0.063 [+0.011, +0.117]
+  LB   points of plays made per game      n=  608 new 0.787 current 0.778 gap +0.008 [-0.009, +0.027]
+  LB   sacks per game                     n=  608 new 0.411 current 0.410 gap +0.001 [-0.021, +0.023]
+  LB   stops per game                     n=  608 new 0.793 current 0.783 gap +0.010 [-0.007, +0.030]
   CB   points of plays made per game      n=  600 new 0.576 current 0.553 gap +0.023 [-0.005, +0.051]
   CB   passes defended + INT per game     n=  600 new 0.437 current 0.421 gap +0.016 [-0.013, +0.045]
-  S    points of plays made per game      n=  468 new 0.610 current 0.585 gap +0.026 [-0.008, +0.063]
-  S    passes defended + INT per game     n=  468 new 0.495 current 0.463 gap +0.032 [-0.005, +0.069]
+  S    points of plays made per game      n=  468 new 0.612 current 0.585 gap +0.027 [-0.008, +0.062]
+  S    passes defended + INT per game     n=  468 new 0.494 current 0.463 gap +0.031 [-0.003, +0.066]
 
 Likely range: share of players whose later games fell inside the 80% range (fitted on 2013-2020)
   QB   tau2   13.312 m    64  2014-2020 0.79  2021-2024 0.80
   RB   tau2    1.892 m    64  2014-2020 0.85  2021-2024 0.82
   WR   tau2    1.703 m    64  2014-2020 0.82  2021-2024 0.82
   TE   tau2   10.303 m   0.5  2014-2020 0.79  2021-2024 0.82
-  EDGE tau2    0.148 m    64  2014-2020 0.81  2021-2024 0.83
-  DL   tau2    0.079 m    64  2014-2020 0.80  2021-2024 0.85
-  LB   tau2    0.310 m    64  2014-2020 0.82  2021-2024 0.82
-  CB   tau2    0.170 m    64  2014-2020 0.82  2021-2024 0.82
-  S    tau2    0.140 m    64  2014-2020 0.81  2021-2024 0.81
+  EDGE tau2    0.149 m    64  2014-2020 0.81  2021-2024 0.82
+  DL   tau2    0.079 m    64  2014-2020 0.81  2021-2024 0.85
+  LB   tau2    0.312 m    64  2014-2020 0.82  2021-2024 0.83
+  CB   tau2    0.170 m    64  2014-2020 0.82  2021-2024 0.83
+  S    tau2    0.142 m    64  2014-2020 0.80  2021-2024 0.81
   K    tau2    1.209 m     1  2014-2020 0.81  2021-2024 0.79
 
 == choose 2014-2020: every position, the rating as shipped against the old position score
@@ -68,17 +68,17 @@ Likely range: share of players whose later games fell inside the 80% range (fitt
   WR   receiving yards per game           n= 1570 new 0.596 old 0.562 gap +0.034 [+0.013, +0.054]
   TE   receiving EPA per game             n=  679 new 0.292 old 0.252 gap +0.040 [-0.009, +0.086]
   TE   receiving yards per game           n=  679 new 0.484 old 0.508 gap -0.024 [-0.078, +0.023]
-  EDGE points of plays made per game      n= 2052 new 0.603 old 0.474 gap +0.129 [+0.093, +0.167]
-  EDGE sacks per game                     n= 2052 new 0.488 old 0.467 gap +0.021 [-0.014, +0.059]
-  DL   points of plays made per game      n= 1588 new 0.556 old 0.389 gap +0.167 [+0.110, +0.222]
-  DL   sacks per game                     n= 1588 new 0.423 old 0.424 gap -0.001 [-0.053, +0.050]
-  LB   points of plays made per game      n= 1512 new 0.729 old 0.703 gap +0.026 [+0.005, +0.047]
-  LB   sacks per game                     n= 1512 new 0.253 old 0.268 gap -0.016 [-0.042, +0.013]
-  LB   stops per game                     n= 1512 new 0.714 old 0.678 gap +0.036 [+0.016, +0.057]
-  CB   points of plays made per game      n= 2567 new 0.519 old 0.453 gap +0.066 [+0.031, +0.103]
-  CB   passes defended + INT per game     n= 2567 new 0.491 old 0.500 gap -0.009 [-0.045, +0.026]
-  S    points of plays made per game      n= 1528 new 0.447 old 0.303 gap +0.144 [+0.087, +0.196]
-  S    passes defended + INT per game     n= 1528 new 0.282 old 0.252 gap +0.030 [-0.029, +0.092]
+  EDGE points of plays made per game      n= 2052 new 0.608 old 0.474 gap +0.134 [+0.098, +0.171]
+  EDGE sacks per game                     n= 2052 new 0.492 old 0.467 gap +0.025 [-0.011, +0.063]
+  DL   points of plays made per game      n= 1588 new 0.559 old 0.389 gap +0.170 [+0.116, +0.225]
+  DL   sacks per game                     n= 1588 new 0.428 old 0.424 gap +0.003 [-0.048, +0.054]
+  LB   points of plays made per game      n= 1512 new 0.732 old 0.703 gap +0.029 [+0.007, +0.050]
+  LB   sacks per game                     n= 1512 new 0.261 old 0.268 gap -0.008 [-0.035, +0.020]
+  LB   stops per game                     n= 1512 new 0.716 old 0.678 gap +0.038 [+0.017, +0.059]
+  CB   points of plays made per game      n= 2567 new 0.519 old 0.453 gap +0.066 [+0.030, +0.103]
+  CB   passes defended + INT per game     n= 2567 new 0.491 old 0.500 gap -0.009 [-0.045, +0.025]
+  S    points of plays made per game      n= 1528 new 0.447 old 0.303 gap +0.144 [+0.094, +0.196]
+  S    passes defended + INT per game     n= 1528 new 0.287 old 0.252 gap +0.034 [-0.021, +0.095]
   K    field goals above expected per attempt n=  521 new 0.126 old 0.020 gap +0.107 [-0.035, +0.254]
 
 == confirm 2021-2024: every position, the rating as shipped against the old position score
@@ -90,17 +90,17 @@ Likely range: share of players whose later games fell inside the 80% range (fitt
   WR   receiving yards per game           n=  912 new 0.666 old 0.620 gap +0.046 [+0.022, +0.072]
   TE   receiving EPA per game             n=  396 new 0.309 old 0.320 gap -0.011 [-0.083, +0.058]
   TE   receiving yards per game           n=  396 new 0.530 old 0.597 gap -0.066 [-0.135, -0.001]
-  EDGE points of plays made per game      n= 1071 new 0.659 old 0.524 gap +0.135 [+0.086, +0.183]
-  EDGE sacks per game                     n= 1071 new 0.554 old 0.496 gap +0.057 [+0.007, +0.107]
-  DL   points of plays made per game      n= 1053 new 0.653 old 0.428 gap +0.225 [+0.169, +0.278]
-  DL   sacks per game                     n= 1053 new 0.466 old 0.390 gap +0.076 [+0.019, +0.131]
-  LB   points of plays made per game      n= 1127 new 0.734 old 0.705 gap +0.030 [+0.003, +0.055]
-  LB   sacks per game                     n= 1127 new 0.293 old 0.291 gap +0.003 [-0.029, +0.032]
-  LB   stops per game                     n= 1127 new 0.729 old 0.692 gap +0.037 [+0.010, +0.062]
-  CB   points of plays made per game      n= 1501 new 0.552 old 0.412 gap +0.140 [+0.089, +0.194]
-  CB   passes defended + INT per game     n= 1501 new 0.447 old 0.435 gap +0.012 [-0.044, +0.065]
-  S    points of plays made per game      n=  955 new 0.493 old 0.327 gap +0.166 [+0.101, +0.227]
-  S    passes defended + INT per game     n=  955 new 0.268 old 0.240 gap +0.028 [-0.050, +0.098]
+  EDGE points of plays made per game      n= 1071 new 0.657 old 0.524 gap +0.134 [+0.083, +0.181]
+  EDGE sacks per game                     n= 1071 new 0.554 old 0.496 gap +0.057 [+0.005, +0.108]
+  DL   points of plays made per game      n= 1053 new 0.654 old 0.428 gap +0.226 [+0.169, +0.279]
+  DL   sacks per game                     n= 1053 new 0.468 old 0.390 gap +0.077 [+0.020, +0.130]
+  LB   points of plays made per game      n= 1127 new 0.733 old 0.705 gap +0.028 [+0.002, +0.055]
+  LB   sacks per game                     n= 1127 new 0.297 old 0.291 gap +0.006 [-0.026, +0.036]
+  LB   stops per game                     n= 1127 new 0.727 old 0.692 gap +0.035 [+0.007, +0.060]
+  CB   points of plays made per game      n= 1501 new 0.553 old 0.412 gap +0.140 [+0.089, +0.194]
+  CB   passes defended + INT per game     n= 1501 new 0.447 old 0.435 gap +0.012 [-0.045, +0.065]
+  S    points of plays made per game      n=  955 new 0.489 old 0.327 gap +0.163 [+0.096, +0.225]
+  S    passes defended + INT per game     n=  955 new 0.274 old 0.240 gap +0.034 [-0.040, +0.104]
   K    field goals above expected per attempt n=  316 new 0.079 old 0.157 gap -0.078 [-0.242, +0.118]
 
 == sanity 2025-2026: every position, the rating as shipped against the old position score
@@ -112,18 +112,18 @@ Likely range: share of players whose later games fell inside the 80% range (fitt
   WR   receiving yards per game           n=  348 new 0.635 old 0.605 gap +0.029 [-0.015, +0.074]
   TE   receiving EPA per game             n=  171 new 0.356 old 0.344 gap +0.013 [-0.061, +0.088]
   TE   receiving yards per game           n=  171 new 0.582 old 0.559 gap +0.024 [-0.050, +0.102]
-  EDGE points of plays made per game      n=  389 new 0.614 old 0.489 gap +0.125 [+0.051, +0.205]
-  EDGE sacks per game                     n=  389 new 0.503 old 0.457 gap +0.047 [-0.047, +0.136]
-  DL   points of plays made per game      n=  429 new 0.573 old 0.384 gap +0.188 [+0.095, +0.290]
-  DL   sacks per game                     n=  429 new 0.385 old 0.370 gap +0.015 [-0.088, +0.131]
-  LB   points of plays made per game      n=  585 new 0.787 old 0.747 gap +0.040 [+0.014, +0.067]
-  LB   sacks per game                     n=  585 new 0.407 old 0.408 gap -0.001 [-0.039, +0.032]
-  LB   stops per game                     n=  585 new 0.790 old 0.743 gap +0.046 [+0.022, +0.075]
+  EDGE points of plays made per game      n=  389 new 0.612 old 0.489 gap +0.122 [+0.048, +0.202]
+  EDGE sacks per game                     n=  389 new 0.498 old 0.457 gap +0.041 [-0.052, +0.129]
+  DL   points of plays made per game      n=  429 new 0.574 old 0.384 gap +0.189 [+0.095, +0.290]
+  DL   sacks per game                     n=  429 new 0.386 old 0.370 gap +0.017 [-0.089, +0.133]
+  LB   points of plays made per game      n=  585 new 0.787 old 0.747 gap +0.040 [+0.013, +0.066]
+  LB   sacks per game                     n=  585 new 0.410 old 0.408 gap +0.002 [-0.037, +0.036]
+  LB   stops per game                     n=  585 new 0.790 old 0.743 gap +0.047 [+0.022, +0.074]
   CB   points of plays made per game      n=  600 new 0.576 old 0.468 gap +0.108 [+0.047, +0.168]
   CB   passes defended + INT per game     n=  600 new 0.437 old 0.449 gap -0.013 [-0.082, +0.059]
-  S    points of plays made per game      n=  468 new 0.610 old 0.528 gap +0.082 [+0.013, +0.160]
-  S    passes defended + INT per game     n=  468 new 0.495 old 0.468 gap +0.028 [-0.042, +0.113]
+  S    points of plays made per game      n=  468 new 0.612 old 0.528 gap +0.083 [+0.012, +0.161]
+  S    passes defended + INT per game     n=  468 new 0.494 old 0.468 gap +0.027 [-0.042, +0.114]
   K    field goals above expected per attempt n=  136 new 0.096 old 0.077 gap +0.019 [-0.250, +0.276]
-choose 2014-2020: 10 of 11 yardsticks ahead, 5 clearly, 0 clearly behind, mean gap +0.019
-confirm 2021-2024: 11 of 11 yardsticks ahead, 6 clearly, 0 clearly behind, mean gap +0.030
-sanity 2025-2026: 10 of 11 yardsticks ahead, 4 clearly, 0 clearly behind, mean gap +0.034
+choose 2014-2020: 10 of 11 yardsticks ahead, 5 clearly, 0 clearly behind, mean gap +0.022
+confirm 2021-2024: 11 of 11 yardsticks ahead, 6 clearly, 0 clearly behind, mean gap +0.031
+sanity 2025-2026: 11 of 11 yardsticks ahead, 4 clearly, 0 clearly behind, mean gap +0.035

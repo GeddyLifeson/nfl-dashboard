@@ -1,7 +1,7 @@
 """Fit and test SAM's team ratings (teamrate.py). No sportsbook number is used anywhere in the fit; the closing
 line is printed at the end only as a yardstick.
 
-  python research/ratings_eval.py          # tunes, tests, writes rating_params.json and research/ratings_results.txt
+  python research/ratings_eval.py          # tunes, tests, writes research/ratings_results.txt (November 2026 study; teamrate.py fit runs structure_eval.py)
 
 Method: ratings are rebuilt week by week from 1999 using only earlier games. The weights are fitted on
 2000-2024 and judged two ways on games they never saw:
@@ -149,9 +149,6 @@ def main():
         say(f'  {label}: new {rest_of_season(new_at, gl, seasons)}   scores only {rest_of_season(old_at, gl, seasons)}')
     say('\nWeights (points of future margin per unit; o_ offense, d_ defense with bigger = better, n_ net):')
     say(' ', {a: round(b, 3) for a, b in coef.items()})
-    out = dict(made=str(__import__('datetime').date.today()), trained_on=[TRAIN[0], TRAIN[-1]], tested_on=list(L.TEST), k=k, carry=carry, decay=decay, ridge=lam,
-               coef=coef, hfa=coef['home'], sigma=round(sigma, 2), book_inputs='none', test=res)
-    json.dump(out, open(teamrate.PARAMS, 'w'), indent=1)
     open(os.path.join(HERE, 'ratings_results.txt'), 'w').write('\n'.join(lines) + '\n')
 
 

@@ -1,0 +1,199 @@
+Walk-forward, choose years 2008-18, squared-error difference (negative = better) with a 95% interval over weeks.
+First block: features, against 'live inputs, signs fixed, no negative weights' unless the line says otherwise.
+
+REF signs fixed + nonneg (vs live)                         choose mse  185.12 diff +0.03 [-0.71,+0.76] slope 1.032
+signs fixed, free weights (vs live)                        choose mse  185.18 diff +0.09 [-0.64,+0.81] slope 1.033
+2008 {'o_drop': 0.17, 'd_drop': 0.0, 'o_rush': 0.74, 'd_rush': 0.66, 'o_succ': 0.67, 'd_succ': 0.64, 'o_int': 0.05, 'd_int': 0.17, 'o_pts': 0.19, 'd_pts': 0.27, 'o_cap': 0.5, 'd_cap': 0.5, 'o_st': 0.92, 'n_pen': 0.61, 'qb': 0.43, 'home': 2.6}
+2019 {'o_drop': 0.01, 'd_drop': 0.09, 'o_rush': 0.75, 'd_rush': 0.72, 'o_succ': 0.56, 'd_succ': 0.27, 'o_int': 0.09, 'd_int': 0.23, 'o_pts': 0.15, 'd_pts': 0.36, 'o_cap': 0.52, 'd_cap': 0.52, 'o_st': 0.74, 'n_pen': 0.44, 'qb': 0.63, 'home': 2.55}
+2025 {'o_drop': 0.0, 'd_drop': 0.03, 'o_rush': 0.88, 'd_rush': 0.77, 'o_succ': 0.6, 'd_succ': 0.33, 'o_int': 0.0, 'd_int': 0.3, 'o_pts': 0.13, 'd_pts': 0.36, 'o_cap': 0.5, 'd_cap': 0.5, 'o_st': 0.73, 'n_pen': 0.24, 'qb': 0.68, 'home': 2.26}
+--- below: diff against REF
+garbage N_                                                 choose mse  185.00 diff -0.12 [-0.60,+0.37] slope 1.022
+garbage H_                                                 choose mse  185.24 diff +0.12 [-0.32,+0.56] slope 1.029
+garbage S_                                                 choose mse  185.24 diff +0.12 [-0.18,+0.42] slope 1.028
+garbage B_                                                 choose mse  185.24 diff +0.12 [-0.16,+0.39] slope 1.028
+per play drop,rush,succ                                    choose mse  185.36 diff +0.24 [-0.24,+0.72] slope 1.025
+per play drop,rush only                                    choose mse  185.32 diff +0.20 [-0.16,+0.56] slope 1.023
+margin cap 10                                              choose mse  185.18 diff +0.06 [-0.20,+0.33] slope 1.032
+margin cap 14                                              choose mse  185.06 diff -0.06 [-0.23,+0.12] slope 1.032
+margin cap 17                                              choose mse  185.03 diff -0.09 [-0.19,+0.01] slope 1.032
+margin cap 28                                              choose mse  185.18 diff +0.06 [-0.08,+0.21] slope 1.033
+margin soft log                                            choose mse  185.16 diff +0.04 [-0.12,+0.19] slope 1.032
+margin uncapped                                            choose mse  185.20 diff +0.08 [-0.16,+0.32] slope 1.034
+no margin or points                                        choose mse  186.11 diff +0.99 [+0.04,+1.92] slope 1.051
+no points                                                  choose mse  185.35 diff +0.23 [-0.10,+0.55] slope 1.039
+no margin                                                  choose mse  185.31 diff +0.19 [-0.13,+0.50] slope 1.043
+margin only + st pen qb                                    choose mse  185.54 diff +0.42 [-0.67,+1.55] slope 1.071
++ win                                                      choose mse  185.23 diff +0.11 [-0.13,+0.36] slope 1.028
+no succ                                                    choose mse  185.01 diff -0.12 [-0.57,+0.34] slope 1.039
+no int                                                     choose mse  185.11 diff -0.01 [-0.14,+0.14] slope 1.031
+early/late down split                                      choose mse  185.73 diff +0.61 [-0.12,+1.32] slope 1.02
+success split by early/late down                           choose mse  185.28 diff +0.16 [-0.05,+0.39] slope 1.025
+red zone split                                             choose mse  185.62 diff +0.50 [-0.32,+1.30] slope 1.024
++ lost-fumble EPA                                          choose mse  185.18 diff +0.06 [-0.02,+0.14] slope 1.032
++ fumbles, kept or lost                                    choose mse  185.15 diff +0.03 [-0.18,+0.23] slope 1.031
++ passes defended                                          choose mse  185.26 diff +0.14 [-0.38,+0.68] slope 1.021
+fg split from other kicks                                  choose mse  185.13 diff +0.01 [-0.19,+0.20] slope 1.033
+fg over expected                                           choose mse  185.15 diff +0.03 [-0.12,+0.18] slope 1.033
+EPA per play capped at 3.5                                 choose mse  185.61 diff +0.49 [-0.24,+1.18] slope 1.027
+cap net of lost fumbles                                    choose mse  185.21 diff +0.09 [-0.22,+0.41] slope 1.034
+cap net of fumbles and fg luck                             choose mse  185.15 diff +0.03 [-0.27,+0.34] slope 1.032
+cap net of half fumbles, half int                          choose mse  185.19 diff +0.07 [-0.11,+0.25] slope 1.035
+raw net of lost fumbles                                    choose mse  185.27 diff +0.15 [-0.21,+0.51] slope 1.035
+raw net of fumbles and fg luck                             choose mse  185.22 diff +0.10 [-0.25,+0.45] slope 1.034
+raw net of half fumbles, half int                          choose mse  185.26 diff +0.14 [-0.15,+0.43] slope 1.036
+offense and defense share weights                          choose mse  185.12 diff -0.01 [-0.29,+0.26] slope 1.033
+total EPA + margin                                         choose mse  185.56 diff +0.44 [-0.58,+1.50] slope 1.051
+ridge toward equal EPA weights x0.3 lam 300                choose mse  185.22 diff +0.10 [-0.04,+0.23] slope 1.03
+ridge toward equal EPA weights x0.3 lam 1000               choose mse  185.68 diff +0.56 [+0.17,+0.95] slope 1.067
+ridge toward equal EPA weights x0.6 lam 300                choose mse  185.33 diff +0.21 [-0.06,+0.48] slope 1.026
+ridge toward equal EPA weights x0.6 lam 1000               choose mse  185.88 diff +0.76 [+0.22,+1.29] slope 1.053
+fit weights half-life 5y                                   choose mse  185.18 diff +0.06 [-0.23,+0.35] slope 1.02
+fit weights half-life 10y                                  choose mse  185.14 diff +0.02 [-0.12,+0.16] slope 1.026
+
+Second block: shared weights and solver settings (k = shrink in games, kd = shrink on defense, ww = weight of last season's games), same reference.
+
+shared_nosucc lam 100                                      choose mse  184.91 diff -0.21 [-0.75,+0.31] slope 1.021
+shared_nosucc lam 300                                      choose mse  184.97 diff -0.15 [-0.67,+0.35] slope 1.042
+    {'n_drop': [0.29, 0.26, 0.19, 0.12], 'n_rush': [0.98, 1.04, 0.94, 1.02], 'n_int': [0.12, 0.16, 0.21, 0.15], 'n_pts': [0.32, 0.33, 0.32, 0.34], 'n_cap': [0.39, 0.39, 0.42, 0.44], 'o_st': [0.84, 0.6, 0.71, 0.65], 'n_pen': [0.6, 0.82, 0.47, 0.22], 'qb': [0.48, 0.55, 0.61, 0.66], 'home': [2.6, 2.62, 2.54, 2.26]}
+shared_nosucc_ptc lam 100                                  choose mse  184.95 diff -0.17 [-0.73,+0.37] slope 1.023
+shared_nosucc_ptc lam 300                                  choose mse  185.05 diff -0.07 [-0.63,+0.47] slope 1.05
+    {'n_drop': [0.41, 0.37, 0.3, 0.21], 'n_rush': [1.13, 1.18, 1.07, 1.14], 'n_int': [0.25, 0.29, 0.32, 0.25], 'n_ptc': [0.58, 0.62, 0.65, 0.71], 'o_st': [0.96, 0.72, 0.82, 0.76], 'n_pen': [0.72, 0.93, 0.57, 0.31], 'qb': [0.5, 0.57, 0.62, 0.67], 'home': [2.59, 2.62, 2.54, 2.26]}
+shared_succ_ptc lam 100                                    choose mse  185.12 diff -0.00 [-0.36,+0.36] slope 1.015
+shared_succ_ptc lam 300                                    choose mse  185.22 diff +0.10 [-0.28,+0.47] slope 1.039
+    {'n_drop': [0.21, 0.2, 0.16, 0.05], 'n_rush': [0.86, 0.94, 0.88, 0.9], 'n_succ': [0.8, 0.67, 0.49, 0.56], 'n_int': [0.28, 0.34, 0.36, 0.29], 'n_ptc': [0.51, 0.56, 0.62, 0.67], 'o_st': [1.08, 0.81, 0.88, 0.81], 'n_pen': [0.83, 1.07, 0.64, 0.38], 'qb': [0.47, 0.55, 0.6, 0.66], 'home': [2.6, 2.62, 2.54, 2.26]}
+split_nosucc_ptc lam 100                                   choose mse  184.95 diff -0.17 [-0.67,+0.33] slope 1.027
+split_nosucc_ptc lam 300                                   choose mse  185.12 diff +0.00 [-0.49,+0.50] slope 1.054
+    {'o_drop': [0.49, 0.45, 0.29, 0.21], 'd_drop': [0.28, 0.25, 0.29, 0.2], 'o_rush': [1.15, 1.21, 1.15, 1.26], 'd_rush': [1.05, 1.12, 0.95, 0.99], 'o_int': [0.19, 0.12, 0.2, 0.04], 'd_int': [0.36, 0.39, 0.36, 0.37], 'o_ptc': [0.54, 0.51, 0.55, 0.6], 'd_ptc': [0.64, 0.76, 0.78, 0.83], 'o_st': [0.98, 0.72, 0.83, 0.77], 'n_pen': [0.7, 0.89, 0.55, 0.28], 'qb': [0.48, 0.59, 0.67, 0.73], 'home': [2.59, 2.62, 2.54, 2.26]}
+split_succ_ptc lam 100                                     choose mse  185.12 diff +0.00 [-0.27,+0.27] slope 1.019
+split_succ_ptc lam 300                                     choose mse  185.30 diff +0.17 [-0.12,+0.46] slope 1.043
+    {'o_drop': [0.31, 0.28, 0.13, 0.0], 'd_drop': [0.11, 0.08, 0.22, 0.12], 'o_rush': [0.89, 0.97, 0.89, 0.94], 'd_rush': [0.81, 0.9, 0.87, 0.88], 'o_succ': [0.78, 0.68, 0.62, 0.72], 'd_succ': [0.74, 0.61, 0.3, 0.35], 'o_int': [0.24, 0.18, 0.23, 0.08], 'd_int': [0.37, 0.45, 0.4, 0.42], 'o_ptc': [0.47, 0.45, 0.51, 0.56], 'd_ptc': [0.57, 0.71, 0.74, 0.78], 'o_st': [1.1, 0.82, 0.89, 0.83], 'n_pen': [0.8, 1.01, 0.59, 0.33], 'qb': [0.45, 0.56, 0.64, 0.7], 'home': [2.6, 2.62, 2.55, 2.26]}
+shared_noint lam 100                                       choose mse  184.98 diff -0.14 [-0.69,+0.41] slope 1.024
+shared_noint lam 300                                       choose mse  185.16 diff +0.04 [-0.51,+0.58] slope 1.053
+    {'n_drop': [0.38, 0.32, 0.22, 0.14], 'n_rush': [1.1, 1.13, 1.0, 1.08], 'n_ptc': [0.65, 0.72, 0.78, 0.81], 'o_st': [0.94, 0.67, 0.76, 0.7], 'n_pen': [0.67, 0.86, 0.48, 0.24], 'qb': [0.51, 0.57, 0.62, 0.68], 'home': [2.6, 2.62, 2.55, 2.26]}
+--- solver, features as live
+live features {'k': 6.0}                                   choose mse  185.17 diff +0.05 [-0.07,+0.17] slope 1.03
+    shared_nosucc_ptc {'k': 6.0}                           choose mse  185.08 diff -0.04 [-0.61,+0.52] slope 1.048
+live features {'k': 12.0}                                  choose mse  185.10 diff -0.02 [-0.10,+0.07] slope 1.034
+    shared_nosucc_ptc {'k': 12.0}                          choose mse  185.04 diff -0.08 [-0.64,+0.47] slope 1.052
+live features {'k': 16.0}                                  choose mse  185.10 diff -0.02 [-0.18,+0.15] slope 1.035
+    shared_nosucc_ptc {'k': 16.0}                          choose mse  185.05 diff -0.07 [-0.64,+0.50] slope 1.053
+live features {'k': 9.0, 'decay': 0.94}                    choose mse  185.16 diff +0.04 [-0.35,+0.43] slope 1.03
+    shared_nosucc_ptc {'k': 9.0, 'decay': 0.94}            choose mse  185.15 diff +0.03 [-0.61,+0.67] slope 1.048
+live features {'k': 9.0, 'decay': 0.985}                   choose mse  185.22 diff +0.10 [-0.10,+0.31] slope 1.033
+    shared_nosucc_ptc {'k': 9.0, 'decay': 0.985}           choose mse  185.13 diff +0.01 [-0.61,+0.61] slope 1.051
+live features {'k': 9.0, 'decay': 1.0}                     choose mse  185.41 diff +0.29 [-0.12,+0.71] slope 1.034
+    shared_nosucc_ptc {'k': 9.0, 'decay': 1.0}             choose mse  185.29 diff +0.17 [-0.55,+0.87] slope 1.053
+live features {'ww': 0.25}                                 choose mse  185.03 diff -0.09 [-0.82,+0.62] slope 1.036
+    shared_nosucc_ptc {'ww': 0.25}                         choose mse  185.02 diff -0.10 [-1.02,+0.82] slope 1.056
+live features {'ww': 0.35}                                 choose mse  184.92 diff -0.20 [-0.60,+0.20] slope 1.034
+    shared_nosucc_ptc {'ww': 0.35}                         choose mse  184.88 diff -0.24 [-0.93,+0.44] slope 1.053
+live features {'ww': 0.7}                                  choose mse  185.65 diff +0.53 [+0.12,+0.96] slope 1.03
+    shared_nosucc_ptc {'ww': 0.7}                          choose mse  185.56 diff +0.44 [-0.26,+1.08] slope 1.047
+live features {'ww': 1.0}                                  choose mse  186.53 diff +1.41 [+0.55,+2.31] slope 1.029
+    shared_nosucc_ptc {'ww': 1.0}                          choose mse  186.45 diff +1.33 [+0.34,+2.29] slope 1.045
+live features {'ww': 0.0001}                               choose mse  187.13 diff +2.01 [+0.18,+3.91] slope 1.044
+    shared_nosucc_ptc {'ww': 0.0001}                       choose mse  187.26 diff +2.14 [+0.28,+4.07] slope 1.064
+live features {'k': 9.0, 'kd': 15.0}                       choose mse  185.11 diff -0.01 [-0.16,+0.14] slope 1.033
+    shared_nosucc_ptc {'k': 9.0, 'kd': 15.0}               choose mse  185.73 diff +0.60 [-0.23,+1.43] slope 1.045
+live features {'k': 9.0, 'kd': 6.0}                        choose mse  185.13 diff +0.01 [-0.10,+0.12] slope 1.032
+    shared_nosucc_ptc {'k': 9.0, 'kd': 6.0}                choose mse  184.84 diff -0.28 [-0.84,+0.30] slope 1.055
+live features {'k': 12.0, 'ww': 0.7}                       choose mse  185.63 diff +0.51 [+0.10,+0.93] slope 1.031
+    shared_nosucc_ptc {'k': 12.0, 'ww': 0.7}               choose mse  185.56 diff +0.43 [-0.24,+1.06] slope 1.049
+live features {'k': 6.0, 'ww': 0.35}                       choose mse  184.94 diff -0.18 [-0.56,+0.20] slope 1.032
+    shared_nosucc_ptc {'k': 6.0, 'ww': 0.35}               choose mse  184.89 diff -0.23 [-0.90,+0.42] slope 1.051
+
+
+Third block: home field, scale, rest, per-bucket shrink, per-side decay. shared_nosucc_ptc = the shipped inputs; the shrink and decay lines are against it.
+
+shared_nosucc_ptc 100                                      choose mse  184.95 diff -0.17 [-0.73,+0.37] slope 1.023
+slope by weeks, choose years {'1-3': 0.735, '4-6': 0.997, '7-9': 1.192, '10-12': 1.018, '13-15': 1.135, '16-18': 0.989}
+home field = mean of last 1 seasons                        choose mse  185.25 diff +0.12 [-0.59,+0.83] slope 1.015
+home field = mean of last 2 seasons                        choose mse  185.16 diff +0.04 [-0.63,+0.69] slope 1.019
+home field = mean of last 3 seasons                        choose mse  185.03 diff -0.09 [-0.67,+0.50] slope 1.022
+home field = mean of last 5 seasons                        choose mse  185.02 diff -0.10 [-0.68,+0.47] slope 1.022
+home field = mean of last 8 seasons                        choose mse  184.97 diff -0.15 [-0.72,+0.39] slope 1.023
+scale by block of weeks                                    choose mse  184.84 diff -0.28 [-0.94,+0.34] slope 1.013
+scale, two blocks 1-4/5-18                                 choose mse  184.83 diff -0.29 [-0.89,+0.28] slope 1.011
++ bye                                                      choose mse  184.82 diff -0.30 [-1.09,+0.48] slope 1.019
+   coef [1.33]
++ rest days                                                choose mse  184.79 diff -0.33 [-1.20,+0.49] slope 1.017
+   coef [0.19]
++ bye before/after 2011                                    choose mse  184.86 diff -0.27 [-0.95,+0.40] slope 1.021
+   coef [0.56 2.23]
+drop shrunk with k=4.0                                     choose mse  184.98 diff +0.03 [-0.03,+0.08] slope 1.023
+drop shrunk with k=30.0                                    choose mse  184.91 diff -0.04 [-0.11,+0.03] slope 1.025
+rush shrunk with k=4.0                                     choose mse  184.98 diff +0.03 [-0.05,+0.12] slope 1.022
+rush shrunk with k=30.0                                    choose mse  184.94 diff -0.01 [-0.12,+0.09] slope 1.024
+int shrunk with k=4.0                                      choose mse  184.94 diff -0.01 [-0.04,+0.01] slope 1.023
+int shrunk with k=30.0                                     choose mse  184.97 diff +0.02 [-0.01,+0.05] slope 1.024
+ptc shrunk with k=4.0                                      choose mse  184.98 diff +0.03 [-0.11,+0.17] slope 1.022
+ptc shrunk with k=30.0                                     choose mse  184.98 diff +0.03 [-0.14,+0.21] slope 1.025
+special teams k=4.0                                        choose mse  184.95 diff -0.00 [-0.05,+0.05] slope 1.023
+penalties k=4.0                                            choose mse  184.95 diff -0.01 [-0.04,+0.02] slope 1.023
+special teams k=30.0                                       choose mse  184.95 diff -0.01 [-0.07,+0.06] slope 1.024
+penalties k=30.0                                           choose mse  184.96 diff +0.01 [-0.03,+0.05] slope 1.024
+decay 0.94 on side o                                       choose mse  184.95 diff -0.01 [-0.23,+0.23] slope 1.027
+decay 0.94 on side d                                       choose mse  185.02 diff +0.07 [-0.26,+0.37] slope 1.025
+decay 1.0 on side o                                        choose mse  185.07 diff +0.12 [-0.12,+0.35] slope 1.027
+decay 1.0 on side d                                        choose mse  185.10 diff +0.15 [-0.18,+0.48] slope 1.028
+
+Fourth block: state-space rating (strength drifts by week, L = memory in weeks). Shipped inputs, then the old inputs.
+
+state-space k9.0 L30.0 season corr 0.6                     choose mse  184.96 diff +0.01 [-0.62,+0.61] slope 1.02
+   live features, same                                     choose mse  185.02 diff -0.10 [-0.73,+0.56] slope 1.028
+state-space k6.0 L30.0 season corr 0.6                     choose mse  185.20 diff +0.25 [-0.56,+1.08] slope 1.016
+   live features, same                                     choose mse  185.23 diff +0.11 [-0.77,+1.01] slope 1.024
+state-space k6.0 L60.0 season corr 0.6                     choose mse  184.82 diff -0.13 [-0.75,+0.51] slope 1.02
+   live features, same                                     choose mse  184.91 diff -0.21 [-0.86,+0.47] slope 1.027
+state-space k6.0 L15.0 season corr 0.6                     choose mse  186.19 diff +1.24 [+0.05,+2.46] slope 1.012
+   live features, same                                     choose mse  186.11 diff +0.99 [-0.24,+2.25] slope 1.02
+state-space k6.0 L30.0 season corr 0.4                     choose mse  185.61 diff +0.66 [-0.47,+1.77] slope 1.019
+   live features, same                                     choose mse  185.58 diff +0.46 [-0.72,+1.65] slope 1.027
+state-space k6.0 L30.0 season corr 0.8                     choose mse  185.24 diff +0.29 [-0.30,+0.91] slope 1.014
+   live features, same                                     choose mse  185.33 diff +0.21 [-0.42,+0.86] slope 1.021
+
+Fifth block: candidates against the live rating, then against A, the shipped weights without the early-season scale.
+
+A shared, no overlap (vs live)                             choose mse  184.95 diff -0.14 [-1.09,+0.80] slope 1.023
+    vs A                                                   choose mse  184.95 diff +0.00 [+0.00,+0.00] slope 1.023
+B = A + early-season scale (vs live)                       choose mse  184.83 diff -0.26 [-1.26,+0.72] slope 1.011
+    vs A                                                   choose mse  184.83 diff -0.12 [-0.28,+0.04] slope 1.011
+C = A + home field last 5 (vs live)                        choose mse  185.02 diff -0.07 [-1.03,+0.90] slope 1.022
+    vs A                                                   choose mse  185.02 diff +0.07 [-0.06,+0.20] slope 1.022
+D = A + bye term (vs live)                                 choose mse  184.82 diff -0.27 [-1.43,+0.86] slope 1.019
+    vs A                                                   choose mse  184.82 diff -0.13 [-0.72,+0.42] slope 1.019
+E = A, last season x0.35 (vs live)                         choose mse  184.80 diff -0.30 [-1.31,+0.70] slope 1.026
+    vs A                                                   choose mse  184.80 diff -0.15 [-0.54,+0.21] slope 1.026
+F = live features, x0.35 (vs live)                         choose mse  184.92 diff -0.17 [-1.01,+0.64] slope 1.034
+    vs A                                                   choose mse  184.92 diff -0.03 [-0.68,+0.65] slope 1.034
+G = live, signs + nonneg only (vs live)                    choose mse  185.12 diff +0.03 [-0.71,+0.76] slope 1.032
+    vs A                                                   choose mse  185.12 diff +0.17 [-0.37,+0.73] slope 1.032
+scale factors by fit year
+2008 {'1-1': 0.86, '2-2': 0.86, '3-4': 1.06, '5-8': 0.96, '9-18': 1.06}
+2013 {'1-1': 0.72, '2-2': 0.92, '3-4': 1.04, '5-8': 0.96, '9-18': 1.05}
+2019 {'1-1': 0.65, '2-2': 0.87, '3-4': 1.0, '5-8': 1.02, '9-18': 1.04}
+2025 {'1-1': 0.72, '2-2': 0.92, '3-4': 0.98, '5-8': 1.02, '9-18': 1.03}
+
+Sixth block: how to shrink early ratings, against A (first line = weeks 1-4 and 5-18 are in the fifth block, B).
+
+scale [(1, 1), (2, 18)]                                    choose mse  184.77 diff -0.18 [-0.34,-0.03] slope 1.008
+scale [(1, 1), (2, 2), (3, 18)]                            choose mse  184.76 diff -0.19 [-0.37,-0.01] slope 1.006
+scale [(1, 2), (3, 18)]                                    choose mse  184.75 diff -0.20 [-0.38,-0.02] slope 1.008
+
+Seventh block: ridge strength, old inputs, against the live rating.
+
+free lam 30                                                choose mse  185.16 diff +0.06 [-0.77,+0.89] slope 1.01
+nonneg lam 30                                              choose mse  185.03 diff -0.06 [-0.91,+0.78] slope 1.009
+free lam 100                                               choose mse  185.13 diff +0.04 [-0.76,+0.82] slope 1.016
+nonneg lam 100                                             choose mse  185.04 diff -0.06 [-0.87,+0.74] slope 1.016
+free lam 300                                               choose mse  185.18 diff +0.09 [-0.64,+0.81] slope 1.033
+nonneg lam 300                                             choose mse  185.12 diff +0.03 [-0.71,+0.76] slope 1.032
+free lam 1000                                              choose mse  185.56 diff +0.46 [-0.25,+1.20] slope 1.08
+nonneg lam 1000                                            choose mse  185.55 diff +0.46 [-0.26,+1.20] slope 1.08
+free lam 3000                                              choose mse  186.77 diff +1.67 [+0.65,+2.73] slope 1.2
+nonneg lam 3000                                            choose mse  186.77 diff +1.67 [+0.65,+2.73] slope 1.2
+
+Early shrink, weeks 1-2, by period:
+2008 2018 scale minus none (-0.199, -0.378, -0.02) slopes wk1-2 without/with 0.745 0.825
+2019 2024 scale minus none (0.116, -0.175, 0.417) slopes wk1-2 without/with 1.1 1.272
+2008 2024 scale minus none (-0.085, -0.244, 0.074) slopes wk1-2 without/with 0.871 0.972

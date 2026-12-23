@@ -55,6 +55,28 @@ def test_team_points_add_up():
     assert teamrate.ovr(0) == 78 and teamrate.ovr(50) == 99 and teamrate.ovr(-50) == 60
 
 
+def test_every_part_points_the_right_way():
+    """Being better at anything, on either side of the ball, must never lower the rating or its own part."""
+    sp = teamrate.load(); zero = {p + c: 0.0 for c in teamrate.CATS for p in ('o_', 'd_')}
+    base = teamrate.team_points({t: dict(zero) for t in ABBRS}, sp)['KC']['rating']
+    for k, part in (('o_pass', 'Offense'), ('d_pass', 'Defense'), ('o_rush', 'Offense'), ('d_rush', 'Defense'), ('o_int', 'Offense'), ('d_int', 'Defense'), ('o_ptc', 'Offense'), ('d_ptc', 'Defense'),
+                    ('o_punt', 'Special teams'), ('d_punt', 'Special teams'), ('d_ko', 'Special teams'), ('d_pen_o', 'Penalties'), ('o_pen_d', 'Penalties')):
+        v = teamrate.team_points({t: dict(zero, **({k: 5.0} if t == 'KC' else {})) for t in ABBRS}, sp)['KC']
+        assert v['rating'] > base and v['parts'][part] > 0, k
+    assert all(sp['coef']['o_' + c] == sp['coef']['d_' + c] for c in teamrate.SHARED)
+
+
+def test_rank_ranges():
+    """A team far ahead is always first; two teams a hair apart share a range; no error measured, no ranges."""
+    power = [dict(rating=r, rating_sd=1.0) for r in (20.0, 3.0, 2.9, -20.0)]
+    teamrate.rank_ranges(power)
+    assert (power[0]['rank_lo'], power[0]['rank_hi']) == (1, 1) and (power[3]['rank_lo'], power[3]['rank_hi']) == (4, 4)
+    assert (power[1]['rank_lo'], power[1]['rank_hi']) == (2, 3) == (power[2]['rank_lo'], power[2]['rank_hi'])
+    bare = [dict(rating=1.0, rating_sd=None)]
+    teamrate.rank_ranges(bare)
+    assert 'rank_lo' not in bare[0] and set(teamrate.load()['sd_by_week']) == {str(w) for w in range(1, 19)}
+
+
 def test_shrinkage_and_scales():
     t = pd.DataFrame(dict(n=[10.0, 100.0], d=[10.0, 1000.0]))
     r, mu = pr.rate(t, 'n', 'd', 100.0, 0.2)

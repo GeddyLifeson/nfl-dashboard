@@ -21,6 +21,8 @@ Full outputs are in the `*_results.txt` files next to this one.
 
 ## Team rating (teamrate.py)
 
+The inputs, weights and test of the live rating changed on 2026-12-23: see `structure_2026-12.md`. The November study is kept below.
+
 Every play since 1999 goes into a bucket: dropbacks that did not end in a turnover, designed runs, interceptions,
 lost fumbles, penalties, field goals, punts, kickoffs, plus successful plays above average, points, and the capped
 final margin (blowouts past 21 count as 21). Each bucket is in expected points per game, adjusted for opponents

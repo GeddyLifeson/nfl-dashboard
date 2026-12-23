@@ -52,10 +52,11 @@ notes say where he went. If the roster file can't be read or is behind, the page
 The power rating (`teamrate.py`) is points per game better than an average team on a neutral field, built only
 from what happens on the field: no sportsbook number is used anywhere in it. Every play since 1999 is sorted
 into buckets (dropbacks, runs, interceptions, penalties, kicks, punts, returns) plus the scores; each bucket is
-adjusted for opponents, weighted toward recent games and started from half of last season; and each bucket's
+adjusted for opponents and weighted toward recent games, with last season fading out week by week; and each bucket's
 weight is how well it predicted future margins in past seasons. The current starting quarterback's value is
 added. Offense, Defense, Special teams, Penalties and Quarterback add up to the rating. How it was tested, and
-the results against the previous rating, are in `research/RATINGS.md`.
+the results against the previous rating, are in `research/RATINGS.md` and `research/structure_2026-12.md`. Each rating's
+usual error (`rating_sd`) and likely rank range (`rank_lo` to `rank_hi`) are measured in the second file.
 
 Player ratings (`playerrate.py`), play-style tags (`traits.py`) and the All-time tab (`alltime.py`,
 `site/alltime.json`) come from the same work and are described there too. `python test_ratings.py` checks them.

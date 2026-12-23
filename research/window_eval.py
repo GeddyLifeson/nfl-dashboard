@@ -1,7 +1,6 @@
 """Last season as a sliding window vs the old fixed prior, for SAM's team ratings (teamrate.py).
 
-  python research/window_eval.py     # prints the comparison, writes research/window_results.txt and
-                                     # (with --write) refits rating_params.json with the window
+  python research/window_eval.py     # prints the comparison, writes research/window_results.txt
 
 Old: each team starts the season at `carry` x its final rating from last season, worth `k` games, and this season's
 games fade 3% a week. Window (Marlon, 2026-12-07): before week w, last season's weeks w..18 plus this season's games,
@@ -79,13 +78,6 @@ def main():
         ix = [i for i, r in enumerate(w['rr']) if lo <= r['week'] <= hi]
         y = np.array([w['rr'][i]['margin'] for i in ix])
         say(f'  2000-24 weeks {lo:2d}-{hi:2d}: {len(ix):4d} games, error window {np.mean((w["P_cv"][ix] - y) ** 2):.2f} vs old {np.mean((old["P_cv"][ix] - y) ** 2):.2f}')
-    if '--write' in sys.argv:
-        out = dict(live, made=str(__import__('datetime').date.today()), k=k, carry=0.0, decay=dec, window=True, window_weight=ww, ridge=w['lam'], coef=w['coef'],
-                   hfa=w['coef']['home'], sigma=round(w['sigma'], 2),
-                   test={'SAM rating, last-season window': dict(cv=L.score(w['P_cv'], w['rr'], w['sigma']), test=L.score(w['P_te'], w['test'], w['sigma'])),
-                         'SAM rating, old fixed prior': dict(cv=L.score(old['P_cv'], old['rr'], old['sigma']), test=L.score(old['P_te'], old['test'], old['sigma']))})
-        json.dump(out, open(teamrate.PARAMS, 'w'), indent=1)
-        say('wrote', teamrate.PARAMS)
     open(os.path.join(HERE, 'window_results.txt'), 'w').write('\n'.join(lines) + '\n')
 
 

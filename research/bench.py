@@ -1,19 +1,19 @@
 """One yardstick for every change to the team rating or the game picks.
 
   import bench; bench.report({game_id: predicted home margin}, 'my idea')
-  python research/bench.py        # rebuild the baseline and print its scores
+  python research/bench.py        # print the baseline's scores
 
 Walk-forward is the deciding test: each season is predicted by weights fitted only on earlier seasons. Pick between
 ideas on 2008-18, then look at 2019-24 once to confirm. Seasons
 2025-26 have been looked at many times already, so they are a sanity check and never a reason to pick a change."""
-import os, pickle, sys
+import csv, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..')]
 import ratings_lib as L
 import teamrate
 
-BASE = os.path.join(HERE, '..', 'cache', 'bench_baseline.pkl')
+BASE = os.path.join(HERE, 'bench_baseline.csv')
 FIRST_FIT, FIRST_WF, LAST = 2000, 2008, 2024
 
 
@@ -69,22 +69,14 @@ def report(new, name, old=None):
     return res
 
 
-def baseline(rebuild=False):
-    """Walk-forward predictions of the rating that was live on 2026-12-23."""
-    if os.path.exists(BASE) and not rebuild:
-        return pickle.load(open(BASE, 'rb'))
-    import window_eval as W
-    gl = list(games().values())
-    names = ['o_drop', 'd_drop', 'o_rush', 'd_rush', 'o_succ', 'd_succ', 'o_int', 'd_int', 'o_pts', 'd_pts', 'o_cap', 'd_cap', 'o_st', 'n_pen', 'qb', 'home']
-    qb, _ = teamrate.qb_values()
-    rs = W.build(9, 0.0, 0.97, True, gl, qb, 0.5)
-    out = walk_forward(rs, lambda tr: L.fit(tr, names, 300), L.pred)
-    pickle.dump(out, open(BASE, 'wb'))
-    return out
+def baseline():
+    """Walk-forward predictions of the rating that was live on 2026-12-23, frozen in bench_baseline.csv. They were made
+    by this file at commit afc7f33; later code cannot rebuild them because the rating's inputs changed."""
+    return {r['game_id']: float(r['home_margin']) for r in csv.DictReader(open(BASE))}
 
 
 if __name__ == '__main__':
-    b = baseline(rebuild=True)
+    b = baseline()
     G = games()
     report(b, 'live rating against itself')
     report({i: G[i]['spread'] for i in b if G[i]['spread'] is not None}, 'closing line, for scale only')

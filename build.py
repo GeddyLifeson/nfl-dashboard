@@ -192,7 +192,7 @@ def main():
             sow=round(sow[t]['score'], 2), sow_rank=sow_rank[t], sow_best=game_note(sow[t]['best']), sow_worst=game_note(sow[t]['worst']),
             off_avg=round(float(np.mean(o)), 1), def_avg=round(float(np.mean(d)), 1),
             stats=stats[t], player=qb[t],
-            **(dict(rating_model='SAM team rating', off_pts=round(tr[t]['off'], 2), def_pts=round(tr[t]['def'], 2), parts=tr[t]['parts'],
+            **(dict(rating_model='SAM team rating', rating_sd=tr[t]['sd'], off_pts=round(tr[t]['off'], 2), def_pts=round(tr[t]['def'], 2), parts=tr[t]['parts'],
                     buckets=tr[t]['buckets'], traits=tr[t]['traits']) if tr else {})))
 
     lineup = lineup_adjustments(season)

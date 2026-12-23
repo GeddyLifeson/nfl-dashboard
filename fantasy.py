@@ -23,7 +23,7 @@ Usage:
 import csv, json, math, os, sys, time, urllib.request
 from collections import defaultdict
 import numpy as np
-import nflv
+import nflv, rosters
 from lineup import norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -340,17 +340,18 @@ def week(season=None, wk=None, sc=SCORING['league']):
         # the current week is the first one with unplayed games
         pending = sorted(k[1] for k, g in d.games.items() if k[0] == season and not g['played'])
         wk = pending[0] if pending else wk
+    now = rosters.current_or_empty(season)
     out = []
     for pid, h in d.hist.items():
         cur = [g for g in h if g['season'] == season and g['week'] < wk]
         if not cur:
             continue
-        team = cur[-1]['team']
+        team = now.get(pid, (cur[-1]['team'], ''))[0]
         g = d.games.get((season, wk, team))
         name, pos = d.meta[pid]
         status = d.status.get((season, wk, pid), '')
         if not g:
-            out.append({'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': 'BYE', 'proj': 0.0, 'status': status})
+            out.append({'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': '' if team == rosters.FREE_AGENT else 'BYE', 'proj': 0.0, 'status': status})
             continue
         if g['played']:
             continue

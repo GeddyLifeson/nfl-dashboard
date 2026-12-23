@@ -49,6 +49,7 @@ class Season:
             for (_, _, qb), (n, e) in self.prev_passing_by_team.items():
                 self.prev_qb[qb][0] += n; self.prev_qb[qb][1] += e
         self.snaps = defaultdict(dict)                      # (team, week) -> {player key: (pos, share, name)}
+        self.pfr = {}                                       # (team, player key) -> Pro Football Reference id
         for r in csv.DictReader(open(nflv.get('snaps', season), encoding='utf-8')):
             if r['game_type'] != 'REG':
                 continue
@@ -56,6 +57,7 @@ class Season:
             if pct > 0:
                 team = FIX.get(r['team'], r['team'])
                 self.snaps[(team, int(r['week']))][short(r['player'])] = (r['position'], pct, r['player'])
+                self.pfr[(team, short(r['player']))] = r['pfr_player_id']
         self.status = defaultdict(dict)                     # (team, week) -> {player key: status}
         for r in csv.DictReader(open(nflv.get('injuries', season), encoding='utf-8')):
             if r['game_type'] == 'REG' and r['report_status'] in P_STATUS:

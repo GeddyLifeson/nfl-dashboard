@@ -34,11 +34,18 @@ python lineup_backtest.py   # re-fit the QB and injury correction (lineup_weight
 python players.py           # re-tune player projections (projection_params.json)
 python test_model.py        # model checks
 python test_ratings.py      # team rating, player rating, tag and all-time checks
+python test_rosters.py      # current-team checks
+python rosters.py           # list players who left the team they last played for
 python teamrate.py fit      # refit the team rating (rating_params.json); playerrate.py fit, research/traits_eval.py, alltime.py likewise
 python gen_md.py head       # markdown overview; python tiktok.py makes the 1080x1920 image
 ```
 
 Downloads are cached in `cache/` (finished seasons once, the current season every 6 hours).
+
+Player teams come from the nflverse roster file (`rosters.py`), which is updated daily, so trades, waiver claims,
+practice-squad signings and releases show up before the player's next game. Released players show as FA. A regular
+who left still counts as missing in the lineup correction, because the team's results so far include him; the game
+notes say where he went. If the roster file can't be read or is behind, the page shows a warning.
 
 ## How the rating works
 

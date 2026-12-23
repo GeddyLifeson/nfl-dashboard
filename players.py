@@ -139,7 +139,7 @@ def rankings(season):
                 score[i] += wt * z
         lo, hi = min(score), max(score)
         ranked = sorted(zip(score, pool), key=lambda x: -x[0])
-        out[pos] = [dict(rank=i, name=p['name'], team=p['team'], games=p['games'],
+        out[pos] = [dict(rank=i, id=p['id'], name=p['name'], team=p['team'], games=p['games'],
                          rating=round(100 * (s - lo) / (hi - lo)) if hi > lo else 50, **show(p))
                     for i, (s, p) in enumerate(ranked, 1)]
     return out
@@ -191,9 +191,10 @@ def opponent_factors(rows, before_week=99):
                   for k, v in d.items()} for key, d in per.items()}
 
 
-def projections(season, upcoming, out_players=frozenset()):
+def projections(season, upcoming, out_players=frozenset(), now=None):
     """Next-game projections for every regular at QB/RB/WR/TE whose team plays in `upcoming`
-    ({team: (opponent, week, day)}). Players in out_players (team, name) are listed as out."""
+    ({team: (opponent, week, day)}). Players in out_players (team, name) are listed as out.
+    now: {player_id: (team, roster status)} from rosters.current, so a traded player faces his new team's opponent."""
     rows = load(season)
     prev = totals(load(season - 1)) if season - 1 >= 2022 else {}
     hist = defaultdict(list)
@@ -204,7 +205,10 @@ def projections(season, upcoming, out_players=frozenset()):
     out = []
     for pid, games in hist.items():
         latest = games[0]
-        team, pos = latest['team'], group(latest['position'])
+        pos = group(latest['position'])
+        team, status = (now or {}).get(pid, (latest['team'], 'ACT'))
+        # Joined on a practice squad or injured. Quarterbacks are left to the depth chart, which names the starter.
+        inactive = pos != 'QB' and team != latest['team'] and status != 'ACT'
         if team not in upcoming or len(games) < 2:
             continue
         opp_team, week, day = upcoming[team]
@@ -216,7 +220,7 @@ def projections(season, upcoming, out_players=frozenset()):
         if (pos == 'QB' and proj['passing_yards'] < 120) or volume < 15:
             continue
         out.append(dict(name=latest['player_display_name'], pos=pos, team=team, opp=opp_team, week=week, day=day,
-                        out=(team, latest['player_display_name']) in out_players, **proj))
+                        out=inactive or (team, latest['player_display_name']) in out_players, **proj))
     return sorted(out, key=lambda p: (p['pos'], -(p.get('passing_yards', 0) + p.get('rushing_yards', 0) + p.get('receiving_yards', 0))))
 
 

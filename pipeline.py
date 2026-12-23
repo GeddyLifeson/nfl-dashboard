@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
 
-import build, fetch, lineup, nflv, players, qb_adjust, teamstats, units  # noqa: E402
+import build, fetch, lineup, nflv, players, qb_adjust, rosters, teamstats, units  # noqa: E402
 from teams import display_abbr  # noqa: E402
 
 
@@ -83,8 +83,15 @@ def main():
     except Exception as e:
         errors.append(f"injuries: {e}")
         qb1 = {}
+    try:
+        now = rosters.current(season)
+        if rosters.latest_week(season) < league['week']:
+            errors.append(f"rosters: the roster file stops at week {rosters.latest_week(season)}, so recent trades may be missing")
+    except Exception as e:
+        errors.append(f"rosters: {type(e).__name__}: {e}; teams are from each player's last game")
+        now = {}
     proj = []
-    for p in players.projections(season, raw, frozenset(out_players)):
+    for p in players.projections(season, raw, frozenset(out_players), now):
         if p['pos'] == 'QB' and qb1 and p['team'] in qb1 and lineup.short(p['name']) != lineup.short(qb1[p['team']]):
             continue                                  # only the current starting QB gets a passing projection
         p['team'], p['opp'] = display_abbr(p['team']), display_abbr(p['opp'])
@@ -98,6 +105,7 @@ def main():
         errors.append(f"player ratings: {e}")
     if not ranks:
         ranks = players.rankings(season)
+    moves = rosters.apply(ranks, now)
     for rows in ranks.values():
         for r in rows:
             r['team'] = display_abbr(r['team'])
@@ -134,6 +142,7 @@ def main():
     os.replace('site/data.json.tmp', 'site/data.json')
     print(f"site/data.json written: {len(power)} teams, {len(data['games'])} games, {len(proj)} projections, "
           f"{sum(len(v) for v in ranks.values())} ranked players; errors: {errors or 'none'}")
+    print(f"{len(moves)} ranked players changed teams since their last game: " + '; '.join(f"{n} {a} -> {b}" for n, a, b in moves))
 
 
 if __name__ == '__main__':

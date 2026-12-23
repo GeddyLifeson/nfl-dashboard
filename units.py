@@ -8,7 +8,7 @@ Run: python units.py   (writes units.json)
 """
 import csv, gzip, json
 import numpy as np
-import nflv
+import nflv, rosters
 from teams import ABBRS, IDX, display_abbr, name
 
 SHRINK_PLAYS = 60    # one game's worth of plays pulls each team toward average
@@ -42,7 +42,7 @@ def adjusted(rows):
     return x[:n], x[n:]
 
 
-def quarterbacks(rows):
+def quarterbacks(rows, now):
     qb = {}
     for r in rows:
         if r['qb_dropback'] != '1' or not r['passer_player_name'] or r['qb_epa'] in ('', 'NA'):
@@ -53,9 +53,9 @@ def quarterbacks(rows):
         q['team'] = r['posteam']
         if r['cpoe'] not in ('', 'NA'):
             q['cp'].append(float(r['cpoe']))
-    out = [dict(name=q['name'], team=display_abbr(q['team']), dropbacks=q['db'], epa_per_db=round(q['epa'] / q['db'], 3),
+    out = [dict(name=q['name'], team=display_abbr(now.get(pid, (q['team'],))[0]), dropbacks=q['db'], epa_per_db=round(q['epa'] / q['db'], 3),
                 cpoe=round(sum(q['cp']) / len(q['cp']), 1) if q['cp'] else None)
-           for q in qb.values() if q['db'] >= MIN_DROPBACKS]
+           for pid, q in qb.items() if q['db'] >= MIN_DROPBACKS]
     return sorted(out, key=lambda q: -q['epa_per_db'])
 
 
@@ -65,7 +65,7 @@ def main(season=None):
     off, de = adjusted(rows)
     offense = sorted(ABBRS, key=lambda t: -off[IDX[t]])
     defense = sorted(ABBRS, key=lambda t: de[IDX[t]])          # lower EPA allowed is better
-    qbs = quarterbacks(rows)
+    qbs = quarterbacks(rows, rosters.current_or_empty(season))
     weeks = max(int(r['week']) for r in rows)
     out = dict(season=season, through_week=weeks,
                offense=[dict(rank=i, team=name(t), abbr=display_abbr(t), epa_per_play=round(float(off[IDX[t]]), 3))

@@ -38,16 +38,16 @@ WR    receiving yards per game                         262  0.665  0.609
 WR    EPA per target                                   229  0.140  0.149
 TE    receiving EPA per game                           107  0.342  0.307
 TE    receiving yards per game                         107  0.557  0.567
-EDGE  points of plays made per game                    285  0.624  0.571
-EDGE  sacks per game                                   285  0.517  0.536
-DL    points of plays made per game                    295  0.620  0.432
-DL    sacks per game                                   295  0.343  0.374
-LB    points of plays made per game                    368  0.782  0.767
-LB    stops per game                                   368  0.763  0.744
-CB    points of plays made per game                    415  0.593  0.448
-CB    passes defended + INT per game                   415  0.424  0.456
-S     points of plays made per game                    284  0.511  0.458
-S     passes defended + INT per game                   284  0.355  0.401
+EDGE  points of plays made per game                    285  0.673  0.571
+EDGE  sacks per game                                   285  0.569  0.536
+DL    points of plays made per game                    295  0.646  0.432
+DL    sacks per game                                   295  0.384  0.374
+LB    points of plays made per game                    368  0.764  0.767
+LB    stops per game                                   368  0.734  0.744
+CB    points of plays made per game                    415  0.585  0.448
+CB    passes defended + INT per game                   415  0.453  0.456
+S     points of plays made per game                    284  0.530  0.458
+S     passes defended + INT per game                   284  0.391  0.401
 K     field goals above expected per attempt            85  0.038  0.117
 K     field-goal %                                      85  0.058  0.055
 new rating ahead on 13 of 21 yardsticks

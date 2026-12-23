@@ -2,7 +2,7 @@
 import json, os, re
 import numpy as np
 import pandas as pd
-import playerrate as pr, teamrate, traits
+import players, playerrate as pr, teamrate, traits
 from teams import ABBRS, IDX
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,6 +67,39 @@ def test_shrinkage_and_scales():
         assert pp['value_sd'] > 0 and all(v > 0 for v in pp['m'].values()), pos
     assert P['pos']['QB']['m']['int'] > P['pos']['QB']['m']['sack'], 'interception rate takes longer to trust than sack rate'
     assert P['pos']['QB']['repl'] < P['pos']['QB']['eff_mean'], 'bench QBs are worse than the average starter'
+
+
+def test_likely_ranks():
+    best, worst = pr.likely_ranks([3.0, 1.0, 0.95], [16, 16, 16], dict(unc=[0.04, 8]))
+    assert list(best) == [1, 2, 2] and list(worst) == [1, 3, 3], 'a clear leader is certain, a near-tie is not'
+    few, many = (pr.likely_ranks(np.linspace(2, 0, 20), [g] * 20, dict(unc=[1.0, 8])) for g in (2, 200))
+    assert (few[1] - few[0]).sum() > (many[1] - many[0]).sum(), 'more games, narrower ranges'
+
+
+def test_defender_value_uses_snap_share():
+    P = pr.load()
+    for pos in ('EDGE', 'DL', 'LB', 'CB', 'S'):
+        events = pr.SPEC[pos]['events']
+        q = pd.DataFrame({pr.EV_COL[e]: [2.0, 2.0] for e in events} | {'games': [6.0, 6.0]}, index=['starter', 'backup'])
+        x = pd.DataFrame({'r_' + e: [0.0, 0.0] for e in events} | {'snap': [0.9, 0.3], 'snap_prior': [0.9, 0.3]}, index=q.index)
+        v = pr.defense_value_from(q, pos, P['pos'][pos], x)
+        assert v[0] > v[1], (pos, 'the same plays from a player who is on the field more are worth more going forward')
+
+
+def test_projections_are_fitted_and_sane():
+    line = players.fit_line(np.array([[1.0], [2.0], [3.0], [4.0]]), [2.0, 4.0, 6.0, 8.0], ridge=1e-9)
+    assert abs(players.predict(line, [5.0]) - 10) < 1e-6 and players.predict(line, [-9.0]) == 0.0
+    coef = json.load(open(os.path.join(HERE, 'projection_params.json')))['coef']
+    assert set(coef) == {f'{p} {k}' for p in players.PROJ for k in players.PROJ[p]}
+    game = lambda w, team, k: dict(id='a', name='A Back', pos='RB', week=w, team=team, opp='BUF', snap=0.6,
+                                   **{s: float(k) if s in ('carries', 'targets') else 10.0 * k for s in players.STATS})
+    C = dict(players={'a': [game(1, 'KC', 1), game(2, 'KC', 1), game(3, 'KC', 50)]},
+             teams={('KC', w): dict.fromkeys(players.STATS, 100.0) for w in (1, 2, 3)}, prev={}, rows=[], opp={},
+             means={('RB', k): 1.0 for k in players.PROJ['RB']}, eff={('RB', k): 1.0 for k in players.PROJ['RB']})
+    before = players.features(C, 'a', 'RB', 'KC', 'BUF', 3)
+    C['players']['a'][2] = game(3, 'KC', 1)
+    assert players.features(C, 'a', 'RB', 'KC', 'BUF', 3) == before, 'the game being projected must not be an input'
+    assert players.features(C, 'a', 'RB', 'KC', 'BUF', 2) is None, 'two earlier games are needed'
 
 
 def test_tags():

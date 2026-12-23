@@ -339,6 +339,8 @@ function buildCards() {
   }
 }
 
+const likely = r => r.rank_best === undefined ? '' : r.rank_best === r.rank_worst ? String(r.rank_best) : r.rank_best + '-' + r.rank_worst;
+
 function playerCard(c, mini) {
   const [, tcls, tname] = tierOf(c.ovr);
   const full = (D.power.find(t => t.abbr === c.team) || {}).team || c.team;
@@ -348,7 +350,7 @@ function playerCard(c, mini) {
     el('div', { class: 'nm' }, c.name, el('small', {}, tname + ' · #' + c.rank + ' ' + c.pos)),
     traitChips(c.traits || []),
     el('div', { class: 'attrs' }, c.attrs.map(([l, t, v, rk]) => el('div', { class: 'at', title: t + ' · #' + rk + ' among ' + c.pos + 's' }, l, el('b', { class: rateCls(v) }, v, rankTag(rk))))),
-    el('div', { class: 'foot' }, c.games + ' games · ' + (c.value !== undefined ? signed(c.value, 2) + ' pts/game ' : 'rating ' + c.rating + '/100 '), rankTag(c.rank)));
+    el('div', { class: 'foot' }, c.games + ' games · ' + (c.rank_best === undefined ? '' : 'likely #' + likely(c) + ' · ') + (c.value !== undefined ? signed(c.value, 2) + ' pts/game ' : 'rating ' + c.rating + '/100 '), rankTag(c.rank)));
 }
 
 // Team ratings: each stat's league rank (1 = best, already flipped for "fewer is better" stats) scaled to 99 (1st) down to 60 (32nd).
@@ -500,13 +502,17 @@ function players() {
     TE: 'fitted efficiency per target above a bench tight end, times his targets per game; minimum 15 targets',
     K: 'field goals and extra points made above expected for their distance, over the last three seasons'
   }[pos] || 'each sack, QB hit, tackle for loss, stop, pass broken up, interception and forced fumble counted at its measured point value, against the average ' + pos + '. Box score only: public data has no coverage or blocking grades') +
-    '). Every stat is pulled toward the position average until there is enough of it to trust, and last season counts at a discount where testing showed it helps. Rating 100 = best at the position.';
+    '). Every stat is pulled toward the position average until there is enough of it to trust, and last season counts at a discount where testing showed it helps. Rating 100 = best at the position.' +
+    ((pos === 'EDGE' || pos === 'DL' || pos === 'LB' || pos === 'CB' || pos === 'S') ? ' For defenders it is what he is expected to make per game from here, which also weighs how many of the snaps he plays.' : '') +
+    ' Likely rank is where he would land 8 times in 10, given how little a small sample says; overlapping ranges are near-ties.' +
+    (pos === 'K' ? ' Kicking barely repeats from one half-season to the next, so do not read this order as skill.' : '');
   if (view === 'table') {
     const rows = (D.players[pos] || []).filter(match);
-    const extra = rows.length ? Object.keys(rows[0]).filter(k => !['rank', 'name', 'team', 'games', 'rating', 'id', 'ovr', 'value', 'attrs', 'traits'].includes(k)) : [];
+    const extra = rows.length ? Object.keys(rows[0]).filter(k => !['rank', 'name', 'team', 'games', 'rating', 'id', 'ovr', 'value', 'attrs', 'traits', 'rank_best', 'rank_worst'].includes(k)) : [];
     const cols = [{ key: 'rank', label: 'Rank', num: true, ascFirst: true }, { key: 'name', label: 'Player', ascFirst: true }, { key: 'team', label: 'Team', ascFirst: true },
       { key: 'rating', label: 'Rating', num: true, render: r => el('td', { class: 'num' }, r.rating, el('span', { class: 'meter' }, el('i', { style: 'width:' + r.rating + '%' }))) },
-      ...(isNew ? [{ key: 'ovr', label: 'OVR', num: true }, { key: 'value', label: 'Pts/game', num: true, render: r => signed(r.value, 2) }] : []),
+      ...(isNew ? [{ key: 'ovr', label: 'OVR', num: true }, { key: 'value', label: 'Pts/game', num: true, render: r => signed(r.value, 2) },
+        { key: 'rank_best', label: 'Likely rank', ascFirst: true, render: r => el('td', { class: 'num muted' }, likely(r)) }] : []),
       { key: 'games', label: 'Games', num: true }].concat(extra.map(k => ({ key: k, label: LABEL[k] || k, num: true })));
     return [...head, el('p', { class: 'note' }, isNew ? newHow : 'Rating 100 = best at the position this season. ' + how), table(cols, rows)];
   }
@@ -581,7 +587,7 @@ function projections() {
     { key: 'pos', label: 'Pos', ascFirst: true }, { key: 'team', label: 'Team', ascFirst: true }, { key: 'opp', label: 'Opponent', ascFirst: true }, { key: 'day', label: 'Date', ascFirst: true }]
     .concat(keys.map(k => ({ key: k, label: LABEL[k], num: true, render: r => r[k] === undefined ? '' : fmt(r[k], /tds|interceptions|receptions/.test(k) ? 1 : 0), sort: r => r[k] === undefined ? -1 : r[k] })));
   return [el('h2', {}, 'Next-game projections'),
-    el('p', { class: 'note' }, 'Recent games weighted most, blended with last season, adjusted for what the opponent allows to the position. Players ruled out or who missed their last game are marked. Only the current starting QB gets a passing projection. Accuracy is on the Model accuracy tab.'),
+    el('p', { class: 'note' }, 'Built from each player\'s recent games, last season, his share of the team\'s targets and carries, his share of snaps and what the opponent allows to the position, weighted by how well each predicted past games. No sportsbook number is used. Players ruled out or who missed their last game are marked. Only the current starting QB gets a passing projection. Accuracy is on the Model accuracy tab.'),
     bar, table(cols, rows)];
 }
 
@@ -670,9 +676,9 @@ function model() {
       [{ k: 'Results only', ...lw.test.results_only }, { k: 'With lineup correction', ...lw.test.with_lineup }]) : el('p', { class: 'muted' }, 'Run lineup_backtest.py to fit the lineup correction.'),
     lw.weights ? el('p', { class: 'note' }, Object.entries(lw.weights).map(([k, v]) => k + ' ' + signed(v, 2)).join(' · ')) : '',
     el('h2', {}, 'Player projections'),
-    el('p', { class: 'note' }, 'Average miss per player-game on 2025, frozen settings tuned on 2023-2024, compared with a plain season-to-date average.'),
-    table([{ key: 'k', label: 'Stat' }, { key: 'n', label: 'Player-games', num: true }, { key: 'model_mae', label: 'Projection miss', num: true }, { key: 'season_avg_mae', label: 'Season-average miss', num: true },
-      { key: 'better', label: 'Better?', render: r => r.model_mae === r.season_avg_mae ? el('td', { class: 'muted' }, 'Tie')
+    el('p', { class: 'note' }, 'Typical miss per player-game on 2025, fitted on earlier seasons only, compared with a plain season-to-date average. It is the root mean squared error, which is lowest when a projection is the true average; the plain average miss rewards guessing zero touchdowns.'),
+    table([{ key: 'k', label: 'Stat' }, { key: 'n', label: 'Player-games', num: true }, { key: 'model_rmse', label: 'Projection miss', num: true }, { key: 'season_avg_rmse', label: 'Season-average miss', num: true },
+      { key: 'better', label: 'Better?', render: r => r.model_rmse === r.season_avg_rmse ? el('td', { class: 'muted' }, 'Tie')
         : el('td', { class: r.better ? 'good' : 'bad' }, r.better ? 'Yes' : 'No') }], proj),
     m.pick_record ? el('h2', {}, 'Published picks so far: ' + m.pick_record.right + '-' + m.pick_record.wrong) : ''];
 }

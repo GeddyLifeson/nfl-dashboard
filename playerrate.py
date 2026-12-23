@@ -11,17 +11,19 @@ How it differs from the old position scores (players.rankings):
   * Defenders are credited with the measured point value of each play they make (sack, QB hit, tackle for loss,
     stop, pass defended, interception, forced fumble), each stat trusted according to how repeatable it is.
     Public data has no coverage or blocking grades, so corners and linemen are judged only on plays they make.
+  * Defenders' value is what they are expected to make from here, from those rates and their share of snaps.
   * Kickers: field goals made above expected for the distance of each kick.
+  * Each player gets a likely rank range: how far his place could move given how little some samples say.
 
   python playerrate.py fit    # measure repeatability, fit weights, test -> player_params.json
   rankings(season) is what the dashboard shows.
 Research and tests: research/players_eval.py.
 """
-import json, os, sys
+import csv, json, os, sys
 import numpy as np
 import pandas as pd
 import nflv
-from lineup import FIX
+from lineup import FIX, short
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PARAMS = os.path.join(HERE, 'player_params.json')
@@ -280,6 +282,82 @@ def attr_score(z):
     return int(round(float(np.clip(70 + 11 * z, 40, 99))))
 
 
+def snap_shares(df, seasons):
+    """One row per player-game: share of the team's snaps on his side of the ball, matched to the stat file by name."""
+    d = df[df.season.isin(seasons)]
+    ids = {(se, wk, t, short(n)): i for se, wk, t, n, i in zip(d.season, d.week, d.team, d.player_display_name, d.player_id)}
+    out = []
+    for season in seasons:
+        try:
+            fh = open(nflv.get('snaps', season), encoding='utf-8')
+        except OSError:
+            continue
+        with fh:
+            for r in csv.DictReader(fh):
+                if r['game_type'] == 'REG':
+                    key = (season, int(r['week']), FIX.get(r['team'], r['team']), short(r['player']))
+                    share = max(float(r['offense_pct'] or 0), float(r['defense_pct'] or 0))
+                    if share > 0 and key in ids:
+                        out.append((season, key[1], ids[key], share))
+    return pd.DataFrame(out, columns=['season', 'week', 'player_id', 'snap'])
+
+
+def _recent(g, col, decay=0.7):
+    """Recency-weighted mean of `col` per player."""
+    g = g.sort_values('week', ascending=False)
+    w = decay ** g.groupby('player_id').cumcount()
+    return (g[col] * w).groupby(g.player_id).sum() / w.groupby(g.player_id).sum()
+
+
+def fit_features(q, pos, pp, snaps, season, week, df=None):
+    """Inputs of the fitted part of a rating, one row per player in q, from games before `week`."""
+    x = pd.DataFrame(index=q.index)
+    now = snaps[(snaps.season == season) & (snaps.week < week)]
+    x['snap'] = _recent(now, 'snap').reindex(q.index)
+    x['snap_prior'] = snaps[snaps.season == season - 1].groupby('player_id').snap.mean().reindex(q.index)
+    x['snap'] = x.snap.fillna(x.snap_prior)
+    x['snap_prior'] = x.snap_prior.fillna(x.snap)
+    x = x.fillna(x.mean()).fillna(0.0)
+    if 'events' in SPEC[pos]:
+        for e in SPEC[pos]['events']:
+            col = EV_COL[e]
+            r, mu = rate(q, col, 'games', pp['m'][e])
+            x['r_' + e] = r - mu
+        points = sum(EVENT_PTS[e] * q[EV_COL[e]] for e in SPEC[pos]['events'])
+        played = q.games * x.snap_prior.where(q.cur_games == 0, x.snap).clip(lower=0.05)
+        mu = points.sum() / played.sum()
+        x['per_snap'] = (points + 3 * mu) / (played + 3) - mu
+        x['value'] = q.value
+    else:
+        col = SPEC[pos]['work']
+        g = df[(df.season == season) & (df.week < week) & df.player_id.isin(q.index)]
+        x['work'] = q.work
+        x['work_recent'] = _recent(g, col).reindex(q.index)
+        x['work_last'] = g.sort_values('week').groupby('player_id')[col].last().reindex(q.index)
+    return x.fillna(0.0)
+
+
+def defense_value(q, pos, pp, snaps, season, week):
+    """Points of plays a defender is expected to make per game from here, above an average one; uses his snap share."""
+    return defense_value_from(q, pos, pp, fit_features(q, pos, pp, snaps, season, week))
+
+
+def defense_value_from(q, pos, pp, x):
+    """defense_value from features already built."""
+    names = [f'r_{e}' for e in SPEC[pos]['events']] + ['snap', 'snap_prior']
+    average = sum(EVENT_PTS[e] * q[EV_COL[e]].sum() for e in SPEC[pos]['events']) / q.games.sum()
+    return pp['line'][0] + x[names].values @ np.array(pp['line'][1:]) - average
+
+
+def likely_ranks(value, games, pp, draws=2000, seed=1):
+    """10th and 90th percentile rank of each player when every value is uncertain by what its sample size leaves."""
+    tau2, m = pp['unc']
+    sd = np.sqrt(tau2 * m / (np.asarray(games, float) + m))
+    sim = np.asarray(value, float) + sd * np.random.default_rng(seed).standard_normal((draws, len(sd)))
+    ranks = (-sim).argsort(1).argsort(1) + 1
+    return np.percentile(ranks, 10, axis=0).round().astype(int), np.percentile(ranks, 90, axis=0).round().astype(int)
+
+
 def load():
     return json.load(open(PARAMS)) if os.path.exists(PARAMS) else None
 
@@ -311,6 +389,7 @@ def rankings(season, before_week=99, params=None, df=None):
     params = params or load()
     df = df if df is not None else all_weeks(max(FIRST, season - 2), season)
     cur = totals(df, season, before_week, 0.0)
+    snaps = snap_shares(df, (season - 1, season))
     out, memo = {}, {}
     for pos in POSITIONS:
         pr_ = params['pos'][pos]['prior']
@@ -320,15 +399,19 @@ def rankings(season, before_week=99, params=None, df=None):
         q = estimate(memo[key], pos, params['pos'][pos])
         if len(q) < 3:
             continue
+        pp = params['pos'][pos]
+        if 'line' in pp:
+            q = q.assign(value=defense_value(q, pos, pp, snaps, season, before_week))
         z = (q.value - q.value.mean()) / (params['pos'][pos]['value_sd'] or q.value.std() or 1.0)
         q = q.assign(z=z).sort_values('value', ascending=False)
         lo, hi = q.value.min(), q.value.max()
+        best, worst = likely_ranks(q.value, q.games, pp)
         rows = []
         for i, (pid, r) in enumerate(q.iterrows(), 1):
             c = cur.loc[pid]
             attrs = [[label, desc, attr_score(r['a_' + label])] for label, desc, *_ in SPEC[pos]['attrs']]
             rows.append(dict(rank=i, id=pid, name=r['name'], team=r.team, games=int(c.games), rating=int(round(100 * (r.value - lo) / (hi - lo))) if hi > lo else 50,
-                             ovr=ovr(r.z), value=round(float(r.value), 2), attrs=attrs,
+                             ovr=ovr(r.z), value=round(float(r.value), 2), rank_best=int(best[i - 1]), rank_worst=int(worst[i - 1]), attrs=attrs,
                              traits=traits.player(pos, {label: float(r['a_' + label]) for label, *_ in SPEC[pos]['attrs']}, params), **SHOW[pos](c)))
         out[pos] = rows
     return out

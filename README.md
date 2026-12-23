@@ -31,7 +31,7 @@ python units.py             # offense, defense, QB EPA rankings -> units.json
 python teamstats.py         # team stats with ranks from play-by-play
 python backtest.py          # re-tune the game model (params.json)
 python lineup_backtest.py   # re-fit the QB and injury correction (lineup_weights.json)
-python players.py           # re-tune player projections (projection_params.json)
+python players.py           # refit player projections (projection_params.json)
 python test_model.py        # model checks
 python test_ratings.py      # team rating, player rating, tag and all-time checks
 python test_rosters.py      # current-team checks
@@ -92,9 +92,11 @@ scaled by the fitted weight. Missing corners, edge rushers, linebackers, receive
 count; tight ends, interior linemen and safeties showed no measurable effect. Absences come from the
 official injury report and from regulars who missed the previous game.
 
-Player projections (`players.py`) blend recent games, last season and the opponent's allowance to the
-position, with per-stat settings tuned on 2023-2024. On 2025 they beat a plain season average on 11 of
-14 stats, by small margins: single-game player stats are noisy.
+Player projections (`players.py`) are a fitted mix, one per stat, of the player's recent and season averages, last
+season, his share of the team's targets, carries or passes times team volume and steadied efficiency, his snap share
+and the opponent's allowance to the position. No sportsbook number is used. Fitted on 2014-2024, one season at a time
+on earlier seasons only, squared error is 4.0% below the previous formula on 2021-2024 (95% interval 3.4% to 4.5%).
+Numbers for every stat: `research/players_proj_results.txt` and `research/players_2026-12.md`.
 
 ## Against the sportsbooks
 

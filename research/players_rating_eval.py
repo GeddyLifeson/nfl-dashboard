@@ -93,7 +93,23 @@ def ranks(a):
     return pd.Series(a).rank().values
 
 
-def compare(S, pos, new, lo, hi, label, num, den, mn, boot=1000):
+def old_scores(S):
+    """{(position, season, week): the old position score (players.rankings) for the same players, NaN where it had none}."""
+    out, memo, real = {}, {}, players.load
+    try:
+        for (pos, s, w), (q, _, _) in S.items():
+            if (s, w) not in memo:
+                rows = [r for r in real(s) if int(r['week']) < w]
+                players.load = lambda season, rows=rows: rows
+                memo[s, w] = players.rankings(s)
+            score = {r['id']: r['rating'] for r in memo[s, w].get(pos, [])}
+            out[pos, s, w] = np.array([score.get(i, np.nan) for i in q.index], float)
+    finally:
+        players.load = real
+    return out
+
+
+def compare(S, pos, new, lo, hi, label, num, den, mn, boot=1000, old=None):
     """Mean rank correlation with the yardstick, new and current, and a 95% interval of the gap resampling players."""
     cells = []
     for s in range(lo, hi + 1):
@@ -101,9 +117,10 @@ def compare(S, pos, new, lo, hi, label, num, den, mn, boot=1000):
             if (pos, s, w) not in S:
                 continue
             q, _, f = S[pos, s, w]
-            ok = (f[den] >= mn).values
+            other = q.value.values if old is None else old[pos, s, w]
+            ok = (f[den] >= mn).values & ~np.isnan(other)
             if ok.sum() > 10:
-                cells.append((s, q.index.values[ok], new[s, w][ok], q.value.values[ok], (f[num] / f[den]).values[ok]))
+                cells.append((s, q.index.values[ok], new[s, w][ok], other[ok], (f[num] / f[den]).values[ok]))
     def mean_corr(pick):
         a = b = n = 0.0
         for s, ids, x, o, y in cells:
@@ -247,6 +264,14 @@ def main(choose_only=False, save=False):
     for pos in pr.POSITIONS:
         pp, G = P['pos'][pos], per_game(df, pos, P['pos'][pos])
         say(f"  {pos:5s}tau2 {pp['unc'][0]:8.3f} m {pp['unc'][1]:5}  2014-2020 {coverage(S, G, pos, pp, 2014, 2020, noise[pos]):.2f}  2021-2024 {coverage(S, G, pos, pp, 2021, 2024, noise[pos]):.2f}")
+    scores = old_scores(S)
+    for label, lo, hi in (('choose 2014-2020', 2014, 2020), ('confirm 2021-2024', 2021, 2024), ('sanity 2025-2026', 2025, 2026)):
+        say(f'\n== {label}: every position, the rating as shipped against the old position score')
+        for pos in pr.POSITIONS:
+            new = predictions(pos, best[pos], 0.01, lo, hi) if pos in best else {(s, w): v[0].value.values for (p, s, w), v in S.items() if p == pos and lo <= s <= hi}
+            for y in YARDS[pos]:
+                r = compare(S, pos, new, lo, hi, *y, old=scores)
+                say(f"  {pos:5s}{y[0]:34s} n={r['n']:5d} new {r['new']:.3f} old {r['old']:.3f} gap {r['gap']:+.3f} [{r['lo']:+.3f}, {r['hi']:+.3f}]")
     for label, g in gaps.items():
         say(f'{label}: {sum(x[0] > 0 for x in g)} of {len(g)} yardsticks ahead, {sum(x[1] > 0 for x in g)} clearly, {sum(x[2] < 0 for x in g)} clearly behind, mean gap {np.mean([x[0] for x in g]):+.3f}')
     open(os.path.join(HERE, 'players_rating_results.txt'), 'w').write('\n'.join(lines) + '\n')

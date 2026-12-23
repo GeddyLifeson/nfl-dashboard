@@ -84,6 +84,14 @@ Ratings, choose years, rank correlation gap on the yardsticks:
 
 Offensive ratings, the QB rating, kickers, tags and the All-time tab are unchanged.
 
+## Open: RB and TE ratings
+
+`players_rating_results.txt` also puts every position against the old position score, with intervals. The unchanged
+offensive ratings are not uniformly ahead of it: on confirm years RB trails on scrimmage yards per game (-0.037
+[-0.120, +0.043]) and touches (-0.069 [-0.157, +0.019]), and TE trails on receiving yards per game (-0.066
+[-0.135, -0.001]). RB is ahead on EPA per game, WR ahead on both measures. Recent workload and snap share did not fix
+this (table above).
+
 ## New data sources: present, not tested
 
 Checked through the GitHub release listing on 2026-12-23. None was downloaded, so none has been tested.

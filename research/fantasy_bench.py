@@ -18,6 +18,16 @@ PERIODS = (('choose 2019-22', range(2019, 2023)), ('confirm 2023-24', range(2023
 FIRST_TRAIN = 2014
 
 
+def blind_rows(season, sc):
+    """season_rows with no starter announced: the passer is whoever threw most in the team's last game."""
+    real = fantasy.schedule
+    fantasy.schedule = lambda *a: {k: dict(g, qb='') for k, g in real(*a).items()}
+    try:
+        return fantasy.season_rows(season, sc)
+    finally:
+        fantasy.schedule = real
+
+
 def old_module():
     src = subprocess.run(['git', '-C', ROOT, 'show', f'{OLD_COMMIT}:fantasy.py'], capture_output=True, check=True, encoding='utf-8').stdout
     m = types.ModuleType('fantasy_old')
@@ -29,10 +39,12 @@ def old_module():
 def tables():
     """One row per player-game: the old and new features, the points scored and the rest-of-season target."""
     old, sc = old_module(), fantasy.SCORING['league']
-    old_rows, new_rows = [], []
+    old_rows, new_rows, blind = [], [], []
     for s in range(FIRST_TRAIN, 2027):
         for pid, week, x, y in fantasy.season_rows(s, sc):
             new_rows.append(dict(x, pid=pid, season=s, week=week, y=y))
+        for pid, week, x, y in blind_rows(s, sc):
+            blind.append(dict(x, pid=pid, season=s, week=week, y=y))
         d = old.Data(range(s - 1, s + 1), sc)
         for pid, week, x, _ in d.instances(s):
             old_rows.append(dict(x, pid=pid, season=s, week=week))
@@ -40,7 +52,9 @@ def tables():
     keys = ['pid', 'season', 'week']
     prev = pd.DataFrame(old_rows).merge(new[keys + ['y', '_pos', '_ros']], on=keys)
     new = prev[keys].merge(new, on=keys)        # same rows in the same order
-    return prev, new, old.Data.FEATURES
+    blind = prev[keys].merge(pd.DataFrame(blind), on=keys)
+    assert len(blind) == len(new)
+    return prev, new, blind, old.Data.FEATURES
 
 
 def ridge(tr, te, feats, target='y'):
@@ -54,28 +68,10 @@ def ridge(tr, te, feats, target='y'):
     return m, m.predict(te[feats].values)
 
 
-def no_starter(t):
-    """What the new model loses if nothing is known about this week's QB: the starter is whoever had the job last."""
-    t = t.copy()
-    q = t[t._pos == 'QB']
-    flag = {}
-    for _, team in q.groupby(['season', '_team']):
-        last = None
-        for _, wk in team.groupby('week'):
-            for i, pid, att in zip(wk.index, wk.pid, wk.att):
-                flag[i] = float(pid == last) if last else float(att == wk.att.max())
-            started = wk[wk.starter == 1]
-            last = started.pid.iloc[0] if len(started) else last
-    t.loc[list(flag), 'starter'] = list(flag.values())
-    t['starter_pts'], t['starter_implied'] = t.starter * t.pts, t.starter * t.implied
-    return t
-
-
-def walk(prev, new, old_feats):
+def walk(prev, new, blind, old_feats):
     test = new.season >= 2019
     te = new[test].reset_index(drop=True)
     pred = {k: np.zeros(len(te)) for k in ('old', 'new', 'no_starter', 'lo', 'hi', 'ros', 'ros_avg')}
-    blind = no_starter(new)
     for s in range(2019, 2027):
         for pos in fantasy.POS:
             m = ((te.season == s) & (te._pos == pos)).values
@@ -127,7 +123,8 @@ def report(te, pred):
     pooled = ('pooled 2019-24', range(2019, 2025))
     for title, a, b, target in (('This game: new against old', 'new', 'old', 'y'),
                                 ('New without knowing the starting QB, against old', 'no_starter', 'old', 'y'),
-                                ('Rest of season (points per game, weeks 2-13): new against season average', 'ros', 'ros_avg', '_ros')):
+                                ('Rest of season (points per game, weeks 2-13): against reusing the next-week model', 'ros', 'new', '_ros'),
+                                ('Rest of season: against the season average', 'ros', 'ros_avg', '_ros')):
         print(f'\n== {title}')
         for label, years in PERIODS + (pooled,):
             for pos in ('ALL',) + fantasy.POS:

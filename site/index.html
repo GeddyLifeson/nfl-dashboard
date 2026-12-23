@@ -611,7 +611,7 @@ function fantasy() {
     { key: 'total', label: 'Rest of season', num: true, render: r => el('td', { class: 'num ' + (r.upgrade ? 'good' : '') }, fmt(r.total)) }];
   const byes = Object.entries(F.byes || {}).map(([w, names]) => 'Week ' + w + ': ' + names.join(', ')).join(' · ');
   const rest = rosRows.length ? [el('h3', {}, 'Waivers for the rest of the season'),
-    el('p', { class: 'note' }, 'SAM\'s points a game from here to week 17, times games left (bye taken out), assuming the player plays. Green beats your weakest player at that position. Opponent strength is left out: it did not improve the estimate in past seasons.' + (byes ? ' Your byes: ' + byes + '.' : '')),
+    el('p', { class: 'note' }, 'SAM\'s points a game from here to week 17, times games left (bye taken out), assuming the player plays. Players on IR, PUP or suspended are left out, and a player listed Out loses this week. Green beats your weakest player at that position. Opponent strength is left out: it did not improve the estimate in past seasons. ' + (F.week >= 2 && F.week <= 13 ? '' : 'This estimate was tested on weeks 2 to 13 only, so treat it with more caution this week.') + (byes ? ' Your byes: ' + byes + '.' : '')),
     table(rosCols, rosRows)] : [];
   const pos = F.rankings[state.fanPos] ? state.fanPos : 'QB';
   const bar = el('div', { class: 'bar' }, Object.keys(F.rankings).map(p => el('button', { class: p === pos ? 'on' : '', onclick: () => { state.fanPos = p; render(); } }, p)));
@@ -628,7 +628,7 @@ function fantasy() {
     table(waiverCols, waiverRows),
     ...rest,
     el('h3', {}, 'This week\'s projections'), bar, table(rankCols, F.rankings[pos]),
-    el('p', { class: 'note' }, 'The range is where 8 of 10 past games with a similar projection landed. In walk-forward tests on 2019-2024, SAM\'s own projections beat its previous version at every position. Kicker scoring is close to random. Past accuracy does not guarantee future results.')];
+    el('p', { class: 'note' }, 'The range is where 8 of 10 past games with a similar SAM projection landed, moved to sit around the SAM/Sleeper average; that moved range has not been tested. In walk-forward tests on 2019-2024, SAM\'s own QB, RB, WR and TE projections missed by less than its previous version at every position; the start/sit gain at WR and TE was too small to tell from zero. The previous version was slightly behind Sleeper\'s projections for RB and WR, and that comparison has not been rerun. Kicker scoring is close to random. Past accuracy does not guarantee future results.')];
 }
 
 function model() {

@@ -28,6 +28,8 @@ the opportunities among available teammates at his position. Ridge regression pe
 Each player also gets a floor and ceiling (8 of 10 past games with a similar projection landed between them) and a
 rest-of-season points-per-game value, used for the waiver list. `fantasy_league.py` also lists upcoming bye weeks.
 Schedule strength is not in the rest-of-season value: it did not improve it (research/fantasy_2026-12.md).
+The waiver list leaves out players tagged IR, PUP, Sus, NA or DNR and takes this week off a player tagged Out. The
+rest-of-season value was tested on weeks 2-13 only.
 
 ## Backtest (historical only)
 
@@ -44,38 +46,9 @@ the same position in the same week scored more, among players averaging 8+):
 
 Missed games are not tested: a player with no stat line is not scored.
 
-The previous model vs Sleeper's own projections on the same player-games
-python fantasy_league.py 10       # best lineup, bench, waiver options for week 10
-python test_fantasy.py            # scoring checks, prints ok
-```
+## Against Sleeper (previous model, not rerun)
 
-Sleeper's API is blocked from the cloud sandbox, so the league, roster and Sleeper projection files are pulled on
-the PC into `cache/sleeper/` (not committed).
-
-## What the projection uses
-
-Recency-weighted fantasy points, targets, carries, pass attempts, target share, air-yards share, snap share and EPA
-(last season counts as 3 games); the team's implied points from the betting total and spread; the opponent's points
-allowed to the position; the starting QB's EPA per attempt and whether he changed; the player's Questionable tag
-and the targets/carries left by teammates listed Out or Doubtful; wind, cold and domes. Ridge regression per position.
-
-## Backtest (historical only)
-
-SAM vs simple averages, all player-games (start/sit = how often the higher-projected of two players at the same
-position in the same week scored more, among players averaging 8+):
-
-| Season | Pos | SAM MAE | Season-avg MAE | SAM start/sit | Season-avg start/sit |
-|---|---|---|---|---|---|
-| 2025 | QB | 6.30 | 6.73 | 60.7% | 56.8% |
-| 2025 | RB | 4.23 | 4.24 | 65.8% | 65.0% |
-| 2025 | WR | 4.31 | 4.43 | 62.6% | 58.3% |
-| 2025 | TE | 3.50 | 3.60 | 61.3% | 56.5% |
-| 2026 wk 1-10 | QB | 6.32 | 6.90 | 63.5% | 60.6% |
-| 2026 wk 1-10 | RB | 4.24 | 4.53 | 64.7% | 62.4% |
-| 2026 wk 1-10 | WR | 4.35 | 4.55 | 64.5% | 61.5% |
-| 2026 wk 1-10 | TE | 3.77 | 4.13 | 65.9% | 59.7% |
-
-SAM vs Sleeper's own projections (Rotowire), same player-games, start/sit among players Sleeper projected 8+:
+The previous model vs Sleeper's own projections (Rotowire), same player-games, start/sit among players Sleeper projected 8+:
 
 | Season | Pos | SAM MAE | Sleeper MAE | Avg-of-both MAE | SAM start/sit | Sleeper start/sit | Avg start/sit |
 |---|---|---|---|---|---|---|---|
@@ -95,5 +68,7 @@ so they may include late pre-game news that SAM's backtest did not have.
 
 The blend stays at 50/50 for every position: there is not enough saved Sleeper history to fit weights on.
 
-Kickers and defenses: SAM MAE 3.78 (K) and 4.65/4.26 (DEF, 2025/2026) vs 3.94 and 4.90/4.52 for a recency
-average. Kicker scoring is close to unpredictable (correlation 0.06-0.20).
+Kickers and defenses (`python fantasy_kdst.py backtest`, 2025/2026): SAM MAE 3.80/3.69 (K) and 4.65/4.30 (DEF)
+against 3.94/3.87 and 4.90/4.59 for a recency average. Kicker scoring is close to unpredictable (correlation
+0.06-0.18). Observed wind and temperature were removed: they are not known before kickoff
+(`python research/kdst_weather.py`).

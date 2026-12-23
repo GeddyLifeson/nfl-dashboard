@@ -13,7 +13,7 @@ Each projection uses only information available before the game:
     or Doubtful, or who missed the last game without being on the report;
   - depth: the player's share of the opportunities among the available teammates at his position, and for a QB
     whether he is this game's starter;
-  - domes.
+  - domes (no observed weather: it is not known before kickoff).
 
 A ridge regression per position turns these into a point projection, with an 80% range from how far earlier
 projections of that size missed. backtest() fits on 2014-2024 and reports 2025 and 2026 against two simple
@@ -86,8 +86,7 @@ def schedule(hours=6):
                 implied = (f(total) + sign * f(spread)) / 2
             games[(s, w, g[side + '_team'])] = {
                 'opp': g[other + '_team'], 'home': 1.0 if side == 'home' and g['location'] == 'Home' else 0.0,
-                'implied': implied, 'outdoor': outdoor, 'wind': f(g['wind']) if outdoor and g['wind'] else (8.0 if outdoor else 0.0),
-                'cold': 1.0 if outdoor and g['temp'] and f(g['temp']) < 35 else 0.0,
+                'implied': implied, 'outdoor': outdoor,
                 'qb': g[side + '_qb_id'], 'qb_name': g[side + '_qb_name'], 'played': g['home_score'] != '',
                 'game_id': g['game_id'], 'gameday': g['gameday'], 'gametime': g['gametime']}
     return games
@@ -266,7 +265,8 @@ class Data:
             last_qb = self.team_qb.get((season, wk, team))
             if last_qb:
                 break
-        qb = g['qb'] or last_qb
+        qb = g['qb'] or last_qb or next((self.team_qb[k] for k in ((season - 1, w, team) for w in range(18, 0, -1))
+                                         if k in self.team_qb), None)   # week 1 with no announced starter
         vt, vc = self.vacated(season, week, team, pid)
         last = (cur or prev)[-1]
         x = {'pts': pts, 'targets': W('targets'), 'carries': W('carries'), 'att': W('att'), 'tshare': W('tshare'),
@@ -438,10 +438,8 @@ def week(season=None, wk=None, sc=SCORING['league']):
         g = d.games.get((season, wk, team))
         name, pos = d.meta[pid]
         status = d.status.get((season, wk, pid), '')
-        left = [w for w in range(wk, LAST_WEEK + 1) if (season, w, team) in d.games]
+        left = [w for w in range(wk, LAST_WEEK + 1) if (season, w, team) in d.games and not d.games[(season, w, team)]['played']]
         bye = next((w for w in range(1, 19) if (season, w, team) not in d.games), None) if left else None
-        if g and g['played']:
-            continue
         # on a bye the rest-of-season value comes from the next game
         r = d.features(pid, season, wk if g else (left[0] if left else wk), team)
         ros = max(0.0, predict(params, pos, r[0], ros=True)) if r and left else 0.0
@@ -455,7 +453,7 @@ def week(season=None, wk=None, sc=SCORING['league']):
         lo, hi = band(params['models'][pos], p)
         if status == 'Out':
             p = lo = hi = 0.0
-        out.append({**later, 'floor': round(lo, 1), 'ceil': round(hi, 1), 'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': g['opp'], 'home': bool(g['home']),
+        out.append({**later, 'played': g['played'], 'floor': round(lo, 1), 'ceil': round(hi, 1), 'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': g['opp'], 'home': bool(g['home']),
                     'proj': round(p, 2), 'status': status, 'implied': g['implied'], 'snap': round(x['snap'], 2),
                     'targets': round(x['targets'], 1), 'carries': round(x['carries'], 1),
                     'opp_factor': round(x['opp'], 2), 'qb': g['qb_name'], 'gameday': g['gameday']})

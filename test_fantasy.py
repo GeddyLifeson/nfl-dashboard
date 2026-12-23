@@ -40,4 +40,22 @@ pred = np.linspace(0, 20, 600)
 b = {'band': fantasy.fit_band(pred, pred + np.tile([-5.0, 0.0, 5.0], 200))}
 lo, hi = fantasy.band(b, 10.0)
 assert lo < 6 and hi > 14
+# rest-of-season waivers: sidelined players are neither offered nor counted as the weakest, Out costs this week
+Q = lambda n, ros, status='', left=2, pos='WR': {'name': n, 'pos': pos, 'ros': ros, 'games_left': left, 'status': status,
+                                                  'opp': 'vs X', 'played': False}
+got = fantasy_league.ros_list([Q('ir', 14.7, 'IR'), Q('out', 10, 'Out'), Q('fit', 8), Q('done', 30, 'Out', 1)],
+                              [Q('mine', 6), Q('hurt', 1, 'PUP')])['WR']
+assert [(p['name'], p['games_left'], p['total'], p['upgrade']) for p in got] == [('fit', 2, 16, True), ('out', 1, 10, False)]
+
+# week 1 with no announced starter: last season's last passer is the starter
+d = object.__new__(fantasy.Data)
+d.games = {(2024, 1, 'KC'): {'opp': 'BUF', 'home': 1.0, 'implied': 24.0, 'outdoor': True, 'qb': ''}}
+h = {'season': 2023, 'week': 18, 'team': 'KC', 'opp': 'LV', 'pos': 'QB', 'pts': 20.0, 'targets': 0.0, 'carries': 3.0,
+     'att': 30.0, 'tshare': 0.0, 'ashare': 0.0, 'snap': 1.0, 'epa': 3.0, 'pass_epa': 3.0}
+d.hist = {'qb': [h]}
+d.meta = {'qb': ('qb', 'QB')}
+d.team_qb = {(2023, 18, 'KC'): 'qb'}
+d.roster, d.played, d.status, d.allowed = {}, {}, {}, {}
+assert d.features('qb', 2024, 1, 'KC')[0]['starter'] == 1.0
+
 print('ok')

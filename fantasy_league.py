@@ -19,6 +19,7 @@ LEAGUE = '1394022273928671232'
 OWNER = 'geddylifeson'
 TEAM_FIX = {'LAR': 'LA', 'JAC': 'JAX', 'WSH': 'WAS'}
 FLEX_OK = {'RB', 'WR', 'TE'}
+SIDELINED = ('IR', 'PUP', 'Sus', 'NA', 'DNR')   # Sleeper tags with no known return week
 
 
 def load(name):
@@ -42,6 +43,23 @@ def best_lineup(slots, roster, starters):
             used.add(pick['id'])
             picks[i] = pick
     return [(slots[i], picks[i]) for i in sorted(picks)]
+
+
+def ros_list(stash, roster):
+    """Top 5 unrostered players per position by rest-of-season points, flagged when better than the weakest one on the
+    roster. Sidelined players are left out of both sides; Out costs this week's game."""
+    def ahead(p):
+        missed = p['status'] == 'Out' and p['opp'] != 'BYE' and not p['played']
+        return max(0, (p['games_left'] or 0) - missed)
+    value = lambda p: (p['ros'] or 0) * ahead(p)
+    able = lambda ps, pos: [p for p in ps if p['pos'] == pos and p['status'] not in SIDELINED and p['ros'] is not None]
+    out = {}
+    for pos in ('QB', 'RB', 'WR', 'TE'):
+        have = [value(p) for p in able(roster, pos)]
+        best = sorted((p for p in able(stash, pos) if value(p) > 0), key=lambda p: -value(p))[:5]
+        out[pos] = [{**p, 'games_left': ahead(p), 'total': round(value(p), 1), 'upgrade': bool(have) and value(p) > min(have)}
+                    for p in best]
+    return out
 
 
 def run(week=None, season=None, pull=True):
@@ -103,7 +121,7 @@ def run(week=None, season=None, pull=True):
             proj, opp = 0.0, 'BYE'
         else:
             opp = ('vs ' if g['home'] else '@ ') + g['opp']
-        if status in ('Out', 'IR', 'PUP', 'Sus'):
+        if status == 'Out' or status in SIDELINED:
             proj = 0.0
         if proj == 0.0:
             floor = ceil = None
@@ -137,18 +155,13 @@ def run(week=None, season=None, pull=True):
     # rest of season: points per game times games left, bye weeks already out; players on a bye this week count too
     stash = [row(sid) for sid, meta in players.items()
              if sid not in rostered and meta['position'] in ('QB', 'RB', 'WR', 'TE') and meta['team']]
-    value = lambda p: (p['ros'] or 0) * (p['games_left'] or 0)
-    ros = {}
-    for pos in ('QB', 'RB', 'WR', 'TE'):
-        have = [value(p) for p in roster if p['pos'] == pos and p['ros'] is not None]
-        best = sorted((r for r in stash if r['pos'] == pos and r['ros']), key=lambda r: -value(r))[:5]
-        ros[pos] = [{**r, 'total': round(value(r), 1), 'upgrade': bool(have) and value(r) > min(have)} for r in best]
+    ros = ros_list(stash, roster)
     byes = defaultdict(list)
     for p in roster:
         if p['bye'] and p['bye'] >= week:
             byes[p['bye']].append(p['name'])
     waivers = {pos: sorted([r for r in pool if r['pos'] == pos], key=lambda r: -r['proj'])[:6] for pos in ('QB', 'RB', 'WR', 'TE', 'K', 'DEF')}
-    worst = {pos: min([p['proj'] for p in roster if p['pos'] == pos] or [0]) for pos in ('QB', 'RB', 'WR', 'TE', 'K', 'DEF')}
+    worst = {pos: min([p['proj'] for p in roster if p['pos'] == pos and p['status'] not in SIDELINED] or [0]) for pos in ('QB', 'RB', 'WR', 'TE', 'K', 'DEF')}
     out = {'season': season, 'week': week, 'league': league.get('name'), 'scoring_note': 'full PPR, 4-pt pass TD, -1 INT',
            'record': f"{mine['settings'].get('wins', 0)}-{mine['settings'].get('losses', 0)}", 'warning': warning, 'lineup': [{'slot': s, **p} for s, p in lineup],
            'lineup_total': round(sum(p['proj'] for _, p in lineup), 1), 'changes': changes,
@@ -157,7 +170,7 @@ def run(week=None, season=None, pull=True):
            'ros_waivers': ros, 'byes': {str(w): byes[w] for w in sorted(byes)},
            # SAM's own projection for every player this week (top 40 per position), for the rankings table
            'rankings': {pos: [{k: p.get(k) for k in ('name', 'team', 'opp', 'proj', 'status')}
-                              for p in [q for q in sam['players'] + kd if q['pos'] == pos and q['opp'] != 'BYE'][:40]]
+                              for p in [q for q in sam['players'] + kd if q['pos'] == pos and q['opp'] != 'BYE' and not q.get('played')][:40]]
                         for pos in ('QB', 'RB', 'WR', 'TE', 'K', 'DEF')}}
     json.dump(out, open(os.path.join(fantasy.HERE, f'fantasy_league_w{week}.json'), 'w'), indent=1)
     return out

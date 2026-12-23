@@ -1,6 +1,6 @@
 # Fantasy projections, December 2026
 
-Scope: `fantasy.py` (QB, RB, WR, TE), `fantasy_league.py`. Scoring: full PPR, 4-point passing TD, -1 interception.
+Scope: `fantasy.py` (QB, RB, WR, TE), `fantasy_kdst.py` (weather only), `fantasy_league.py`. Scoring: full PPR, 4-point passing TD, -1 interception.
 Rerun: `python research/fantasy_bench.py`. Old = commit afc7f33. Every number is walk-forward (each season fitted on
 earlier seasons from 2014). Chosen on 2019-22, confirmed on 2023-24; 2025-26 is a sanity check.
 
@@ -28,8 +28,9 @@ What did the work (choose years, added to the old features with the fixes below)
   starter's EPA but not whether the row was the starter.
 
 Starting QB caveat: history uses the schedule file's actual starter. Live, the file holds the expected starter, so a
-late change is missed. With no knowledge of this week's starter at all (last starter assumed), the pooled gain is
-still MAE -0.086 [-0.098, -0.072]; QB -0.266 instead of -0.474.
+late change is missed. With no starter announced at all (starter flag, his passing EPA and the change flag all from
+whoever threw most in the team's last game, in both fit and test), the pooled gain against the old model, which still
+knew the starter, is MAE -0.076 [-0.089, -0.062]; QB -0.170 [-0.239, -0.103] instead of -0.474.
 
 Validity fixes, none measurably worse:
 
@@ -39,20 +40,49 @@ Validity fixes, none measurably worse:
   RB, WR and TE: MAE 4.557 without against 4.554 with.
 - Scoring: fumbles lost on kick returns (28 to 38 player-games a season) and offensive fumble-recovery TDs were missing.
 - Lineup: a locked FLEX starter could be moved into the RB or WR slot; reserve (IR) players could be picked.
-- Week 1 had no projections at all; rostered players with a game last season now get one.
+- Week 1 had no projections at all; rostered players with a game last season now get one. If the schedule names no
+  starter, last season's last passer is assumed. Week 1 is not backtested against the live path.
+- The rest-of-season waiver list recommended players tagged IR. IR, PUP, Sus, NA and DNR are now left out of the list
+  and of the roster comparison; Out costs this week's game. Players whose game this week is over now keep their
+  projection, rest-of-season value and bye instead of dropping out until the next week.
+
+## Kicker and defense weather
+
+The old models trained on the observed wind and temperature and were then fed 8 mph outdoors and no cold, since
+neither is known before kickoff. Both were removed (defense keeps the dome flag, which wind 0 had been carrying).
+`python research/kdst_weather.py`, MAE of the model without weather minus the old one as it was used live:
+
+| Years | K | DEF |
+|---|---|---|
+| choose 2019-22 | -0.004 [-0.007, -0.001] | +0.003 [+0.001, +0.005] |
+| confirm 2023-24 | -0.001 [-0.004, +0.001] | +0.003 [+0.001, +0.006] |
+| pooled 2019-24 | -0.003 [-0.005, -0.001] | +0.003 [+0.001, +0.005] |
+
+Defense is worse by 0.003 points on an MAE of 4.75. It ships anyway as a pre-kickoff validity fix. Scored with the
+observed weather, which was never available live, the old kicker model looks 0.006 [-0.002, +0.015] better.
 
 ## Floor and ceiling
 
-10th and 90th percentile of past scores at the same projection (12 bins per position). Share inside, walk-forward
+10th and 90th percentile of past scores at the same projection (12 bins per position). Coverage is measured around
+SAM's own projection; the dashboard moves the range to sit around the SAM/Sleeper average, which is not tested. Share inside, walk-forward
 2023-24: QB 76.7%, RB 86.0%, WR 85.4%, TE 88.3% (target 80%); among 8+ scorers 76.3%, 83.6%, 81.1%, 82.3%. Low
 projections have a floor of 0, which is why all-player coverage runs high; QB runs a little narrow.
 
 ## Rest of season
 
 A second ridge per position predicts points per game over the player's remaining games through week 17 (weeks 2-13,
-3+ games left). Against the season average, pooled 2019-24: MAE -0.586 [-0.719, -0.465], start/sit +5.22 [+4.30,
-+6.16]. On the choose years it also beat reusing the next-week model (-0.051 [-0.071, -0.032]). It assumes the player
-plays; injury risk is not modelled.
+3+ games left). The harder comparison is reusing the next-week model:
+
+| Years | MAE diff | Start/sit diff, points |
+|---|---|---|
+| choose 2019-22 | -0.021 [-0.044, +0.001] | +0.11 [-0.25, +0.43] |
+| confirm 2023-24 | -0.024 [-0.043, -0.002] | +0.23 [-0.18, +0.64] |
+| pooled 2019-24 | -0.022 [-0.039, -0.006] | +0.14 [-0.13, +0.39] |
+
+The gain is small: MAE only, mostly QB (-0.122 [-0.199, -0.040]) and RB (-0.057 [-0.086, -0.029]); WR +0.009 and
+TE +0.015 are not distinguishable from zero. Against the plain season average it is MAE -0.586 [-0.719, -0.465],
+start/sit +5.22 [+4.30, +6.16]. It assumes the player plays, injury risk is not modelled, and nothing outside weeks
+2-13 is tested.
 
 ## Tried and dropped (choose years 2019-22 unless said)
 
@@ -69,7 +99,7 @@ Differences are MAE, all positions, against the old features with the opponent f
 6. Without implied team points: 0.024 worse, so they stay.
 7. Schedule strength (mean opponent factor of remaining games) in rest-of-season value: -0.001 [-0.004, +0.002].
 8. Defense: opposing QB's EPA and whether he is new, plus own implied points: -0.0004 [-0.016, +0.016]. No change.
-9. Kicker and defense without weather: kicker worse (+0.007 [-0.001, +0.015], confirm +0.008), defense +0.002. Kept.
+9. Kicker and defense weather was first kept on a comparison that used observed weather; redone above and removed.
 
 About 20 feature sets and models were compared in total.
 

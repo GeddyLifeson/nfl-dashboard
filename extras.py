@@ -86,7 +86,7 @@ def compute(games_path, first=2012, qb_override=None):
             hist.append(adj)
     league = float(np.mean(hist[-1000:])) if hist else 0.0
     repl = float(np.percentile(hist[-1000:], 25)) if hist else 0.0
-    team_now = {t: {'qb538_level': (qb_val.get(qb_override.get(t), team_val.get(t, repl)) - league) * 3.3 / 25} for t in ABBRS}
+    team_now = {t: {'qb538_level': ((qb_val.get(qb_override[t], repl) if qb_override.get(t) else team_val.get(t, repl)) - league) * 3.3 / 25} for t in ABBRS}
 
     # weighted EPA rating
     wp = pd.read_csv(_cached(WEPA_URL, 'wepa_by_game_pit.csv'))

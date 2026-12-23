@@ -54,7 +54,8 @@ from what happens on the field: no sportsbook number is used anywhere in it. Eve
 into buckets (dropbacks, runs, interceptions, penalties, kicks, punts, returns) plus the scores; each bucket is
 adjusted for opponents, weighted toward recent games and started from half of last season; and each bucket's
 weight is how well it predicted future margins in past seasons. The current starting quarterback's value is
-added, and points come off for regulars at other positions who are out this week (injury report and snap counts).
+added, and points come off for regulars at other positions who are out for the team's next game (injury report)
+or missed its last one (snap counts), which includes players who were traded or released.
 Offense, Defense, Special teams, Penalties, Quarterback and Injuries add up to the rating. How it was tested, and
 the results against the previous rating, are in `research/RATINGS.md` and `research/personnel_2026-12.md`.
 

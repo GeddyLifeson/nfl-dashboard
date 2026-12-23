@@ -7,7 +7,8 @@ margin, walk-forward; a negative difference is better; brackets are 95% interval
 
 ## Shipped
 
-**Injuries part.** Regulars missing this week, other than the quarterback, count against the team: snap share x share of
+**Injuries part.** Regulars missing from a team's next game, other than the quarterback, count against it (released and
+traded players too, because the results so far include them): snap share x share of
 the team's games he played x chance he sits (`lineup.py`, already used by the picks). A player gone for weeks counts
 less, since the results already show his absence. One weight for all positions: 0.61 points per full-time regular.
 Snap counts and injury reports are in the cache from 2013, so the weight can first be fitted for 2014.
@@ -24,6 +25,19 @@ Snap counts and injury reports are in the cache from 2013, so the weight can fir
 | starter-change games, pooled 2014-24 | 625 | 174.27 | 175.68 | -1.41 [-2.93, -0.19] |
 
 The gain is in the error, not in picking winners (66.2% against 66.1%).
+
+How firm this is: the choose period has only five seasons and its own interval includes zero. By season the difference is
++0.16, -0.09, -0.16, -0.52, -0.89 (2014-18) and +1.18, -1.50, -0.68, -1.11, -1.26, -2.94 (2019-24), so 2024 helps most
+and 2019 was worse.
+
+The table uses final injury reports. With only snap counts, which is what the page has until a week's report is out,
+the same weights give -0.33 [-0.74, +0.07] on 2014-24 (choose +0.02, confirm -0.61): no worse than leaving the part
+out, but no proven gain until the report arrives. This was a check on the shipped version, not a choice between ideas.
+
+**Which week the page uses.** Each team is scored for its own next unplayed game. The first version used the following week for
+all 32 teams as soon as one game of a week was finished, so from Thursday night the teams yet to play lost their injury report.
+Replaying weeks 2-15 of 2026 after the first game, the part was off by 0.36 to 0.68 points on average for those teams (1.88 at
+most); it now equals the tested value for every one. The accuracy numbers did not change, since the test always used each game's own week.
 
 **Bug fix: a starter with no history.** On the live page he got the running average of the quarterback he replaces; the
 backtest always gave him backup level. In week 15 of 2026 this overrated Pittsburgh (Will Howard starting): the
@@ -86,14 +100,16 @@ Snaps not back is zero in week 1, because the cache has no opening-day rosters f
 
 The confirm years were looked at five times: the two quarterback versions, missing regulars on top of the first of them
 (-1.13 [-2.04, -0.27]), missing regulars on the live rating (shipped), and the second quarterback version on top of that (-0.00).
+The plan allowed one look per final candidate, so the confirm intervals are somewhat flattering. The snap-counts-only check above is a sixth look.
 
 ## Live cases, week 15 of 2026
 
 - Starter who changed teams (Daniel Jones, Atlanta): his value follows him by player id.
 - Rookie or first-time starter: backup level until he has led his team in plays.
 - Back from injury: the depth chart decides who starts, and his value is kept while he is out.
-- Resting in week 18: the rating uses whoever the depth chart names as starter (not checked against a real week 18). The Injuries part is off after week 18, so resting regulars does not lower the final rating.
-- Early in the week, before the injury report, a regular who missed the last game counts as 90% likely to sit. The test used final reports.
+- Resting in week 18: the rating uses whoever the depth chart names as starter (not checked against a real week 18). During week 18 the Injuries part counts for teams yet to play and is zero for those who have finished, so resting regulars does not lower the final rating.
+- Early in the week, before the injury report, a regular who missed the last game counts as 90% likely to sit.
+- Injury report or snap counts unreadable: the Injuries column is blank and the page's status line says so.
 
 ## Sources
 

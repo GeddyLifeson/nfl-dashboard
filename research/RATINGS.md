@@ -121,6 +121,6 @@ with the same position that same year. Careers before 1999 are cut off at 1999. 
 
 ## Injuries part (2026-12-23)
 
-Regulars at other positions who are out this week now count against a team (0.61 points each). Walk-forward error
+Regulars at other positions who are out for the next game, or have left the team, now count against it (0.61 points each). Walk-forward error
 2014-24: 170.70 against 171.43, difference -0.73 (-1.24 to -0.24). A new quarterback estimate, removing the
 quarterback double count, roster continuity and coaching changes did not hold up. Details: `personnel_2026-12.md`.

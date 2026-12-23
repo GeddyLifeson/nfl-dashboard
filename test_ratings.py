@@ -79,6 +79,28 @@ def test_missing_regulars_lower_the_rating():
     assert not any(w == 19 for w, _ in gone), 'nobody is missing once the season is over'
 
 
+def test_partly_played_week():
+    """After the Thursday game, teams yet to play are scored for this week and its report, the others for their next game."""
+    def sched(*games):
+        return pd.DataFrame([dict(season=2026, week=w, home_team=h, away_team=a, home_score=s) for w, h, a, s in games])
+    thursday = sched((8, 'KC', 'BUF', 20.0), (8, 'LAR', 'SF', None), (9, 'LAR', 'KC', None), (9, 'NYJ', 'SF', None), (10, 'BUF', 'NYJ', None))
+    now, prev = teamrate.game_weeks(thursday, 2026, 8, unplayed=True), teamrate.game_weeks(thursday, 2026, 8)
+    assert now == {'KC': 9, 'BUF': 10, 'LA': 8, 'SF': 8, 'NYJ': 9} and prev == {'KC': 8, 'BUF': 8, 'LA': 8, 'SF': 8, 'NYJ': 9}
+    real, asked = teamrate.absences, []
+    teamrate.absences = lambda season, weeks: asked.append(weeks) or {(w, t): -float(w) for w in weeks if w <= 18 for t in ABBRS}
+    try:
+        now, prev = teamrate.live_absences(thursday, 2026, 8)
+        assert (now['SF'], now['KC'], now['BUF']) == (-8.0, -9.0, -10.0) and (prev['SF'], prev['KC']) == (-8.0, -8.0)
+        last = sched((18, 'KC', 'BUF', 20.0), (18, 'LAR', 'SF', None))
+        now, _ = teamrate.live_absences(last, 2026, 18)
+        assert (now['SF'], now['KC']) == (-18.0, 0.0), 'week 18 still counts for teams yet to play'
+        now, _ = teamrate.live_absences(last.assign(home_score=20.0), 2026, 18)
+        assert set(now.values()) == {0.0}, 'nobody is missing once the season is over'
+    finally:
+        teamrate.absences = real
+    assert asked == [(8, 9, 10), (18,), (18,)]
+
+
 def test_unknown_starter_is_a_backup():
     """A starter with no history gets the backup level, not the average of the quarterback he replaces."""
     path = os.path.join(HERE, 'data', 'games.csv')

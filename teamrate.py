@@ -8,7 +8,7 @@ and each of its games counts half (rating_params.json window_weight). A regressi
 worth (lucky buckets such as lost fumbles get little weight, repeatable ones such as clean passing get a lot).
 A team's rating is the sum: points better than an average team on a neutral field, split into parts
 (pass offense, run offense, pass defense, ...), plus the value of the current starting quarterback, minus the
-regulars at other positions who are out.
+regulars at other positions who are out or gone.
 
   python teamrate.py fit     # rebuild from play-by-play since 2013 and refit -> rating_params.json
   build.py calls current() for the live ratings.
@@ -234,6 +234,26 @@ def absences(season, weeks=range(1, 19)):
     return {(w, t): -sum(ss.missing(t, w).values()) for w in weeks if w <= 18 for t in ABBRS}
 
 
+def game_weeks(sched, season, week, unplayed=False):
+    """{team: week of its first game in `week` or later}; with unplayed, of its first game without a score."""
+    s = sched[(sched.season == season) & (sched.week >= week)]
+    if unplayed:
+        s = s[s.home_score.isna()]
+    out = {}
+    for g in s.sort_values('week').itertuples():
+        for t in (g.home_team, g.away_team):
+            out.setdefault(FIX.get(t, t), int(g.week))
+    return out
+
+
+def live_absences(sched, season, week):
+    """(now, before `week`): {team: minus the regulars missing} when `week` is the latest week with a finished game.
+    Each team is scored for its own next game: between Thursday and Monday that is still `week` for those yet to play."""
+    now, prev = game_weeks(sched, season, week, unplayed=True), game_weeks(sched, season, week)
+    gone = absences(season, tuple(sorted({*now.values(), *prev.values()})))
+    return tuple({t: gone.get((w.get(t), t), 0.0) for t in ABBRS} for w in (now, prev))
+
+
 TRAIT_KEYS = ['o_drop', 'o_rush', 'o_expl', 'o_succ', 'o_int', 'd_sack', 'd_drop', 'd_rush', 'd_int', 'd_expl', 'n_pen', 'o_st']
 
 
@@ -306,13 +326,15 @@ def current(season, week, games_path, qb_override=None):
     _, qb_now = qb_values(games_path, first=max(first, int(sched.season.min())), qb_override=qb_override)
     feats = R.features(season, week + 1)
     try:
-        gone = absences(season, (week, week + 1))
+        out_now, out_prev = live_absences(sched, season, week)
     except Exception as e:                       # the rating still works without the injury feed
         print(f"(absences skipped: {e})")
-        gone = {}
-    out_at = lambda w: {t: gone.get((w, t), 0.0) for t in ABBRS}
-    now = team_points(feats, sp, qb_now, out_at(week + 1))
-    prev = team_points(R.features(season, week), sp, qb_now, out_at(week)) if week > 1 else None
+        out_now = out_prev = None
+    now = team_points(feats, sp, qb_now, out_now)
+    prev = team_points(R.features(season, week), sp, qb_now, out_prev) if week > 1 else None
+    if out_now is None:                          # left out, so the page shows a blank and pipeline.py reports it
+        for v in now.values():
+            del v['parts']['Injuries']
     tg = R.tg[season]
     z = team_traits_input(feats, tg[tg.week <= week])
     out = {}

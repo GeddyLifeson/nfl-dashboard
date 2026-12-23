@@ -14,12 +14,13 @@ http://127.0.0.1:8030 with a Refresh button. Data older than 6 hours refreshes w
 
 - **Rankings:** power rating (points better than an average team), plus offense and defense ranks by
   opponent-adjusted EPA per play. Strength of wins is how many more games a team has won than an average
-  team would have against the same opponents in the same stadiums. Sort by any column.
-- **Teams:** 27 offense, defense and turnover stats from play-by-play, each with its league rank, and the next game.
+  team would have against the same opponents in the same stadiums. Teams that are not clearly apart share a tier. Expected
+  wins and playoff, division and No. 1 seed chances come from playing out the rest of the season 10,000 times. Sort by any column.
+- **Teams:** 27 offense, defense and turnover stats from play-by-play, each with its league rank, the power rank by week, and the next game.
 - **Games:** next week's picks with win chance, the market line, and who is missing; last week's picks graded.
 - **Player rankings:** QB, RB, WR, TE, EDGE, DL, LB, CB, S and K, rated 0-100 within each position.
 - **Player projections:** next-game passing, rushing and receiving stats for QBs, RBs, WRs and TEs.
-- **Model accuracy:** every backtest below, so each number can be checked.
+- **Model accuracy:** this season's saved picks against the results, then every backtest below, so each number can be checked.
 
 ## Scripts
 
@@ -27,6 +28,7 @@ http://127.0.0.1:8030 with a Refresh button. Data older than 6 hours refreshes w
 python pipeline.py          # everything below, then site/data.json for the app
 python fetch.py             # scores, schedule and betting lines -> data/games.csv
 python build.py             # ratings, picks with lineup correction -> league_data.json, history/
+python simulate.py          # playoff chances from the current ratings
 python units.py             # offense, defense, QB EPA rankings -> units.json
 python teamstats.py         # team stats with ranks from play-by-play
 python backtest.py          # re-tune the game model (params.json)
@@ -35,6 +37,7 @@ python players.py           # re-tune player projections (projection_params.json
 python test_model.py        # model checks
 python test_ratings.py      # team rating, player rating, tag and all-time checks
 python test_rosters.py      # current-team checks
+python test_simulate.py     # season simulator, tie-breaks, tiers and scorecard checks
 python rosters.py           # list players who left the team they last played for
 python teamrate.py fit      # refit the team rating (rating_params.json); playerrate.py fit, research/traits_eval.py, alltime.py likewise
 python gen_md.py head       # markdown overview; python tiktok.py makes the 1080x1920 image
@@ -110,6 +113,7 @@ Public data that arrives before kickoff is already in the closing line. The real
 - `fetch.py`, `data/games.csv`: nflverse schedule from 2021 on. `data/ledger.jsonl` logs each download and stat table with its hash.
 - `model.py`: the rating engine. `backtest.py` tunes and tests it, and `params.json` holds the frozen settings and test results.
 - `build.py`, `stats.py`: weekly output. `gen_md.py` and `tiktok.py` turn it into the document and the image.
+- `simulate.py`: rest-of-season simulator with the NFL tie-break order. Tested in `research/page_2026-12.md`.
 - `edge.py`: betting rules graded by profit against the sportsbooks.
 - `design/Main.dc.html`: hand-made design export for the Oct 18 graphic. It has its content baked in and is not updated by the scripts.
 

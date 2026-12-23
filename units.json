@@ -641,7 +641,7 @@
   {
    "rank": 32,
    "name": "A.Rodgers",
-   "team": "PIT",
+   "team": "FA",
    "dropbacks": 348,
    "epa_per_db": -0.082,
    "cpoe": -2.0
@@ -705,7 +705,7 @@
   {
    "rank": 40,
    "name": "D.Jones",
-   "team": "IND",
+   "team": "ATL",
    "dropbacks": 329,
    "epa_per_db": -0.178,
    "cpoe": -5.9

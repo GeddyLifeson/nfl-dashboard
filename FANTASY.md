@@ -1,6 +1,6 @@
 # Fantasy football (season-long, Sleeper)
 
-Built for Marlon's Sleeper league "Premier Bois Roundtable": 8-team dynasty, full PPR, 4-point passing TDs,
+Built for the owner's Sleeper league: 8-team dynasty, full PPR, 4-point passing TDs,
 -1 per interception, lineup QB/RB/RB/WR/WR/TE/FLEX/FLEX/K/DEF.
 
 ## Scripts

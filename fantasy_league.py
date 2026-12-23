@@ -1,4 +1,4 @@
-"""Start/sit and waiver pickups for Marlon's Sleeper league, from SAM's projections averaged with Sleeper's.
+"""Start/sit and waiver pickups for the owner's Sleeper league, from SAM's projections averaged with Sleeper's.
 
 Inputs in cache/sleeper/ (pulled read-only from api.sleeper.app on the user's PC): league_<id>.json,
 league_<id>_rosters.json, league_<id>_users.json, players_compact.csv, proj_<season>_w<week>.json, trending_add.json.

@@ -49,9 +49,10 @@ def main():
 
 
 def td_odds_ratios(rows):
-    """For a player scoring 1+ / 2+ touchdowns (rushing or receiving), the odds ratio of his team
-    winning and of the game going over, by position. A same-game ticket then uses
-    P(B | A) = oddsB x OR / (1 + oddsB x OR) instead of treating the legs as independent."""
+    """For a player scoring 1+ / 2+ touchdowns (rushing or receiving), how much the odds of his team
+    winning and of the game going over rise when he does, by position: odds(B | A) / odds(B). A same-game ticket then
+    uses P(B | A) = oddsB x OR / (1 + oddsB x OR). oddsB is the price for all games, so the ratio must be against all
+    games too, not against games where he did not score."""
     import nflv
     from lineup import FIX
     games = {}
@@ -82,7 +83,7 @@ def td_odds_ratios(rows):
     for pos, keys in count.items():
         out[pos] = {}
         for key, ((ab, a_nb), (na_b, na_nb)) in keys.items():
-            out[pos][key] = round((ab + .5) * (na_nb + .5) / ((a_nb + .5) * (na_b + .5)), 3)
+            out[pos][key] = round((ab + .5) * (a_nb + na_nb + 1) / ((a_nb + .5) * (ab + na_b + 1)), 3)
     return out
 
 

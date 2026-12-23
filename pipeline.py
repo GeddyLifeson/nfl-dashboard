@@ -11,13 +11,15 @@ from teams import display_abbr  # noqa: E402
 
 
 def step(label, fn):
-    """Run one stage quietly; a failed stage is reported in the data instead of stopping the refresh."""
+    """Run one stage quietly; a failed stage is reported in the data instead of stopping the refresh. So is a part
+    that a stage skipped: stages print those as a line in parentheses."""
     out = io.StringIO()
     try:
         with contextlib.redirect_stdout(out):
             fn()
-        return None
-    except Exception as e:
+        skipped = [l.strip('()') for l in out.getvalue().splitlines() if l.startswith('(')]
+        return f"{label}: {'; '.join(skipped)}" if skipped else None
+    except (Exception, SystemExit) as e:              # fetch.py refuses a bad download with sys.exit
         return f"{label}: {type(e).__name__}: {e}"
 
 
@@ -72,13 +74,13 @@ def main():
         for team, opp in ((g['home'], g['away']), (g['away'], g['home'])):
             nxt.setdefault(team, (opp, g['week'], g['day']))
     raw = {('LA' if t == 'LAR' else t): (('LA' if o == 'LAR' else o), w, d) for t, (o, w, d) in nxt.items()}
-    out_players = set()
+    out_players = set()                               # (team, name) and (team, stat-file id), because sources spell names differently
     try:
-        ss = lineup.Season(season)
+        ss, gsis = lineup.Season(season), rosters.pfr_to_gsis(season)
         for team, (_, week, _) in raw.items():
             for n, _, why, _ in ss.missing_players(team, week):
                 if why in ('Out', 'Doubtful', 'missed last game'):
-                    out_players.add((team, n))
+                    out_players |= {(team, n), (team, gsis.get(ss.pfr.get((team, ss.key(team, n)))))}
         qb1 = {t: n for t, (n, _, _) in qb_adjust.starters(season).items()}
     except Exception as e:
         errors.append(f"injuries: {e}")

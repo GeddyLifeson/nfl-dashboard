@@ -30,7 +30,7 @@ def lineup_adjustments(season):
 
     def why_missing(ss, team, name, why):
         """A regular who changed teams is listed as gone. The points stay: the team's results still include him."""
-        cur = now.get(ss.pfr.get((team, lineup.short(name))), team)
+        cur = now.get(ss.pfr.get((team, ss.key(team, name))), team)
         if cur == team:
             return why
         return 'released' if cur == rosters.FREE_AGENT else f'now with {display_abbr(cur)}'
@@ -83,7 +83,8 @@ def team_ratings(season, week):
             return None
         try:
             qb1 = {t: gid for t, (_, gid, _) in qb_adjust.starters(season).items()}
-        except Exception:
+        except Exception as ex:
+            print(f"(depth charts skipped, team ratings use each team's recent quarterbacks: {ex})")
             qb1 = None
         return teamrate.current(season, week, 'data/games.csv', qb1)
     except Exception as ex:
@@ -160,10 +161,7 @@ def main():
     score_rating = p['slope'] * raw
     rating, prev_rating = score_rating, (p['slope'] * e.ratings(season, week) if week > 1 else None)
     sam = sam_model(season, week, games, p)
-    if sam:                                          # the game model's own team number, kept only as a fallback
-        rating = np.array([sam['ratings'][t] for t in ABBRS])
-        prev_rating = np.array([sam['prev'][t] for t in ABBRS]) if sam['prev'] else None
-    tr = team_ratings(season, week)                  # the power rating: built for accuracy, no book numbers
+    tr = team_ratings(season, week)                  # no book numbers; falls back to the scores rating, because the game model uses win totals
     if tr:
         rating = np.array([tr[t]['rating'] for t in ABBRS])
         prev_rating = np.array([tr[t]['prev'] for t in ABBRS]) if week > 1 and tr[ABBRS[0]]['prev'] is not None else None

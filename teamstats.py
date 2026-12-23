@@ -44,44 +44,54 @@ def compute(season, games_csv='data/games.csv'):
             off, de = FIX.get(r['posteam'], r['posteam']), FIX.get(r['defteam'], r['defteam'])
             if r['penalty'] == '1' and r['penalty_team']:
                 o[FIX.get(r['penalty_team'], r['penalty_team'])]['pen_yds'] += float(r['penalty_yards'] or 0)
+            key = (r['game_id'], r['fixed_drive'])
+            if r['drive_inside20'] == '1':
+                drives[key] = [off, de, r['fixed_drive_result']]
+            if r['interception'] == '1':
+                o[off]['to'] += 1; d[de]['to'] += 1
+            if r['fumble_lost'] == '1' and r['fumbled_1_team']:            # any play, kicks and returns included; the fumbling team loses it
+                lost = FIX.get(r['fumbled_1_team'], r['fumbled_1_team'])
+                o[lost]['to'] += 1; d[de if lost == off else off]['to'] += 1
+            if r['down'] == '3':                                           # first downs by penalty count, as in the official stats
+                for s in (o[off], d[de]):
+                    s['third_att'] += r['third_down_converted'] == '1' or r['third_down_failed'] == '1'
+                    s['third_conv'] += r['third_down_converted'] == '1'
+            if r['play_type'] in ('qb_kneel', 'qb_spike'):                 # official yards and carries include them, EPA does not
+                for s in (o[off], d[de]):
+                    s['snaps'] += 1; s['yds'] += float(r['yards_gained'] or 0)
+                    if r['play_type'] == 'qb_kneel':
+                        s['carries'] += 1; s['rush_yds'] += float(r['yards_gained'] or 0)
             if r['play_type'] not in ('pass', 'run'):
                 continue
-            y = float(r['yards_gained'] or 0)
+            y = float(r['passing_yards'] or r['yards_gained'] or 0)        # yards_gained misses part of a play with several laterals
             epa = float(r['epa']) if r['epa'] not in ('', 'NA') else 0.0
-            dropback = r['qb_dropback'] == '1'
-            to = r['interception'] == '1' or r['fumble_lost'] == '1'
+            passed = r['play_type'] == 'pass'                              # sacks included; a scramble is a run, as in the official stats
             for side, team in (('o', off), ('d', de)):
                 s = o[team] if side == 'o' else d[team]
-                s['plays'] += 1; s['yds'] += y; s['epa'] += epa; s['success'] += float(r['success'] or 0)
-                s['pass_yds' if dropback else 'rush_yds'] += y
-                if not dropback:
-                    s['carries'] += 1
+                s['plays'] += 1; s['epa'] += epa; s['success'] += float(r['success'] or 0)
+                if not r['down']:                                          # two-point tries carry no yards or carries
+                    continue
+                s['snaps'] += 1; s['yds'] += y
+                s['pass_yds' if passed else 'rush_yds'] += y
+                s['carries'] += not passed
                 s['explosive'] += y >= 20
-                s['third_att'] += r['third_down_converted'] == '1' or r['third_down_failed'] == '1'
-                s['third_conv'] += r['third_down_converted'] == '1'
                 s['sacks'] += r['sack'] == '1'
-                s['to'] += to
-            key = (r['game_id'], r['drive'])
-            dv = drives.setdefault(key, [off, de, 100.0, ''])
-            dv[2] = min(dv[2], float(r['yardline_100'] or 100))
-            dv[3] = r['fixed_drive_result'] or dv[3]
     rz = defaultdict(lambda: [0, 0]); rz_a = defaultdict(lambda: [0, 0])
-    for off, de, best, result in drives.values():
-        if best <= 20:
-            td = result == 'Touchdown'
-            rz[off][0] += 1; rz[off][1] += td
-            rz_a[de][0] += 1; rz_a[de][1] += td
+    for off, de, result in drives.values():
+        td = result == 'Touchdown'
+        rz[off][0] += 1; rz[off][1] += td
+        rz_a[de][0] += 1; rz_a[de][1] += td
     val = {}
     for t in ABBRS:
         g = max(len(games[t]), 1)
         a, b = o[t], d[t]
         pct = lambda n, k: 100 * n / k if k else 0.0
         val[t] = dict(
-            pts=pts[t] / g, yds=a['yds'] / g, ypp=a['yds'] / max(a['plays'], 1), pass_yds=a['pass_yds'] / g,
+            pts=pts[t] / g, yds=a['yds'] / g, ypp=a['yds'] / max(a['snaps'], 1), pass_yds=a['pass_yds'] / g,
             rush_yds=a['rush_yds'] / g, ypc=a['rush_yds'] / max(a['carries'], 1), epa=a['epa'] / max(a['plays'], 1),
             success=pct(a['success'], a['plays']), third=pct(a['third_conv'], a['third_att']), redzone=pct(rz[t][1], rz[t][0]),
             explosive=a['explosive'] / g, sacked=a['sacks'] / g, giveaways=a['to'] / g, pen_yds=a['pen_yds'] / g,
-            pts_a=pts_a[t] / g, yds_a=b['yds'] / g, ypp_a=b['yds'] / max(b['plays'], 1), pass_yds_a=b['pass_yds'] / g,
+            pts_a=pts_a[t] / g, yds_a=b['yds'] / g, ypp_a=b['yds'] / max(b['snaps'], 1), pass_yds_a=b['pass_yds'] / g,
             rush_yds_a=b['rush_yds'] / g, epa_a=b['epa'] / max(b['plays'], 1), success_a=pct(b['success'], b['plays']),
             third_a=pct(b['third_conv'], b['third_att']), redzone_a=pct(rz_a[t][1], rz_a[t][0]), sacks=b['sacks'] / g,
             takeaways=b['to'] / g, explosive_a=b['explosive'] / g, to_margin=(b['to'] - a['to']) / g, games=len(games[t]))

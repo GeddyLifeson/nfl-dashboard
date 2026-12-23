@@ -1,4 +1,4 @@
-"""Season-long fantasy football projections for QB, RB, WR and TE (default: Marlon's Sleeper league, full PPR).
+"""Season-long fantasy football projections for QB, RB, WR and TE (default: the owner's Sleeper league, full PPR).
 
 Each projection uses only information available before the game:
   - the player's own recent production and usage, recency-weighted (each older game counts 15% less) with last
@@ -31,13 +31,13 @@ SCHEDULE_URL = 'https://github.com/nflverse/nflverse-data/releases/download/sche
 POS = ('QB', 'RB', 'WR', 'TE')
 DECAY, PRIOR_GAMES = 0.85, 3.0
 
-# Sleeper-style scoring. 'ppr' is Marlon's league; league settings can override any key.
+# Sleeper-style scoring. 'ppr' is the owner's league; league settings can override any key.
 SCORING = {
     'ppr': {'pass_yd': 0.04, 'pass_td': 4, 'pass_int': -2, 'pass_2pt': 2, 'rush_yd': 0.1, 'rush_td': 6, 'rush_2pt': 2,
             'rec': 1.0, 'rec_yd': 0.1, 'rec_td': 6, 'rec_2pt': 2, 'fum_lost': -2, 'st_td': 6},
 }
 SCORING['half'] = dict(SCORING['ppr'], rec=0.5)
-# Marlon's Sleeper league "Premier Bois Roundtable": full PPR, 4-pt pass TD, -1 per interception, -2 fumble lost
+# the owner's Sleeper league: full PPR, 4-pt pass TD, -1 per interception, -2 fumble lost
 SCORING['league'] = dict(SCORING['ppr'], pass_int=-1)
 SCORING['std'] = dict(SCORING['ppr'], rec=0.0)
 

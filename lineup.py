@@ -50,18 +50,26 @@ class Season:
                 self.prev_qb[qb][0] += n; self.prev_qb[qb][1] += e
         self.snaps = defaultdict(dict)                      # (team, week) -> {player key: (pos, share, name)}
         self.pfr = {}                                       # (team, player key) -> Pro Football Reference id
+        rows, ids = [], defaultdict(set)
         for r in csv.DictReader(open(nflv.get('snaps', season), encoding='utf-8')):
-            if r['game_type'] != 'REG':
-                continue
             pct = max(float(r['offense_pct'] or 0), float(r['defense_pct'] or 0))
-            if pct > 0:
+            if r['game_type'] == 'REG' and pct > 0:
                 team = FIX.get(r['team'], r['team'])
-                self.snaps[(team, int(r['week']))][short(r['player'])] = (r['position'], pct, r['player'])
-                self.pfr[(team, short(r['player']))] = r['pfr_player_id']
+                rows.append((team, pct, r)); ids[(team, short(r['player']))].add(r['pfr_player_id'])
+        self.shared = {k for k, v in ids.items() if len(v) > 1}   # teammates with the same last name and initial
+        for team, pct, r in rows:
+            key = self.key(team, r['player'])
+            self.snaps[(team, int(r['week']))][key] = (r['position'], pct, r['player'])
+            self.pfr[(team, key)] = r['pfr_player_id']
         self.status = defaultdict(dict)                     # (team, week) -> {player key: status}
         for r in csv.DictReader(open(nflv.get('injuries', season), encoding='utf-8')):
             if r['game_type'] == 'REG' and r['report_status'] in P_STATUS:
-                self.status[(FIX.get(r['team'], r['team']), int(r['week']))][short(r['full_name'])] = r['report_status']
+                team = FIX.get(r['team'], r['team'])
+                self.status[(team, int(r['week']))][self.key(team, r['full_name'])] = r['report_status']
+
+    def key(self, team, name):
+        """Last name and first initial, because sources spell first names differently; the full name when teammates share that."""
+        return norm(name) if (team, short(name)) in self.shared else short(name)
 
     @staticmethod
     def _load_passing(season, into):
@@ -98,6 +106,12 @@ class Season:
             return 0.0
         return (self._est(starter, week) - self._est(main, week)) * DB_PER_GAME
 
+    @staticmethod
+    def _by_short(d):
+        """Teammates with the same last name and initial merged, as when the weights were fitted: telling them apart
+        raised the picks error on 2019-24 (research/audit_2026-12.md), so missing() waits for a refit."""
+        return {k if isinstance(k, tuple) else short(k): v for k, v in d.items()}
+
     def missing(self, team, week):
         """{group: sum of snap share x share of games played x chance he sits} for this game."""
         weeks = sorted(w for (t, w) in self.snaps if t == team and w < week)
@@ -106,10 +120,10 @@ class Season:
             return out
         role = defaultdict(list)
         for w in weeks:
-            for key, (pos, pct, _) in self.snaps[(team, w)].items():
+            for key, (pos, pct, _) in self._by_short(self.snaps[(team, w)]).items():
                 role[key].append((pos, pct))
-        last = self.snaps[(team, weeks[-1])]
-        report = self.status.get((team, week), {})
+        last = self._by_short(self.snaps[(team, weeks[-1])])
+        report = self._by_short(self.status.get((team, week), {}))
         for key, games in role.items():
             pos = games[-1][0]
             g = GROUP.get(pos)

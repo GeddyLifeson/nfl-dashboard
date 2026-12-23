@@ -54,6 +54,7 @@ def test_strength_of_wins():
 
 if __name__ == '__main__':
     test_rate()
+    test_window_engine()
     test_strength_of_wins()
     test_beats_home_team_on_2025()
     print('ok')

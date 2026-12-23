@@ -48,7 +48,7 @@ For scale only, never used in the fit: the closing line's error on 2014-24 is 16
 
 ## Last season: sliding window (2026-12-07)
 
-Marlon's rule: last season should fade out week by week as this season's games are played. Preseason is all of
+The owner's rule: last season should fade out week by week as this season's games are played. Preseason is all of
 last season; each week played drops one week of last season; after week 18 only this season counts. Before, last
 season was a fixed starting point (half of last season's final rating, worth 9 games for the team rating and 8
 games / 200 plays for the picks), so it was still about 47% of the team rating's weight in week 13 and never

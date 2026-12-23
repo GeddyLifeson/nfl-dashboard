@@ -54,8 +54,9 @@ from what happens on the field: no sportsbook number is used anywhere in it. Eve
 into buckets (dropbacks, runs, interceptions, penalties, kicks, punts, returns) plus the scores; each bucket is
 adjusted for opponents, weighted toward recent games and started from half of last season; and each bucket's
 weight is how well it predicted future margins in past seasons. The current starting quarterback's value is
-added. Offense, Defense, Special teams, Penalties and Quarterback add up to the rating. How it was tested, and
-the results against the previous rating, are in `research/RATINGS.md`.
+added, and points come off for regulars at other positions who are out this week (injury report and snap counts).
+Offense, Defense, Special teams, Penalties, Quarterback and Injuries add up to the rating. How it was tested, and
+the results against the previous rating, are in `research/RATINGS.md` and `research/personnel_2026-12.md`.
 
 Player ratings (`playerrate.py`), play-style tags (`traits.py`) and the All-time tab (`alltime.py`,
 `site/alltime.json`) come from the same work and are described there too. `python test_ratings.py` checks them.

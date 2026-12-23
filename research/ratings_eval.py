@@ -32,8 +32,9 @@ def build(k, carry, decay, gl, qb):
         if key not in memo:
             memo[key] = {t: teamrate.derive(f) for t, f in R.features(*key).items()}
         fh, fa = memo[key][g['home']], memo[key][g['away']]
-        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n != 'qb'}
+        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n not in ('qb', 'out')}
         qh, qa = qb.get(g['id'], (0.0, 0.0))
+        f['out'] = 0.0
         f['qb'], f['home'] = qh - qa, 0.0 if g['neutral'] else 1.0
         out.append(dict(id=g['id'], season=g['season'], week=g['week'], margin=g['margin'], spread=g['spread'], home=g['home'], away=g['away'], f=f))
     return R, out

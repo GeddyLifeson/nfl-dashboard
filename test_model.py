@@ -61,18 +61,23 @@ def test_grading_uses_last_pick_before_kickoff():
     def pick(i, m, made=None):
         return dict(id=i, home_margin=m, home_win=0.5 + m / 20, line=-1.0, **({'made': made} if made else {}))
 
-    def graded(*weeks):
+    def graded(*weeks, fixes={}):
         with tempfile.TemporaryDirectory() as d:
             for n, up in enumerate(weeks):
                 with open(os.path.join(d, f'2026-w{n:02d}.json'), 'w') as f:
                     json.dump(dict(upcoming=up), f)
-            return archived_picks([timed, untimed], d), grade_history([timed, untimed], d)
+            return archived_picks([timed, untimed], d, fixes), grade_history([timed, untimed], d, fixes)
     old = [pick('g', -2, '2026-11-05T12:00:00+00:00')]
     p, r = graded(old, [pick('g', 3, '2026-11-08T17:59:00+00:00')])
     assert p['g']['home_margin'] == 3 and (r['right'], r['wrong'], r['line_wrong']) == (1, 0, 1), (p, r)
     p, r = graded(old, [pick('g', 3, '2026-11-08T18:00:00+00:00')])
     assert p['g']['home_margin'] == -2 and (r['right'], r['wrong']) == (0, 1), 'a pick made at or after kickoff never counts'
-    assert graded([pick('g', -2)], [pick('g', 3)])[0]['g']['home_margin'] == 3, 'unstamped picks: the newest file holds the last one shown'
+    assert graded([pick('g', -2)], [pick('g', 3)])[0]['g']['home_margin'] == 3, 'unstamped picks: the newest file unless corrected'
+    p, r = graded([pick('g', 3)], fixes={'g': dict(home_margin=-2, line=1.0)})
+    assert p['g']['home_margin'] == -2 and (r['right'], r['line_right']) == (0, 1), 'an unstamped pick changed after kickoff is graded on the correction'
+    assert not graded([pick('g', 3)], fixes={'g': None})[0], 'an unstamped pick first shown after kickoff never counts'
+    assert graded([pick('g', 3, '2026-11-08T17:59:00+00:00')], fixes={'g': None})[0]['g']['home_margin'] == 3, 'corrections leave stamped picks alone'
+    assert archived_picks(load_games())['2026_08_KC_DEN']['line'] == -1.5, 'the line shown before kickoff, not the +1.5 saved after it'
     assert not graded([pick('early', 3, '2026-11-08T16:00:00+00:00')])[0], 'no listed time: the earliest slot counts as kickoff'
     timed['margin'] = 0
     assert graded([pick('g', 3)])[1]['ties'] == 1

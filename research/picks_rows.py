@@ -1,4 +1,4 @@
-"""Pre-kickoff features of every game since 2003 for the picks tests -> cache/picks_rows.pkl (about 15 minutes, once).
+"""Pre-kickoff features of every game since 2003 for the picks tests -> cache/picks_rows.pkl (about 7 minutes, once).
 
 Each row has `old`: the 34 inputs exactly as the picks model of 2026-12-23 (commit afc7f33) built them, and `f`: candidate inputs.
 Injury and snap data start in 2013, so the miss_ inputs are 0 before that."""
@@ -78,11 +78,11 @@ def main():
     rs = W.build(9, 0.0, 0.97, True, list(bench.games().values()), qbv, 0.5)
     buckets = {r['id']: r['f'] for r in rs}
     coef = {s: L.fit([r for r in rs if r['season'] < min(s, 2025)], names, 300) for s in range(FIRST, 2027)}
-    we = fixed_wepa(gl)
     M, X = old_picks.load()
     X.pd = Pandas()
     ex_old, _ = X.compute(path, first=2012)
     ex, _ = X.compute(path, first=FIRST - 2)
+    we = fixed_wepa(gl)                              # after compute, which downloads its file
     p = load_params()
     eng12, carry = Engine([g for g in gl if g['season'] >= 2012], p), Engine(gl, p)
     out, prev = [], M.team_games(FIRST - 1)

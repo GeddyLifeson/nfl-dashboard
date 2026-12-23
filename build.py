@@ -128,23 +128,34 @@ def kickoff(g):
     return pd.Timestamp(f"{g['day']} {g.get('time') or '09:30'}", tz='America/New_York')
 
 
-def archived_picks(games, folder='history'):
-    """{game id: the last pick saved before its kickoff}. Picks from before 2026-12-23 carry no time stamp ('made');
-    for those the newest file holds the last one shown (checked against the commit times of all of them)."""
+CORRECTIONS = 'pick_corrections.json'
+
+
+def archived_picks(games, folder='history', fixes=None):
+    """{game id: the last pick saved before its kickoff}. Picks from before 2026-12-23 carry no time stamp ('made') and
+    some were overwritten after kickoff; CORRECTIONS has what was shown before it (from git, research/picks_history.py)."""
+    if fixes is None:
+        fixes = json.load(open(CORRECTIONS))
     start, picks = {g['id']: kickoff(g) for g in games}, {}
     for path in sorted(glob.glob(f'{folder}/*.json')):
         for pk in json.load(open(path)).get('upcoming', []):
-            if pk['id'] in start and ('made' not in pk or pd.Timestamp(pk['made']) < start[pk['id']]):
+            if pk['id'] not in start:
+                continue
+            if 'made' not in pk:
+                fix = fixes.get(pk['id'], {})
+                if fix is not None:
+                    picks[pk['id']] = dict(pk, **fix)
+            elif pd.Timestamp(pk['made']) < start[pk['id']]:
                 picks[pk['id']] = pk
     return picks
 
 
-def grade_history(games, folder='history'):
+def grade_history(games, folder='history', fixes=None):
     """Record of the last pick shown before each kickoff, and of the market line shown next to it."""
     result = {g['id']: g['margin'] for g in games if g['margin'] is not None}
     out = dict(right=0, wrong=0, ties=0, line_right=0, line_wrong=0)
     miss = []
-    for i, pk in archived_picks(games, folder).items():
+    for i, pk in archived_picks(games, folder, fixes).items():
         m = result.get(i)
         if m is None:
             continue
@@ -204,7 +215,8 @@ def main():
     upcoming, shown, now = [], archived_picks(games), pd.Timestamp.now('UTC')
     for g in games:
         if g['season'] == season and g['margin'] is None and g['week'] <= week + 1:
-            if kickoff(g) <= now and g['id'] in shown:          # under way: the pick stays as it was before kickoff
+            late = kickoff(g) <= now
+            if late and g['id'] in shown:          # under way: the pick stays as it was before kickoff
                 upcoming.append(shown[g['id']])
                 continue
             base = predict(raw, g, p)
@@ -220,7 +232,7 @@ def main():
             if factors and g['spread'] is not None:
                 bm, bwin = with_market(sam.sp, m, g['spread'])
                 mkt = dict(margin=round(bm, 1), win=round(bwin, 3), weight_on_sam=sam.sp['blend']['weight_on_sam'])
-            upcoming.append(dict(id=g['id'], made=now.isoformat(timespec='seconds'), week=g['week'], day=g['day'], away=display_abbr(g['away']), home=display_abbr(g['home']),
+            upcoming.append(dict(id=g['id'], made=now.isoformat(timespec='seconds'), late=late, week=g['week'], day=g['day'], away=display_abbr(g['away']), home=display_abbr(g['home']),
                                  neutral=g['neutral'], home_margin=round(m, 1), home_win=round(win, 3),
                                  line=g['spread'], results_margin=round(base, 1), lineup_margin=round(old_m, 1),
                                  model='SAM' if factors else 'scores + lineup', factors=factors, sam_market=mkt,

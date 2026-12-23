@@ -57,26 +57,29 @@ def load():
     return rows
 
 
-def ridge(rows, names, lam, halflife=None, now=None):
-    """ratings_lib.fit with season weights: no intercept, home edge not penalised."""
+def moments(rows, names, halflife, now):
+    """Weighted X'X, X'y and row count of some games: all a ridge needs, and they add up over seasons."""
     X = np.array([[r['f'][n] for n in names] for r in rows]); y = np.array([r['margin'] for r in rows], float)
     w = 0.5 ** ((now - np.array([r['season'] for r in rows])) / halflife) if halflife else np.ones(len(y))
-    sd = np.sqrt((w[:, None] * X ** 2).sum(0) / w.sum()) + 1e-9
-    Z = X / sd
+    return X.T @ (w[:, None] * X), X.T @ (w * y), w.sum(), X, y
+
+
+def solve(A, b, n, names, lam):
+    sd = np.sqrt(np.diag(A) / n) + 1e-9
     P = lam * np.eye(len(names)); P[names.index('home'), names.index('home')] = 0
-    return np.linalg.solve((Z * w[:, None]).T @ Z + P, (Z * w[:, None]).T @ y) / sd
+    return np.linalg.solve(A / np.outer(sd, sd) + P, b / sd) / sd
 
 
-def choose_lam(rows, names, **kw):
-    X = np.array([[r['f'][n] for n in names] for r in rows]); y = np.array([r['margin'] for r in rows], float)
-    s = np.array([r['season'] for r in rows])
-    err = {}
-    for lam in LAMS:
-        P = np.zeros(len(y))
-        for q in set(s.tolist()):
-            P[s == q] = X[s == q] @ ridge([r for r in rows if r['season'] != q], names, lam, **kw)
-        err[lam] = ((P - y) ** 2).mean()
-    return min(err, key=err.get)
+def ridge(rows, names, lam, halflife=None, now=None):
+    """ratings_lib.fit with season weights: no intercept, home edge not penalised."""
+    return solve(*moments(rows, names, halflife, now)[:3], names, lam)
+
+
+def choose_lam(rows, names, halflife=None, now=None):
+    """The penalty with the least error when each season is predicted from the others."""
+    parts = [moments([r for r in rows if r['season'] == q], names, halflife, now) for q in sorted({r['season'] for r in rows})]
+    A, b, n = (sum(p[i] for p in parts) for i in range(3))
+    return min(LAMS, key=lambda lam: sum(((X @ solve(A - a, b - c, n - m, names, lam) - y) ** 2).sum() for a, c, m, X, y in parts))
 
 
 def walk(rows, names, first=FIRST_PRED, last=2026, halflife=None):
@@ -192,6 +195,9 @@ def main():
     for name, names in TRIED.items():
         versus(name, walk(rows, names, 2008, 2018), ref, G, 2008, 2018)
     lean = walk(rows, LEAN)
+    ref_all = walk(rows, RH, 2008, 2024)
+    for lo, hi in ((2019, 2024), (2008, 2024)):
+        versus('LEAN vs team rating + home', lean, ref_all, G, lo, hi)
     for h in (4, 8, 15):
         versus(f'LEAN, seasons fading with a {h}-year half-life, vs LEAN', walk(rows, LEAN, 2008, 2018, h), lean, G, 2008, 2018)
     old = walk_old(rows)

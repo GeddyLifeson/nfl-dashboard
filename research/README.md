@@ -22,5 +22,5 @@ lines); 9 was run on the 44 games the dashboard archived an early line for.
 ## Game picks, December 2026
 
 `picks_2026-12.md` is the write-up: the 34-input model above was replaced by four inputs. `picks_rows.py` builds the features, `picks_eval.py`
-prints old against new (`picks_results.txt`), `old_picks.py` loads the replaced model from git for the older comparisons. `window_picks.py`,
+prints old against new (`picks_results.txt`), `picks_history.py` checks the graded picks against git, `old_picks.py` loads the replaced model from git for the older comparisons. `window_picks.py`,
 which refitted that model, was removed; its results stay in `window_picks_results.txt`.

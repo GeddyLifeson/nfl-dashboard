@@ -434,7 +434,7 @@ function gameCard(g) {
 function games() {
   const weeks = [...new Set(D.games.map(g => g.week))];
   const out = [el('h2', {}, 'Predictions'),
-    el('p', { class: 'note' }, 'SAM\'s pick comes from its multi-factor model: scores, efficiency per play (including nfelo-style weighted EPA), a 538-style QB value with today\'s starter swapped in, missing starters from the latest injury report, a preseason prior from betting win totals, rest, travel, wind and coaching changes. "SAM + market" mixes SAM with the market line (weight fitted on past seasons) and is shown only as a second number. Fitted on 2014-2024 and tested on 2025-2026 without refitting. "Scores model" is the old pick from final scores plus the QB and injury correction. The market line is shown for comparison; where SAM and the market disagree, the market has been right more often so far.')];
+    el('p', { class: 'note' }, 'SAM\'s pick is the gap between the two team ratings plus home field, a correction when today\'s starting quarterback is not the team\'s usual one, and missing starters from the latest injury report. No sportsbook number goes into it. "SAM + market" moves the market line part of the way toward SAM (the share is fitted on past seasons) and is shown only as a second number. Fitted on 2003-2024 and tested season by season. "Scores model" is the old pick from final scores plus its own QB and injury correction (the Lineup column). Once a game kicks off its pick is frozen. Where SAM and the market disagree, the market has been right more often so far.')];
   for (const w of weeks) {
     const rows = D.games.filter(g => g.week === w).map(g => {
       const homeFav = g.home_margin > 0;
@@ -455,7 +455,7 @@ function games() {
       { key: 'old', label: 'Scores model', render: r => r.old },
       { key: 'mkt', label: 'SAM + market', render: r => r.mkt },
       { key: 'line', label: 'Market', render: r => el('td', {}, r.line, r.disagree ? el('span', { class: 'tag warn', title: 'Market picks the other team' }, ' differs') : '') },
-      { key: 'adj', label: 'Lineup', title: 'Points from QB changes and injuries' },
+      { key: 'adj', label: 'Lineup', title: 'Points from QB changes and injuries in the scores model' },
       { key: 'notes', label: 'Who is missing', render: r => el('td', { class: 'muted', title: r.notes }, r.notes.length > 90 ? r.notes.slice(0, 90) + '...' : r.notes) },
     ], rows));
   }
@@ -639,11 +639,11 @@ function model() {
       { key: 'ats', label: 'ATS' }, { key: 'ml', label: 'ML bets' }], blendRows),
     el('p', { class: 'note' }, 'Moneyline win chances: ' + (bl.use_ml ? 'in use' : 'tracked only') + ' · Spreads: ' + (bl.use ? 'in use' : 'tracked only, not proven against the spread'))] : [];
   const sm = m.sam && m.sam.test ? m.sam : null;
-  const samPart = sm ? [el('h2', {}, 'Game picks: SAM multi-factor model'),
+  const samPart = sm ? [el('h2', {}, 'Game picks: SAM'),
     el('p', { class: 'note' }, 'Fitted on ' + sm.trained_on.join('-') + ', then frozen and tested on every ' + sm.tested_on.join('-') + ' game with a closing line, using only information from before each game. Margin error is mean squared error (lower is better); win-chance error is log loss.'),
     table([{ key: 'k', label: 'Test' }, { key: 'games', label: 'Games', num: true }, { key: 'winners', label: 'Picks winner', num: true, render: r => (r.winners * 100).toFixed(1) + '%' },
       { key: 'mse', label: 'Margin error', num: true }, { key: 'log_loss', label: 'Win-chance error', num: true, render: r => r.log_loss === undefined ? '' : r.log_loss.toFixed(4) }],
-      [{ k: 'SAM multi-factor (headline)', ...sm.test.sam }, ...(sm.test.scores_only ? [{ k: 'Scores only (old model)', ...sm.test.scores_only }] : []),
+      [{ k: 'SAM (headline)', ...sm.test.sam }, ...(sm.test.scores_only ? [{ k: 'Scores only (old model)', ...sm.test.scores_only }] : []),
        ...(sm.nfelo && sm.nfelo.nfelo_model ? [{ k: 'nfelo, its own number (benchmark)', ...sm.nfelo.nfelo_model }] : []),
        ...(sm.test.sam_plus_market ? [{ k: 'SAM + market (second number)', ...sm.test.sam_plus_market }] : []),
        ...(sm.nfelo && sm.nfelo.nfelo_blend ? [{ k: 'nfelo + market (benchmark)', ...sm.nfelo.nfelo_blend }] : []),
@@ -674,7 +674,9 @@ function model() {
     table([{ key: 'k', label: 'Stat' }, { key: 'n', label: 'Player-games', num: true }, { key: 'model_mae', label: 'Projection miss', num: true }, { key: 'season_avg_mae', label: 'Season-average miss', num: true },
       { key: 'better', label: 'Better?', render: r => r.model_mae === r.season_avg_mae ? el('td', { class: 'muted' }, 'Tie')
         : el('td', { class: r.better ? 'good' : 'bad' }, r.better ? 'Yes' : 'No') }], proj),
-    m.pick_record ? el('h2', {}, 'Published picks so far: ' + m.pick_record.right + '-' + m.pick_record.wrong) : ''];
+    ...(m.pick_record ? [el('h2', {}, 'Published picks so far: ' + m.pick_record.right + '-' + m.pick_record.wrong + (m.pick_record.ties ? '-' + m.pick_record.ties : '')),
+      el('p', { class: 'note' }, 'Each game is graded once, on the last pick shown before kickoff.' + (m.pick_record.line_right === undefined ? '' :
+        ' The market line shown next to those picks went ' + m.pick_record.line_right + '-' + m.pick_record.line_wrong + '.') + ' The model changed during the season, so this record covers every version of it.')] : [])];
 }
 
 // ---- Parlay builder: odds.json holds each US book's price and the sharp (Pinnacle, vig removed) chance per leg;

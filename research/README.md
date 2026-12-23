@@ -18,3 +18,9 @@ Run: `python research/features.py` then `TRAIN_FROM=2014 python research/mf_back
 lowers out-of-sample log loss. None of 1, 2, 3, 7 did by more than noise, so the production model (`multifactor.py`,
 `sam_params.json`) is the all-factor model E. 4 and 9 need data nflverse does not keep (daily injury reports, opening
 lines); 9 was run on the 44 games the dashboard archived an early line for.
+
+## Game picks, December 2026
+
+`picks_2026-12.md` is the write-up: the 34-input model above was replaced by four inputs. `picks_rows.py` builds the features, `picks_eval.py`
+prints old against new (`picks_results.txt`), `old_picks.py` loads the replaced model from git for the older comparisons. `window_picks.py`,
+which refitted that model, was removed; its results stay in `window_picks_results.txt`.

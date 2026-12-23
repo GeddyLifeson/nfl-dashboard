@@ -5,7 +5,7 @@ import datetime, os, time, urllib.request
 BASE = 'https://github.com/nflverse/nflverse-data/releases/download/'
 FILES = {'pbp': 'pbp/play_by_play_{}.csv.gz', 'injuries': 'injuries/injuries_{}.csv',
          'snaps': 'snap_counts/snap_counts_{}.csv', 'depth': 'depth_charts/depth_charts_{}.csv',
-         'player_week': 'stats_player/stats_player_week_{}.csv'}
+         'roster': 'rosters/roster_{}.csv', 'player_week': 'stats_player/stats_player_week_{}.csv'}
 
 
 def current_season():

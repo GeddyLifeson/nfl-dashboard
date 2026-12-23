@@ -11,7 +11,7 @@ def lineup_adjustments(season):
     """Function (team, week) -> dict(points, qb, injuries, notes): the backtested lineup correction
     (lineup_weights.json, fitted 2022-24, tested 2025-26) for the current starting QB from today's
     depth chart and the latest injury report. Returns None-adjustments if the feeds can't be reached."""
-    import lineup, qb_adjust
+    import lineup, qb_adjust, rosters
     try:
         w = json.load(open('lineup_weights.json'))
         if not w.get('use'):
@@ -21,7 +21,19 @@ def lineup_adjustments(season):
     except Exception as e:                       # predictions still work from results alone
         print(f"(lineup adjustments skipped: {e})")
         return lambda team, week: {}
+    try:
+        now = rosters.by_pfr(season)
+    except Exception as e:
+        print(f"(team changes not labelled: {e})")
+        now = {}
     weights = w['weights']
+
+    def why_missing(ss, team, name, why):
+        """A regular who changed teams is listed as gone. The points stay: the team's results still include him."""
+        cur = now.get(ss.pfr.get((team, lineup.short(name))), team)
+        if cur == team:
+            return why
+        return 'released' if cur == rosters.FREE_AGENT else f'now with {display_abbr(cur)}'
 
     def adj(team, week):
         name, gid, _ = qb1.get(team, (None, None, None))
@@ -31,7 +43,7 @@ def lineup_adjustments(season):
         notes = []
         if abs(qb_pts) >= 0.1 and name:
             notes.append(f"{name} starting instead of the usual QB ({qb_pts:+.1f})")
-        notes += [f"{n} ({pos}, {why})" for n, pos, why, _ in ss.missing_players(team, week)[:5]]
+        notes += [f"{n} ({pos}, {why_missing(ss, team, n, why)})" for n, pos, why, _ in ss.missing_players(team, week)[:5]]
         return dict(points=round(qb_pts + inj_pts, 1), qb=round(qb_pts, 1), injuries=round(inj_pts, 1), notes=notes)
     return adj
 

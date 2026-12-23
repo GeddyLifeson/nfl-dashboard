@@ -11,7 +11,7 @@ Usage: python fantasy_kdst.py backtest | week [SEASON WEEK]
 import csv, json, math, os, sys, time
 from collections import defaultdict
 import numpy as np
-import nflv
+import nflv, rosters
 from fantasy import schedule, Ridge, f, HERE, DECAY, PRIOR_GAMES
 
 K_SC = {'fg': [(19, 3), (29, 3), (39, 3), (49, 4), (59, 5), (99, 6)], 'fgmiss': -1, 'xpm': 1, 'xpmiss': -1}
@@ -163,15 +163,16 @@ def _pred(m, x):
 def week(season, wk):
     params = json.load(open(os.path.join(HERE, 'fantasy_kdst_params.json')))['models']
     td = TeamData(range(season - 1, season + 1))
+    now = rosters.current_or_empty(season)
     out = []
     for pid, h in td.k.items():
         cur = [g for g in h if g['season'] == season and g['week'] < wk]
         if not cur:
             continue
-        team = cur[-1]['team']
+        team = now.get(pid, (cur[-1]['team'], ''))[0]
         x = td.k_features(pid, season, wk, team)
         g = td.games.get((season, wk, team))
-        if g and g['played']:
+        if team == rosters.FREE_AGENT or (g and g['played']):
             continue
         out.append({'name': td.kmeta[pid], 'pos': 'K', 'team': team, 'opp': g['opp'] if g else 'BYE',
                     'proj': round(max(0.0, _pred(params['K'], x)), 2) if x else 0.0})

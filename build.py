@@ -1,8 +1,10 @@
 """Build the weekly rankings from the tested model. Writes league_data.json and history/<season>-w<week>.json.
 Run: python fetch.py && python build.py   (python backtest.py first when the settings should be re-tuned)"""
-import csv, datetime, glob, json, os
+import datetime, glob, json, os
 import numpy as np
+import pandas as pd
 from model import Engine, load_games, load_params, predict, win_prob
+from multifactor import with_market
 from stats import log_tables, players, team_stats
 from teams import ABBRS, IDX, display_abbr, name
 
@@ -48,31 +50,17 @@ def lineup_adjustments(season):
     return adj
 
 
-def sam_model(season, week, games, p):
-    """SAM's multi-factor model (multifactor.py, sam_params.json): team ratings now and a week ago, and a
-    predictor for upcoming games. None when the fitted parameters or the feeds are unavailable."""
+def sam_model(season):
+    """SAM's picks (multifactor.py, sam_params.json). None when the fitted parameters or the feeds are unavailable."""
     import multifactor, qb_adjust
     sp = multifactor.load()
     if not sp:
         return None
     try:
-        e = Engine(games, p)
-        tg, prev_tg, ss = multifactor.team_games(season), multifactor.team_games(season - 1), multifactor.Season(season)
-        ctx = multifactor.Context(season, week + 1, tg, prev_tg, e, p, ss)
-        prev = None   # moved below, once the extra features are loaded
-        info = {r['game_id']: r for r in csv.DictReader(open('data/games.csv'))}
-        qb1 = {t: gid for t, (_, gid, _) in qb_adjust.starters(season).items()}
-        import extras
-        ex, team_now = extras.compute('data/games.csv', first=min(g['season'] for g in games), qb_override=qb1)
-        prev = multifactor.team_ratings(multifactor.Context(season, week, tg, prev_tg, e, p, ss), sp, team_now) if week > 1 else None
+        return multifactor.Picks(sp, season, {t: gid for t, (_, gid, _) in qb_adjust.starters(season).items()})
     except Exception as ex:
         print(f"(SAM model skipped: {ex})")
         return None
-
-    def pred(g):
-        x, w, f = multifactor.predict_upcoming(ctx, sp, g, info.get(g['id'], {}), qb1.get(g['home']), qb1.get(g['away']), ex.get(g['id']))
-        return x, w, {k: round(float(v), 3) for k, v in f.items()}
-    return dict(ratings=multifactor.team_ratings(ctx, sp, team_now), prev=prev, predict=pred, blend=sp.get('blend'))
 
 
 def team_ratings(season, week):
@@ -136,19 +124,50 @@ def order_of(rating):
     return sorted(ABBRS, key=lambda t: (-rating[IDX[t]], t))
 
 
-def grade_history(games):
-    """Score every archived pick whose game has since been played."""
-    result = {g['id']: g['margin'] for g in games if g['margin'] is not None}
-    seen, right, wrong = set(), 0, 0
-    for path in sorted(glob.glob('history/*.json')):
+def kickoff(g):
+    """Start of the game; a missing time counts as the earliest slot, so a late pick is never graded."""
+    return pd.Timestamp(f"{g['day']} {g.get('time') or '09:30'}", tz='America/New_York')
+
+
+CORRECTIONS = 'pick_corrections.json'
+
+
+def archived_picks(games, folder='history', fixes=None):
+    """{game id: the last pick saved before its kickoff}. Picks from before 2026-12-23 carry no time stamp ('made') and
+    some were overwritten after kickoff; CORRECTIONS has what was shown before it (from git, research/picks_history.py)."""
+    if fixes is None:
+        fixes = json.load(open(CORRECTIONS))
+    start, picks = {g['id']: kickoff(g) for g in games}, {}
+    for path in sorted(glob.glob(f'{folder}/*.json')):
         for pk in json.load(open(path)).get('upcoming', []):
-            m = result.get(pk['id'])
-            if pk['id'] in seen or m is None or m == 0:
+            if pk['id'] not in start:
                 continue
-            seen.add(pk['id'])
-            right += (pk['home_margin'] > 0) == (m > 0)
-            wrong += (pk['home_margin'] > 0) != (m > 0)
-    return dict(right=right, wrong=wrong)
+            if 'made' not in pk:
+                fix = fixes.get(pk['id'], {})
+                if fix is not None:
+                    picks[pk['id']] = dict(pk, **fix)
+            elif pd.Timestamp(pk['made']) < start[pk['id']]:
+                picks[pk['id']] = pk
+    return picks
+
+
+def grade_history(games, folder='history', fixes=None):
+    """Record of the last pick shown before each kickoff, and of the market line shown next to it."""
+    result = {g['id']: g['margin'] for g in games if g['margin'] is not None}
+    out = dict(right=0, wrong=0, ties=0, line_right=0, line_wrong=0)
+    miss = []
+    for i, pk in archived_picks(games, folder, fixes).items():
+        m = result.get(i)
+        if m is None:
+            continue
+        if m == 0:
+            out['ties'] += 1
+            continue
+        out['right' if (pk['home_margin'] > 0) == (m > 0) else 'wrong'] += 1
+        miss.append((pk['home_win'] - (m > 0)) ** 2)
+        if pk.get('line'):
+            out['line_right' if (pk['line'] > 0) == (m > 0) else 'line_wrong'] += 1
+    return dict(out, brier=round(float(np.mean(miss)), 4) if miss else None)
 
 
 def main():
@@ -160,7 +179,7 @@ def main():
     raw = e.ratings(season, 99)
     score_rating = p['slope'] * raw
     rating, prev_rating = score_rating, (p['slope'] * e.ratings(season, week) if week > 1 else None)
-    sam = sam_model(season, week, games, p)
+    sam = sam_model(season)
     tr = team_ratings(season, week)                  # no book numbers; falls back to the scores rating, because the game model uses win totals
     if tr:
         rating = np.array([tr[t]['rating'] for t in ABBRS])
@@ -194,27 +213,30 @@ def main():
                     buckets=tr[t]['buckets'], traits=tr[t]['traits']) if tr else {})))
 
     lineup = lineup_adjustments(season)
-    upcoming = []
+    upcoming, shown, now = [], archived_picks(games), pd.Timestamp.now('UTC')
     for g in games:
         if g['season'] == season and g['margin'] is None and g['week'] <= week + 1:
+            late = kickoff(g) <= now
+            if late and g['id'] in shown:          # under way: the pick stays as it was before kickoff
+                upcoming.append(shown[g['id']])
+                continue
             base = predict(raw, g, p)
             ah, aa = lineup(g['home'], g['week']), lineup(g['away'], g['week'])
             m = base + ah.get('points', 0.0) - aa.get('points', 0.0)
             win, old_m, factors = win_prob(m, p['sigma']), m, None
             if sam:
                 try:
-                    m, win, factors = sam['predict'](g)
+                    m, win, factors = sam.predict(g)
                 except Exception as ex:
                     print(f"(SAM model skipped for {g['id']}: {ex})")
             mkt = None
-            if factors and g['spread'] is not None and sam.get('blend'):
-                bw = sam['blend']
-                bm = bw['weight_on_sam'] * m + (1 - bw['weight_on_sam']) * g['spread']
-                mkt = dict(margin=round(bm, 1), win=round(win_prob(bm, bw['sigma']), 3), weight_on_sam=bw['weight_on_sam'])
-            upcoming.append(dict(id=g['id'], week=g['week'], day=g['day'], away=display_abbr(g['away']), home=display_abbr(g['home']),
+            if factors and g['spread'] is not None:
+                bm, bwin = with_market(sam.sp, m, g['spread'])
+                mkt = dict(margin=round(bm, 1), win=round(bwin, 3), weight_on_sam=sam.sp['blend']['weight_on_sam'])
+            upcoming.append(dict(id=g['id'], made=now.isoformat(timespec='seconds'), late=late, week=g['week'], day=g['day'], away=display_abbr(g['away']), home=display_abbr(g['home']),
                                  neutral=g['neutral'], home_margin=round(m, 1), home_win=round(win, 3),
                                  line=g['spread'], results_margin=round(base, 1), lineup_margin=round(old_m, 1),
-                                 model='SAM multi-factor' if factors else 'scores + lineup', factors=factors, sam_market=mkt,
+                                 model='SAM' if factors else 'scores + lineup', factors=factors, sam_market=mkt,
                                  lineup={display_abbr(g['home']): ah, display_abbr(g['away']): aa}))
 
     out = dict(season=season, week=week, through=short_date(max(g['day'] for g in played)),

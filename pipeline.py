@@ -1,12 +1,13 @@
 """Refresh everything the app shows and write site/data.json.
 Run: python pipeline.py   (the app's Refresh button and the scheduled tasks call this)"""
-import contextlib, datetime, glob, io, json, os, sys
+import contextlib, datetime, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
 
 import build, fetch, lineup, nflv, players, qb_adjust, rosters, teamstats, units  # noqa: E402
+from model import load_games  # noqa: E402
 from teams import display_abbr  # noqa: E402
 
 
@@ -30,10 +31,7 @@ def recent_results(season):
     if not games:
         return []
     week = max(int(r['week']) for r in games)
-    picks = {}
-    for path in sorted(glob.glob(f'history/{season}-w*.json')):
-        for p in json.load(open(path)).get('upcoming', []):
-            picks.setdefault(p['id'], p)
+    picks = build.archived_picks(load_games())
     out = []
     for r in games:
         if int(r['week']) != week:

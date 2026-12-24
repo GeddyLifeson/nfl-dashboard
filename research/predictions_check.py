@@ -6,9 +6,10 @@ travel, wind, coaching), only the team-strength part swapped. Printed for the re
 import os, pickle, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ratings_lib as L, ratings_eval as E, teamrate, multifactor as mf
+import ratings_lib as L, ratings_eval as E, teamrate, old_picks
 from model import load_games
 
+mf, _ = old_picks.load()
 gl = [g for g in load_games(teamrate.ALL_GAMES) if g['margin'] is not None and g['season'] >= 2014]
 old = {r['id']: r for r in pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cache', 'old_rows.pkl'), 'rb'))}
 sp = teamrate.load(); qb, _ = teamrate.qb_values()

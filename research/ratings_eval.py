@@ -101,10 +101,10 @@ def main():
     say('new minus scores-only error (95% interval): out-of-season', L.paired(P_cv, S_cv, rr), ' frozen test', L.paired(P_te, S_te, test))
 
     old_path = os.path.join(HERE, '..', 'cache', 'old_rows.pkl')
+    import old_picks
+    mf, _ = old_picks.load()
     if not os.path.exists(old_path):
-        import multifactor
-        pickle.dump(multifactor.build_rows(list(range(2013, 2027)), teamrate.ALL_GAMES), open(old_path, 'wb'))
-    import multifactor as mf
+        pickle.dump(mf.build_rows(list(range(2013, 2027)), teamrate.ALL_GAMES), open(old_path, 'wb'))
     old = {r['id']: r for r in pickle.load(open(old_path, 'rb'))}
     sub = [r for r in rs if r['id'] in old and r['season'] >= 2014]
     for r in sub:

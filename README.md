@@ -65,14 +65,15 @@ are measured in `research/structure_2026-12.md`.
 Player ratings (`playerrate.py`), play-style tags (`traits.py`) and the All-time tab (`alltime.py`,
 `site/alltime.json`) come from the same work and are described there too. `python test_ratings.py` checks them.
 
-The game picks below are a separate model (`multifactor.py`) and were not changed.
+The game picks (`multifactor.py`) start from this rating and add home field, a quarterback swap and missing starters. The tests
+against the earlier 34-input picks model are in `research/picks_2026-12.md`; `python multifactor.py fit` refits them.
 
-Predictions also adjust for the current lineup (`build.py` -> `lineup_adjustments`, features in `lineup.py`):
+The older "scores model" picks shown beside SAM's adjust for the current lineup (`build.py` -> `lineup_adjustments`, features in `lineup.py`):
 the starting quarterback from today's nflverse depth chart (`qb_adjust.py`) and missing players from the injury
 report, with weights fitted and tested as described under "Lineup correction" below. `results_margin` in
 league_data.json keeps the pure results prediction.
 
-Movement arrows compare this week's ranking with the ranking the same model gave through last week. Each build saves the rankings and picks to `history/`, and later builds grade those picks once the games are played.
+Movement arrows compare this week's ranking with the ranking the same model gave through last week. Each build saves the rankings and picks to `history/`; a pick is frozen at kickoff, and later builds grade the last one shown before it.
 
 The stat tables in `stats/` (FootballDB, collected by hand) are shown for context only. Earlier walk-forward tests found box score stats added nothing beyond game results. A stat is marked when its source table is missing a game the team has played.
 

@@ -243,7 +243,7 @@ function rankings() {
       [has('parts') ? ['SAM rating', 'Every play goes into a bucket (dropbacks, runs, interceptions, penalties, kicks and punts), along with the score. Each bucket is adjusted for the opponents faced, and recent games count more. The weights are the ones that best predicted later games in past seasons. Last season fades out a week at a time and is gone after week 18.'] : null,
        has('tier') ? ['Tiers', 'A new tier starts at the first team that the top team of the tier above is better than with at least 80% certainty. Neighbours on either side of a line can still be close.'] : null,
        has('rank_lo') ? ['Likely rank', 'Where the team lands 8 times in 10 once the rating\'s usual error is allowed for.'] : null,
-       P ? ['Expected wins and chances', 'Each run lets teams turn out better or worse than their rating and drift from week to week, then applies the NFL seeding and tie-break rules. The No. 1 seed gets the only bye in each conference. When tested on 2015-2024, teams given 80-90% made the playoffs 82% of the time and teams given 20-30% made it 32% of the time. Injuries still to come are not predicted.'] : null,
+       P ? ['Expected wins and chances', 'Each run lets teams turn out better or worse than their rating and drift from week to week, then applies the NFL seeding and tie-break rules. The No. 1 seed gets the only bye in each conference. When tested on 2015-2024, teams given 80-90% made the playoffs 83% of the time and teams given 20-30% made it 34% of the time. Injuries still to come are not predicted.'] : null,
        has('parts') ? ['Offense, defense, QB', 'Points per game against an average team. Offense includes the starting quarterback, and "of which QB" is his share. Defense is points saved. These, special teams, penalties and injuries add up to the rating.'] : null,
         has('parts') ? ['Injuries', 'Regulars at other positions who are out for the next game or have left the team, against the average team, so a healthy team shows a plus.'] : null,
        has('score_rating') ? ['Scores only', 'The older rating, built from final scores alone.'] : null,
@@ -753,7 +753,7 @@ function model() {
        ...(sm.nfelo && sm.nfelo.nfelo_blend ? [{ k: 'nfelo + market (benchmark)', ...sm.nfelo.nfelo_blend }] : []),
        { k: 'Closing market line', ...sm.test.closing_line }])] : [];
   const rt = m.ratings || {};
-  const teamRows = rt.team ? Object.entries(rt.team.test).flatMap(([k, v]) => [{ k: k + ' · ' + rt.team.trained_on.join('-') + ', each season predicted from the others', ...v.cv }, { k: k + ' · ' + rt.team.tested_on.join('-') + ' frozen test', ...v.test }]) : [];
+  const teamRows = rt.team ? Object.entries(rt.team.test).flatMap(([k, v]) => [{ k: k + ' · 2008-' + rt.team.trained_on[1] + ', each season predicted from earlier ones', ...v.cv }, { k: k + ' · ' + rt.team.tested_on.join('-') + ' frozen test', ...v.test }]) : [];
   const plRows = rt.players ? Object.entries(rt.players.test).map(([k, v]) => ({ k, ...v })) : [];
   const ratingPart = rt.team ? [el('h2', {}, 'Team ratings (power rankings)'),
     el('p', { class: 'note' }, 'How well the rating gap alone (plus home field) predicted games it never saw. No sportsbook number is used in the rating: book inputs = ' + rt.team.book_inputs + '. Margin error is mean squared error (lower is better).'),

@@ -1,5 +1,7 @@
 # Quarterback and personnel, December 2026
 
+Tested on its own, before the changes were combined. Final numbers for the live site: `combined_2026-12.md`.
+
 Question: does the rating get better with a better quarterback estimate, or by knowing who else is playing?
 Rerun: `python research/personnel_eval.py` (output in `personnel_results.txt`). Error is mean squared error of the
 margin, walk-forward; a negative difference is better; brackets are 95% intervals over weeks. Ideas were chosen on

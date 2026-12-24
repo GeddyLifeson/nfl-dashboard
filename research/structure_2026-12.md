@@ -1,5 +1,7 @@
 # Structure of the team rating, December 2026
 
+Tested on its own, before the changes were combined. Final numbers for the live site: `combined_2026-12.md`.
+
 Question: can the team part of the power rating be made more accurate or more trustworthy from public data, with no
 sportsbook number? Short answer: nothing tested made it measurably more accurate. A sign bug and
 overlapping inputs were fixed at no measurable cost, and every rating now has a tested margin of error.

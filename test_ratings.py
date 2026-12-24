@@ -91,13 +91,15 @@ def test_missing_regulars_lower_the_rating():
             self.snaps = {('KC', w): {'star': star, 'other': back} for w in (1, 2, 3)}
             self.snaps[('KC', 4)] = {'other': back}
             self.status = {('KC', 4): {'star': 'Out'}, ('KC', 5): {}}
+            self.cleared = {('KC', 6): {'star': True}}
     real, teamrate.Season = teamrate.Season, Fake
     try:
-        gone = teamrate.absences.__wrapped__(2026, (4, 5, 19))
+        gone = teamrate.absences.__wrapped__(2026, (4, 5, 6, 19))
     finally:
         teamrate.Season = real
     assert gone[(4, 'KC')] == -1.0 and gone[(4, 'BUF')] == 0.0
     assert -0.7 < gone[(5, 'KC')] < -0.6, 'three of four games played, and a regular who missed the last game'
+    assert -0.08 < gone[(6, 'KC')] < -0.07, 'the same regular after a full practice with no game status is expected to play'
     assert not any(w == 19 for w, _ in gone), 'nobody is missing once the season is over'
 
 

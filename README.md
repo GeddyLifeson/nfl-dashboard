@@ -63,7 +63,8 @@ or missed its last one (snap counts), which includes players who were traded or 
 Offense, Defense, Special teams, Penalties, Quarterback and Injuries add up to the rating. How it was tested, and
 the results against the previous rating, are in `research/RATINGS.md`, `research/structure_2026-12.md` and
 `research/personnel_2026-12.md`. Each rating's usual error (`rating_sd`) and likely rank range (`rank_lo` to `rank_hi`)
-are measured in `research/structure_2026-12.md`.
+are measured in `research/structure_2026-12.md`. Final numbers with every change together:
+`research/combined_2026-12.md`.
 
 Player ratings (`playerrate.py`), play-style tags (`traits.py`) and the All-time tab (`alltime.py`,
 `site/alltime.json`) come from the same work and are described there too. `python test_ratings.py` checks them.

@@ -2,32 +2,32 @@ Seeding real results: 24 of 24 real brackets since 2002 reproduced exactly
 
 Simulator: rating sd 3.0, drift 0.93 a week, game noise 13.2 (set on 2004-14). Tested on 2015-24, 320 team seasons per row.
 Brier score, lower is better. Records only = every remaining game is a coin toss. Current place = how often teams holding the spot kept it in 2004-14.
-after week  4 playoff  simulator 0.1594  records only 0.1756  current place 0.1943   minus records -0.0162 [-0.0249, -0.0087]   2015-18 -0.0204  2019-24 -0.0134   minus place -0.0349 [-0.0554, -0.0185]
-after week  4 division simulator 0.1180  records only 0.1380  current place 0.1364   minus records -0.0200 [-0.0311, -0.0069]   2015-18 -0.0150  2019-24 -0.0232   minus place -0.0184 [-0.0328, -0.0042]
-after week  4 bye      simulator 0.0673  records only 0.0702  current place 0.0803   minus records -0.0029 [-0.0094, +0.0040]   2015-18 -0.0018  2019-24 -0.0035   minus place -0.0129 [-0.0222, -0.0033]
-after week  4 final wins missed by 1.84, records only 2.13, difference -0.2983 [-0.3727, -0.2255]; 10-90 range held the real total 82% of the time
-after week  8 playoff  simulator 0.1226  records only 0.1322  current place 0.1475   minus records -0.0096 [-0.0216, +0.0003]   2015-18 -0.0112  2019-24 -0.0085   minus place -0.0249 [-0.0439, -0.0058]
-after week  8 division simulator 0.0913  records only 0.1058  current place 0.1381   minus records -0.0145 [-0.0256, -0.0005]   2015-18 -0.0051  2019-24 -0.0207   minus place -0.0468 [-0.0623, -0.0323]
-after week  8 bye      simulator 0.0476  records only 0.0508  current place 0.0586   minus records -0.0032 [-0.0079, +0.0020]   2015-18 -0.0054  2019-24 -0.0017   minus place -0.0110 [-0.0240, +0.0033]
-after week  8 final wins missed by 1.43, records only 1.69, difference -0.2620 [-0.3364, -0.1894]; 10-90 range held the real total 87% of the time
-after week 10 playoff  simulator 0.1149  records only 0.1234  current place 0.1590   minus records -0.0085 [-0.0156, -0.0018]   2015-18 -0.0103  2019-24 -0.0073   minus place -0.0442 [-0.0584, -0.0294]
-after week 10 division simulator 0.0881  records only 0.1009  current place 0.1200   minus records -0.0127 [-0.0214, -0.0027]   2015-18 -0.0047  2019-24 -0.0181   minus place -0.0319 [-0.0422, -0.0209]
-after week 10 bye      simulator 0.0395  records only 0.0440  current place 0.0412   minus records -0.0046 [-0.0094, +0.0002]   2015-18 -0.0012  2019-24 -0.0068   minus place -0.0017 [-0.0134, +0.0105]
-after week 10 final wins missed by 1.19, records only 1.44, difference -0.2512 [-0.3225, -0.1933]; 10-90 range held the real total 88% of the time
-  playoff chances after week 10: 0-5%: 85 teams, said 1%, made it 0%; 5-20%: 47 teams, said 11%, made it 15%; 20-40%: 48 teams, said 30%, made it 40%; 40-60%: 33 teams, said 50%, made it 39%; 60-80%: 28 teams, said 71%, made it 64%; 80-95%: 41 teams, said 88%, made it 85%; 95-100%: 38 teams, said 98%, made it 100%
-after week 13 playoff  simulator 0.0883  records only 0.0943  current place 0.1311   minus records -0.0060 [-0.0119, -0.0002]   2015-18 -0.0008  2019-24 -0.0096   minus place -0.0428 [-0.0554, -0.0300]
-after week 13 division simulator 0.0802  records only 0.0852  current place 0.1192   minus records -0.0050 [-0.0157, +0.0048]   2015-18 -0.0037  2019-24 -0.0059   minus place -0.0390 [-0.0549, -0.0267]
-after week 13 bye      simulator 0.0360  records only 0.0394  current place 0.0721   minus records -0.0034 [-0.0076, +0.0014]   2015-18 -0.0037  2019-24 -0.0033   minus place -0.0361 [-0.0553, -0.0145]
-after week 13 final wins missed by 0.89, records only 0.99, difference -0.1042 [-0.1667, -0.0519]; 10-90 range held the real total 92% of the time
+after week  4 playoff  simulator 0.1584  records only 0.1756  current place 0.1943   minus records -0.0173 [-0.0263, -0.0092]   2015-18 -0.0207  2019-24 -0.0150   minus place -0.0359 [-0.0556, -0.0201]
+after week  4 division simulator 0.1170  records only 0.1380  current place 0.1364   minus records -0.0210 [-0.0321, -0.0072]   2015-18 -0.0153  2019-24 -0.0248   minus place -0.0194 [-0.0351, -0.0040]
+after week  4 bye      simulator 0.0672  records only 0.0702  current place 0.0803   minus records -0.0030 [-0.0107, +0.0047]   2015-18 -0.0017  2019-24 -0.0038   minus place -0.0131 [-0.0234, -0.0027]
+after week  4 final wins missed by 1.83, records only 2.13, difference -0.3022 [-0.3921, -0.2192]; 10-90 range held the real total 82% of the time
+after week  8 playoff  simulator 0.1235  records only 0.1322  current place 0.1475   minus records -0.0087 [-0.0197, +0.0012]   2015-18 -0.0115  2019-24 -0.0069   minus place -0.0240 [-0.0412, -0.0067]
+after week  8 division simulator 0.0930  records only 0.1058  current place 0.1381   minus records -0.0128 [-0.0234, +0.0021]   2015-18 -0.0045  2019-24 -0.0183   minus place -0.0451 [-0.0591, -0.0316]
+after week  8 bye      simulator 0.0496  records only 0.0508  current place 0.0586   minus records -0.0012 [-0.0074, +0.0052]   2015-18 -0.0031  2019-24 +0.0001   minus place -0.0090 [-0.0233, +0.0067]
+after week  8 final wins missed by 1.42, records only 1.69, difference -0.2670 [-0.3526, -0.1804]; 10-90 range held the real total 86% of the time
+after week 10 playoff  simulator 0.1151  records only 0.1234  current place 0.1590   minus records -0.0083 [-0.0155, -0.0018]   2015-18 -0.0107  2019-24 -0.0067   minus place -0.0439 [-0.0582, -0.0292]
+after week 10 division simulator 0.0878  records only 0.1009  current place 0.1200   minus records -0.0130 [-0.0226, -0.0022]   2015-18 -0.0052  2019-24 -0.0182   minus place -0.0322 [-0.0415, -0.0215]
+after week 10 bye      simulator 0.0405  records only 0.0440  current place 0.0412   minus records -0.0036 [-0.0088, +0.0020]   2015-18 +0.0004  2019-24 -0.0062   minus place -0.0007 [-0.0124, +0.0111]
+after week 10 final wins missed by 1.18, records only 1.44, difference -0.2590 [-0.3339, -0.1934]; 10-90 range held the real total 88% of the time
+  playoff chances after week 10: 0-5%: 88 teams, said 1%, made it 0%; 5-20%: 43 teams, said 11%, made it 16%; 20-40%: 47 teams, said 29%, made it 36%; 40-60%: 38 teams, said 50%, made it 42%; 60-80%: 23 teams, said 72%, made it 61%; 80-95%: 41 teams, said 87%, made it 88%; 95-100%: 40 teams, said 98%, made it 100%
+after week 13 playoff  simulator 0.0892  records only 0.0943  current place 0.1311   minus records -0.0051 [-0.0101, +0.0001]   2015-18 -0.0015  2019-24 -0.0075   minus place -0.0418 [-0.0534, -0.0298]
+after week 13 division simulator 0.0808  records only 0.0852  current place 0.1192   minus records -0.0044 [-0.0139, +0.0052]   2015-18 -0.0030  2019-24 -0.0053   minus place -0.0384 [-0.0525, -0.0268]
+after week 13 bye      simulator 0.0361  records only 0.0394  current place 0.0721   minus records -0.0033 [-0.0074, +0.0012]   2015-18 -0.0022  2019-24 -0.0041   minus place -0.0360 [-0.0555, -0.0141]
+after week 13 final wins missed by 0.88, records only 0.99, difference -0.1089 [-0.1702, -0.0569]; 10-90 range held the real total 92% of the time
 
 Playoff calibration, all four checkpoints together (the same team appears four times):
-   0-10%:  375 forecasts, average 2.7%, made it 1.3%
-  10-20%:  133 forecasts, average 14.5%, made it 18.8%
-  20-30%:  110 forecasts, average 25.1%, made it 31.8%
-  30-40%:   89 forecasts, average 35.2%, made it 38.2%
-  40-50%:   83 forecasts, average 44.5%, made it 41.0%
-  50-60%:   78 forecasts, average 54.9%, made it 50.0%
-  60-70%:   73 forecasts, average 64.7%, made it 60.3%
-  70-80%:   63 forecasts, average 74.9%, made it 74.6%
-  80-90%:   83 forecasts, average 85.2%, made it 81.9%
-  90-100%:  193 forecasts, average 96.9%, made it 97.9%
+   0-10%:  376 forecasts, average 2.6%, made it 1.6%
+  10-20%:  134 forecasts, average 14.6%, made it 18.7%
+  20-30%:  110 forecasts, average 24.9%, made it 33.6%
+  30-40%:   83 forecasts, average 35.1%, made it 31.3%
+  40-50%:   95 forecasts, average 44.7%, made it 44.2%
+  50-60%:   71 forecasts, average 54.9%, made it 47.9%
+  60-70%:   69 forecasts, average 64.8%, made it 62.3%
+  70-80%:   66 forecasts, average 74.9%, made it 74.2%
+  80-90%:   76 forecasts, average 85.5%, made it 82.9%
+  90-100%:  200 forecasts, average 96.8%, made it 97.5%

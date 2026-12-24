@@ -6,14 +6,16 @@ earlier seasons from 2014). Chosen on 2019-22, confirmed on 2023-24; 2025-26 is 
 
 ## Shipped
 
-New against old, both fitted the same way, scored on the same player-games (95% intervals over whole weeks):
+New against old, both fitted the same way, scored on the same player-games (95% intervals over whole weeks).
+Start/sit compares two players at the same position; an earlier version of the "all" figures also paired a QB with a
+WR and so on, which overstated the gain (+0.94 pooled):
 
 | Years | MAE diff (all) | Start/sit diff, points (all) |
 |---|---|---|
-| choose 2019-22 | -0.105 [-0.119, -0.092] | +0.96 [+0.73, +1.19] |
-| confirm 2023-24 | -0.114 [-0.141, -0.087] | +0.89 [+0.51, +1.27] |
-| pooled 2019-24 | -0.108 [-0.121, -0.095] | +0.94 [+0.75, +1.14] |
-| 2025-26 | -0.095 [-0.121, -0.065] | +1.22 [+0.78, +1.66] |
+| choose 2019-22 | -0.105 [-0.119, -0.092] | +0.68 [+0.43, +0.92] |
+| confirm 2023-24 | -0.114 [-0.141, -0.087] | +0.70 [+0.40, +1.02] |
+| pooled 2019-24 | -0.108 [-0.121, -0.095] | +0.68 [+0.50, +0.87] |
+| 2025-26 | -0.095 [-0.121, -0.065] | +0.72 [+0.38, +1.08] |
 
 Pooled 2019-24 by position: MAE QB -0.474 [-0.556, -0.391], RB -0.076 [-0.096, -0.055], WR -0.062 [-0.079, -0.045],
 TE -0.050 [-0.066, -0.034]. Start/sit QB +2.15 [+1.53, +2.79], RB +0.93 [+0.50, +1.36], WR +0.22 [-0.01, +0.44],
@@ -21,10 +23,10 @@ TE +0.43 [-0.23, +1.07]: the WR and TE start/sit gains are not distinguishable f
 
 What did the work (choose years, added to the old features with the fixes below):
 
-- Role (fast-decay usage, last game's snap share, games missed): MAE -0.051, start/sit +0.37.
+- Role (fast-decay usage, last game's snap share, games missed): MAE -0.051.
 - Teammates sitting out (now also a regular who missed the last game and is not on the report) and the player's share
-  and rank among available teammates at his position: MAE -0.031, start/sit +0.34.
-- "This player is this game's starting QB": QB MAE -0.301 [-0.381, -0.222], start/sit +1.19. The old model knew the
+  and rank among available teammates at his position: MAE -0.031.
+- "This player is this game's starting QB": QB MAE -0.301 [-0.381, -0.222]. The old model knew the
   starter's EPA but not whether the row was the starter.
 
 Starting QB caveat: history uses the schedule file's actual starter. Live, the file holds the expected starter, so a
@@ -75,13 +77,13 @@ A second ridge per position predicts points per game over the player's remaining
 
 | Years | MAE diff | Start/sit diff, points |
 |---|---|---|
-| choose 2019-22 | -0.021 [-0.044, +0.001] | +0.11 [-0.25, +0.43] |
-| confirm 2023-24 | -0.024 [-0.043, -0.002] | +0.23 [-0.18, +0.64] |
-| pooled 2019-24 | -0.022 [-0.039, -0.006] | +0.14 [-0.13, +0.39] |
+| choose 2019-22 | -0.021 [-0.044, +0.001] | +0.19 [-0.15, +0.52] |
+| confirm 2023-24 | -0.024 [-0.043, -0.002] | +0.04 [-0.40, +0.45] |
+| pooled 2019-24 | -0.022 [-0.039, -0.006] | +0.14 [-0.13, +0.40] |
 
 The gain is small: MAE only, mostly QB (-0.122 [-0.199, -0.040]) and RB (-0.057 [-0.086, -0.029]); WR +0.009 and
 TE +0.015 are not distinguishable from zero. Against the plain season average it is MAE -0.586 [-0.719, -0.465],
-start/sit +5.22 [+4.30, +6.16]. It assumes the player plays, injury risk is not modelled, and nothing outside weeks
+start/sit +5.09 [+4.23, +5.95]. It assumes the player plays, injury risk is not modelled, and nothing outside weeks
 2-13 is tested.
 
 ## Tried and dropped (choose years 2019-22 unless said)
@@ -89,7 +91,7 @@ start/sit +5.22 [+4.30, +6.16]. It assumes the player plays, injury risk is not 
 Differences are MAE, all positions, against the old features with the opponent fix unless said.
 
 1. Expected fantasy points from play-by-play (yard line x air yards table fitted on 2009-12), TD over expected,
-   red-zone, goal-line and end-zone counts: -0.005 [-0.009, -0.001] alone (RB -0.015, start/sit -0.02); nothing once
+   red-zone, goal-line and end-zone counts: -0.005 [-0.009, -0.001] alone (RB -0.015); nothing once
    role and teammate features were in (-0.000 [-0.003, +0.003]). Dropped, so no play-by-play is needed.
 2. Opportunity shares built from expected points instead of box-score volume: box score was better by 0.007.
 3. Boosted trees (numpy, depth 3, 250 rounds): helped before the starter flag, worse than ridge after it

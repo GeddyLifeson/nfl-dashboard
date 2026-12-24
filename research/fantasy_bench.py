@@ -88,14 +88,14 @@ def walk(prev, new, blind, old_feats):
 
 
 def pair_hits(te, a, b, y, rel):
-    """Per week: pairs compared, pairs a orders right, pairs b orders right."""
+    """Per week, same-position pairs only: pairs compared, pairs a orders right, pairs b orders right."""
     out = []
-    wk = (te.season * 100 + te.week).values
+    wk, pos = (te.season * 100 + te.week).values, te._pos.values
     for w in np.unique(wk):
         i = np.where((wk == w) & rel)[0]
         u, v = np.triu_indices(len(i), 1)
         u, v = i[u], i[v]
-        keep = (y[u] != y[v]) & (a[u] != a[v]) & (b[u] != b[v])
+        keep = (pos[u] == pos[v]) & (y[u] != y[v]) & (a[u] != a[v]) & (b[u] != b[v])
         u, v = u[keep], v[keep]
         truth = y[u] > y[v]
         out.append([len(u), ((a[u] > a[v]) == truth).sum(), ((b[u] > b[v]) == truth).sum()])

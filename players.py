@@ -193,7 +193,7 @@ def opponent_factors(rows, before_week=99):
 
 def projections(season, upcoming, out_players=frozenset(), now=None):
     """Next-game projections for every regular at QB/RB/WR/TE whose team plays in `upcoming`
-    ({team: (opponent, week, day)}). Players in out_players (team, name) are listed as out.
+    ({team: (opponent, week, day)}). Players in out_players, (team, name) or (team, id), are listed as out.
     now: {player_id: (team, roster status)} from rosters.current, so a traded player faces his new team's opponent."""
     rows = load(season)
     prev = totals(load(season - 1)) if season - 1 >= 2022 else {}
@@ -207,8 +207,8 @@ def projections(season, upcoming, out_players=frozenset(), now=None):
         latest = games[0]
         pos = group(latest['position'])
         team, status = (now or {}).get(pid, (latest['team'], 'ACT'))
-        # Joined on a practice squad or injured. Quarterbacks are left to the depth chart, which names the starter.
-        inactive = pos != 'QB' and team != latest['team'] and status != 'ACT'
+        # On injured reserve, or joined on a practice squad. Quarterbacks are left to the depth chart, which names the starter.
+        inactive = pos != 'QB' and (status == 'RES' or team != latest['team'] and status != 'ACT')
         if team not in upcoming or len(games) < 2:
             continue
         opp_team, week, day = upcoming[team]
@@ -220,7 +220,7 @@ def projections(season, upcoming, out_players=frozenset(), now=None):
         if (pos == 'QB' and proj['passing_yards'] < 120) or volume < 15:
             continue
         out.append(dict(name=latest['player_display_name'], pos=pos, team=team, opp=opp_team, week=week, day=day,
-                        out=inactive or (team, latest['player_display_name']) in out_players, **proj))
+                        out=inactive or (team, pid) in out_players or (team, latest['player_display_name']) in out_players, **proj))
     return sorted(out, key=lambda p: (p['pos'], -(p.get('passing_yards', 0) + p.get('rushing_yards', 0) + p.get('receiving_yards', 0))))
 
 

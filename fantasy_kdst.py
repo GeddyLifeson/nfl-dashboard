@@ -1,4 +1,4 @@
-"""Kicker and team defense (DEF) projections for Marlon's Sleeper league scoring.
+"""Kicker and team defense (DEF) projections for the owner's Sleeper league scoring.
 
 Kicker features: recency-weighted kicker points (last season as a 3-game prior), the team's implied points from the
 betting total and spread, dome, wind and cold.

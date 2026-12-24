@@ -3,7 +3,7 @@
   python research/window_eval.py     # prints the comparison, writes research/window_results.txt
 
 Old: each team starts the season at `carry` x its final rating from last season, worth `k` games, and this season's
-games fade 3% a week. Window (Marlon, 2026-12-07): before week w, last season's weeks w..18 plus this season's games,
+games fade 3% a week. Window (owner's rule, 2026-12-07): before week w, last season's weeks w..18 plus this season's games,
 all counted in full, so one week of last season drops out per week played; after week 18 only this season counts.
 Same ridge fit, same games, same yardsticks as research/ratings_eval.py.
 """

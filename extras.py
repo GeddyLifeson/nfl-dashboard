@@ -35,9 +35,10 @@ def _cached(url, name, hours=6):
             with open(path + '.tmp', 'wb') as f:
                 f.write(data)
             os.replace(path + '.tmp', path)
-        except Exception:
+        except Exception as e:
             if not os.path.exists(path):
                 raise
+            print(f"({name}: download skipped, using the saved copy: {e})")
     return path
 
 

@@ -1,4 +1,4 @@
-"""Read-only pull of Marlon's Sleeper league from Sleeper's free public API into cache/sleeper/.
+"""Read-only pull of the owner's Sleeper league from Sleeper's free public API into cache/sleeper/.
 
 Called by fantasy_league.py on every dashboard refresh. Never writes to Sleeper. The full player list (~15 MB) is
 re-downloaded at most once a day. Some sandboxes block api.sleeper.app; then the files already in cache/sleeper/

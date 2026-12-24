@@ -35,6 +35,7 @@ python players.py           # re-tune player projections (projection_params.json
 python test_model.py        # model checks
 python test_ratings.py      # team rating, player rating, tag and all-time checks
 python test_rosters.py      # current-team checks
+python test_audit.py        # bugs found by the December 2026 audit; research/audit_check.py recomputes the page
 python rosters.py           # list players who left the team they last played for
 python teamrate.py fit      # refit the team rating (rating_params.json); playerrate.py fit, research/traits_eval.py, alltime.py likewise
 python gen_md.py head       # markdown overview; python tiktok.py makes the 1080x1920 image

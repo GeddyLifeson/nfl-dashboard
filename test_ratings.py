@@ -179,7 +179,7 @@ def test_alltime_file():
 
 
 def test_last_season_window():
-    """Marlon's rule: one week of last season drops out per week played; before week 1 all of it, after week 18 none."""
+    """The owner's rule: one week of last season drops out per week played; before week 1 all of it, after week 18 none."""
     prev = pd.DataFrame(dict(week=list(range(1, 19)), team='KC', opp='BUF'))
     assert len(teamrate.last_season_window(prev, 1)) == 18
     assert list(teamrate.last_season_window(prev, 2).week) == list(range(2, 19))

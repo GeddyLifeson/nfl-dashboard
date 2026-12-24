@@ -77,6 +77,60 @@ def test_rank_ranges():
     assert 'rank_lo' not in bare[0] and set(teamrate.load()['sd_by_week']) == {str(w) for w in range(1, 19)}
 
 
+def test_missing_regulars_lower_the_rating():
+    sp = teamrate.load()
+    feats = {t: {p + c: 0.0 for c in teamrate.CATS for p in ('o_', 'd_')} for t in ABBRS}
+    healthy, hurt = (teamrate.team_points(feats, sp, {}, out)['KC'] for out in ({}, {'KC': -32.0 / 31}))
+    assert sp['coef']['out'] > 0 and abs(healthy['rating'] - hurt['rating'] - sp['coef']['out']) < 1e-9
+    assert teamrate.absences(2012) == {}, 'no snap counts before 2013'
+
+    class Fake(teamrate.Season):
+        def __init__(self, season, passing=True):
+            assert not passing
+            star, back = ('T', 1.0, 'Star Tackle'), ('G', 1.0, 'Other Guard')
+            self.snaps = {('KC', w): {'star': star, 'other': back} for w in (1, 2, 3)}
+            self.snaps[('KC', 4)] = {'other': back}
+            self.status = {('KC', 4): {'star': 'Out'}, ('KC', 5): {}}
+    real, teamrate.Season = teamrate.Season, Fake
+    try:
+        gone = teamrate.absences.__wrapped__(2026, (4, 5, 19))
+    finally:
+        teamrate.Season = real
+    assert gone[(4, 'KC')] == -1.0 and gone[(4, 'BUF')] == 0.0
+    assert -0.7 < gone[(5, 'KC')] < -0.6, 'three of four games played, and a regular who missed the last game'
+    assert not any(w == 19 for w, _ in gone), 'nobody is missing once the season is over'
+
+
+def test_partly_played_week():
+    """After the Thursday game, teams yet to play are scored for this week and its report, the others for their next game."""
+    def sched(*games):
+        return pd.DataFrame([dict(season=2026, week=w, home_team=h, away_team=a, home_score=s) for w, h, a, s in games])
+    thursday = sched((8, 'KC', 'BUF', 20.0), (8, 'LAR', 'SF', None), (9, 'LAR', 'KC', None), (9, 'NYJ', 'SF', None), (10, 'BUF', 'NYJ', None))
+    now, prev = teamrate.game_weeks(thursday, 2026, 8, unplayed=True), teamrate.game_weeks(thursday, 2026, 8)
+    assert now == {'KC': 9, 'BUF': 10, 'LA': 8, 'SF': 8, 'NYJ': 9} and prev == {'KC': 8, 'BUF': 8, 'LA': 8, 'SF': 8, 'NYJ': 9}
+    real, asked = teamrate.absences, []
+    teamrate.absences = lambda season, weeks: asked.append(weeks) or {(w, t): -float(w) for w in weeks if w <= 18 for t in ABBRS}
+    try:
+        now, prev = teamrate.live_absences(thursday, 2026, 8)
+        assert (now['SF'], now['KC'], now['BUF']) == (-8.0, -9.0, -10.0) and (prev['SF'], prev['KC']) == (-8.0, -8.0)
+        last = sched((18, 'KC', 'BUF', 20.0), (18, 'LAR', 'SF', None))
+        now, _ = teamrate.live_absences(last, 2026, 18)
+        assert (now['SF'], now['KC']) == (-18.0, 0.0), 'week 18 still counts for teams yet to play'
+        now, _ = teamrate.live_absences(last.assign(home_score=20.0), 2026, 18)
+        assert set(now.values()) == {0.0}, 'nobody is missing once the season is over'
+    finally:
+        teamrate.absences = real
+    assert asked == [(8, 9, 10), (18,), (18,)]
+
+
+def test_unknown_starter_is_a_backup():
+    """A starter with no history gets the backup level, not the average of the quarterback he replaces."""
+    path = os.path.join(HERE, 'data', 'games.csv')
+    first = int(pd.read_csv(path).season.max()) - 1
+    _, now = teamrate.qb_values(path, first=first, qb_override={'KC': 'nobody', 'SF': 'no one'})
+    assert abs(now['KC'] - now['SF']) < 1e-12 and now['KC'] < 0
+
+
 def test_shrinkage_and_scales():
     t = pd.DataFrame(dict(n=[10.0, 100.0], d=[10.0, 1000.0]))
     r, mu = pr.rate(t, 'n', 'd', 100.0, 0.2)

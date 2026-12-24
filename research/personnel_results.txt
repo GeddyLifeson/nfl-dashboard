@@ -1,0 +1,37 @@
+== with absences against the live rating, all games
+walk-forward 2008-24    n=4415 mse  178.39 vs  178.86  diff -0.47 [-0.81, -0.15]  winners 0.661 vs 0.660  logloss 0.6190 vs 0.6200  slope 1.037
+  weeks 1-6             n=1555 mse  178.44 vs  178.65  diff -0.22 [-0.62, +0.21]  winners 0.647 vs 0.644  logloss 0.6421 vs 0.6426  slope 0.937
+  weeks 7-18            n=2860 mse  178.36 vs  178.97  diff -0.62 [-1.06, -0.17]  winners 0.668 vs 0.669  logloss 0.6065 vs 0.6077  slope 1.076
+  choose 2008-18        n=2816 mse  184.96 vs  185.09  diff -0.14 [-0.29, +0.00]  winners 0.660 vs 0.658  logloss 0.6171 vs 0.6175  slope 1.037
+  confirm 2019-24       n=1599 mse  166.82 vs  167.89  diff -1.07 [-1.95, -0.23]  winners 0.662 vs 0.663  logloss 0.6228 vs 0.6246  slope 1.034
+2025-26 (sanity only)   n= 496 mse  155.52 vs  156.26  diff -0.74 [-2.73, +1.21]  winners 0.635 vs 0.625  logloss 0.6255 vs 0.6264  slope 0.975
+== the same, 2014 on (first season with a fitted weight)
+walk-forward 2008-24    n=2879 mse  170.70 vs  171.43  diff -0.73 [-1.24, -0.24]  winners 0.662 vs 0.661  logloss 0.6208 vs 0.6222  slope 1.02
+  weeks 1-6             n=1014 mse  174.06 vs  174.39  diff -0.33 [-0.94, +0.30]  winners 0.641 vs 0.636  logloss 0.6465 vs 0.6473  slope 0.929
+  weeks 7-18            n=1865 mse  168.87 vs  169.81  diff -0.94 [-1.64, -0.28]  winners 0.673 vs 0.674  logloss 0.6067 vs 0.6084  slope 1.054
+  choose 2008-18        n=1280 mse  175.55 vs  175.85  diff -0.30 [-0.60, +0.02]  winners 0.661 vs 0.658  logloss 0.6184 vs 0.6193  slope 0.996
+  confirm 2019-24       n=1599 mse  166.82 vs  167.89  diff -1.07 [-1.95, -0.23]  winners 0.662 vs 0.663  logloss 0.6228 vs 0.6246  slope 1.034
+2025-26 (sanity only)   n= 496 mse  155.52 vs  156.26  diff -0.74 [-2.73, +1.21]  winners 0.635 vs 0.625  logloss 0.6255 vs 0.6264  slope 0.975
+== the same, games where a starting quarterback changed
+walk-forward 2008-24    n= 625 mse  174.27 vs  175.68  diff -1.41 [-2.93, -0.19]  winners 0.670 vs 0.667  logloss 0.6233 vs 0.6262  slope 1.021
+  weeks 1-6             n= 239 mse  169.32 vs  169.23  diff +0.09 [-0.51, +0.76]  winners 0.636 vs 0.636  logloss 0.6378 vs 0.6385  slope 1.071
+  weeks 7-18            n= 386 mse  177.34 vs  179.68  diff -2.34 [-4.74, -0.35]  winners 0.691 vs 0.686  logloss 0.6145 vs 0.6188  slope 1.004
+  choose 2008-18        n= 249 mse  186.54 vs  186.52  diff +0.01 [-0.82, +0.88]  winners 0.649 vs 0.637  logloss 0.6362 vs 0.6371  slope 0.999
+  confirm 2019-24       n= 376 mse  166.15 vs  168.51  diff -2.35 [-4.80, -0.31]  winners 0.684 vs 0.686  logloss 0.6145 vs 0.6187  slope 1.032
+2025-26 (sanity only)   n= 117 mse  211.74 vs  215.36  diff -3.61 [-7.99, +0.07]  winners 0.647 vs 0.612  logloss 0.6391 vs 0.6447  slope 0.905
+== with against without absences, same code
+walk-forward 2008-24    n=2879 mse  170.70 vs  171.43  diff -0.73 [-1.24, -0.24]  winners 0.662 vs 0.661  logloss 0.6208 vs 0.6222  slope 1.02
+  weeks 1-6             n=1014 mse  174.06 vs  174.39  diff -0.33 [-0.94, +0.30]  winners 0.641 vs 0.636  logloss 0.6465 vs 0.6473  slope 0.929
+  weeks 7-18            n=1865 mse  168.87 vs  169.81  diff -0.94 [-1.64, -0.28]  winners 0.673 vs 0.674  logloss 0.6067 vs 0.6084  slope 1.054
+  choose 2008-18        n=1280 mse  175.55 vs  175.85  diff -0.30 [-0.60, +0.02]  winners 0.661 vs 0.658  logloss 0.6184 vs 0.6193  slope 0.996
+  confirm 2019-24       n=1599 mse  166.82 vs  167.89  diff -1.07 [-1.95, -0.23]  winners 0.662 vs 0.663  logloss 0.6228 vs 0.6246  slope 1.034
+2025-26 (sanity only)   n= 496 mse  155.52 vs  156.26  diff -0.74 [-2.73, +1.21]  winners 0.635 vs 0.625  logloss 0.6255 vs 0.6264  slope 0.975
+== before the injury report: same weights, absences from snap counts only
+walk-forward 2008-24    n=2879 mse  171.09 vs  171.43  diff -0.33 [-0.74, +0.07]  winners 0.659 vs 0.661  logloss 0.6214 vs 0.6222  slope 1.016
+  weeks 1-6             n=1014 mse  174.18 vs  174.39  diff -0.22 [-0.65, +0.19]  winners 0.636 vs 0.636  logloss 0.6467 vs 0.6473  slope 0.926
+  weeks 7-18            n=1865 mse  169.42 vs  169.81  diff -0.39 [-0.98, +0.20]  winners 0.672 vs 0.674  logloss 0.6077 vs 0.6084  slope 1.05
+  choose 2008-18        n=1280 mse  175.87 vs  175.85  diff +0.02 [-0.29, +0.34]  winners 0.661 vs 0.658  logloss 0.6192 vs 0.6193  slope 0.992
+  confirm 2019-24       n=1599 mse  167.27 vs  167.89  diff -0.61 [-1.32, +0.08]  winners 0.658 vs 0.663  logloss 0.6234 vs 0.6246  slope 1.031
+2025-26 (sanity only)   n= 496 mse  156.55 vs  156.26  diff +0.29 [-1.47, +2.05]  winners 0.629 vs 0.625  logloss 0.6272 vs 0.6264  slope 0.968
+difference by season: {2014: 0.157, 2015: -0.094, 2016: -0.164, 2017: -0.517, 2018: -0.894, 2019: 1.181, 2020: -1.495, 2021: -0.682, 2022: -1.11, 2023: -1.262, 2024: -2.938, 2025: -0.505, 2026: -1.019}
+weights fitted on 2000-24: {'o_drop': -0.239, 'd_drop': -0.145, 'o_rush': 0.669, 'd_rush': 0.613, 'o_succ': 0.628, 'd_succ': 0.218, 'o_int': -0.108, 'd_int': 0.159, 'o_pts': 0.197, 'd_pts': 0.449, 'o_cap': 0.626, 'd_cap': 0.626, 'o_st': 0.319, 'n_pen': 0.701, 'qb': 0.658, 'out': 0.61, 'home': 2.26}

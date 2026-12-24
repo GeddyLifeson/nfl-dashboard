@@ -61,6 +61,8 @@ def main():
                           **{k: t[k] for k in ('sow', 'sow_rank', 'sow_best', 'sow_worst', 'rating_sd', 'off_pts', 'def_pts', 'parts', 'buckets', 'traits') if k in t}))
     if power and all('off_pts' in p for p in power):          # SAM team ratings: offense and defense ranks and the 60-99 card numbers come from them
         import teamrate
+        if any('Injuries' not in p['parts'] for p in power):
+            errors.append('injuries: the injury report or snap counts could not be read, so the ratings ignore missing regulars')
         for key, rk in (('off_pts', 'off_rank'), ('def_pts', 'def_rank')):
             for p in power:
                 p[rk] = 1 + sum(q[key] > p[key] for q in power)

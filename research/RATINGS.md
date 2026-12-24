@@ -120,3 +120,9 @@ It still uses book win totals as one input; removing them costs it nothing measu
 
 1999 is the first season with play-by-play. Team seasons use that season's games only. Player seasons are compared
 with the same position that same year. Careers before 1999 are cut off at 1999. Regular season only.
+
+## Injuries part (2026-12-23)
+
+Regulars at other positions who are out for the next game, or have left the team, now count against it (0.61 points each). Walk-forward error
+2014-24: 170.70 against 171.43, difference -0.73 (-1.24 to -0.24). A new quarterback estimate, removing the
+quarterback double count, roster continuity and coaching changes did not hold up. Details: `personnel_2026-12.md`.

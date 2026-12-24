@@ -19,8 +19,12 @@ RIDGE, HORIZON = 100, 6
 
 
 def rows(gl, R, qb):
-    """Game rows for bench.walk_forward, plus {(season, week): team buckets} and {(season, week, team): QB level}."""
-    feats, level, out = {}, {}, []
+    """Game rows for bench.walk_forward, plus {(season, week): team buckets}, {(season, week, team): QB level} and
+    {(season, week): {team: minus the regulars missing}}."""
+    feats, level, gone, out = {}, {}, {}, []
+    for s in {g['season'] for g in gl}:
+        for (w, t), v in teamrate.absences(s).items():
+            gone.setdefault((s, w), {})[t] = v
     for g in gl:
         key = (g['season'], g['week'])
         if key not in feats:
@@ -28,10 +32,12 @@ def rows(gl, R, qb):
         q = qb.get(g['id'], (0.0, 0.0))
         level[key + (g['home'],)], level[key + (g['away'],)] = q
         fh, fa = feats[key][g['home']], feats[key][g['away']]
-        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n != 'qb'}
+        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n not in ('qb', 'out')}
+        m = gone.get(key, {})
+        f['out'] = m.get(g['home'], 0.0) - m.get(g['away'], 0.0)
         f['qb'], f['home'] = q[0] - q[1], 0.0 if g['neutral'] else 1.0
         out.append(dict(g, f=f))
-    return out, feats, level
+    return out, feats, level, gone
 
 
 def fit(rs):
@@ -41,7 +47,7 @@ def fit(rs):
     return dict(coef=coef, game=c, hfa=c['home'])
 
 
-def future_errors(gl, feats, level, models):
+def future_errors(gl, feats, level, gone, models):
     """For the rating made before each week: {(season, week): {team: [(margin - expected, opponent), ...]}} over the
     team's next HORIZON weeks, with the rating frozen."""
     by, out = {}, {}
@@ -51,7 +57,7 @@ def future_errors(gl, feats, level, models):
         if s not in models:
             continue
         q = {t: next((level[(s, x, t)] for x in range(w, w + 3) if (s, x, t) in level), 0.0) for t in ABBRS}
-        r = {t: v['rating'] for t, v in teamrate.team_points(feats[(s, w)], models[s], q).items()}
+        r = {t: v['rating'] for t, v in teamrate.team_points(feats[(s, w)], models[s], q, gone.get((s, w))).items()}
         e = out[(s, w)] = {t: [] for t in ABBRS}
         for x in range(w, w + HORIZON):
             for g in by.get((s, x), []):
@@ -116,7 +122,7 @@ def main(write=False):
     G = bench.games(); gl = list(G.values()); sp = teamrate.load()
     qb, _ = teamrate.qb_values()
     R = teamrate.Ratings(range(teamrate.FIRST, 2027), sp['k'], sp['carry'], sp['decay'], window=sp['window'], window_weight=sp['window_weight'])
-    rs, feats, level = rows(gl, R, qb)
+    rs, feats, level, gone = rows(gl, R, qb)
     models = {}
 
     def fit_season(tr):
@@ -132,7 +138,7 @@ def main(write=False):
     print('split check 2008-24:', split_check(gl, feats, models))
     print('weights by fit year:', {s: {k: round(v, 2) for k, v in models[s]['game'].items()} for s in (2008, 2014, 2019, 2025)})
 
-    errs = future_errors(gl, feats, level, models)
+    errs = future_errors(gl, feats, level, gone, models)
     sd, noise, raw = sd_by_week(errs, range(2008, 2019))
     print('rating sd by week from 2008-18:', sd, ' raw variances:', raw, ' one game around true strength:', round(noise, 2))
     for lo, hi in ((1, 4), (5, 9), (10, 15)):

@@ -26,13 +26,15 @@ VARIANTS = [(k, ww, dec) for k in (6, 9) for ww in (1.0, 0.5) for dec in (1.0, 0
 def build(k, carry, decay, window, gl, qb, ww=1.0):
     R = teamrate.Ratings(SEASONS, k, carry, decay, window=window, window_weight=ww)
     memo, out = {}, []
+    gone = {(s, *k): v for s in {g['season'] for g in gl} for k, v in teamrate.absences(s).items()}
     for g in gl:
         key = (g['season'], g['week'])
         if key not in memo:
             memo[key] = {t: teamrate.derive(f) for t, f in R.features(*key).items()}
         fh, fa = memo[key][g['home']], memo[key][g['away']]
-        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n != 'qb'}
+        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n not in ('qb', 'out')}
         qh, qa = qb.get(g['id'], (0.0, 0.0))
+        f['out'] = gone.get((g['season'], g['week'], g['home']), 0.0) - gone.get((g['season'], g['week'], g['away']), 0.0)
         f['qb'], f['home'] = qh - qa, 0.0 if g['neutral'] else 1.0
         out.append(dict(id=g['id'], season=g['season'], week=g['week'], margin=g['margin'], spread=g['spread'], f=f))
     return out

@@ -38,13 +38,14 @@ def short(n):
 class Season:
     """Everything needed to build lineup features for one season's games."""
 
-    def __init__(self, season):
+    def __init__(self, season, passing=True):
         self.season = season
         self.passing = defaultdict(lambda: [0, 0.0])        # (week, team, passer) -> dropbacks, epa
         self.prev_qb = defaultdict(lambda: [0, 0.0])         # passer -> last season's dropbacks, epa
         self.prev_passing_by_team = defaultdict(lambda: [0, 0.0])
-        self._load_passing(season, self.passing)
-        if season - 1 >= 2011:                              # play-by-play goes back further, snap counts start 2012
+        if passing:                                         # not needed for missing(), and slow
+            self._load_passing(season, self.passing)
+        if passing and season - 1 >= 2011:                  # play-by-play goes back further, snap counts start 2012
             self._load_passing(season - 1, self.prev_passing_by_team)
             for (_, _, qb), (n, e) in self.prev_passing_by_team.items():
                 self.prev_qb[qb][0] += n; self.prev_qb[qb][1] += e

@@ -11,7 +11,7 @@ ROOT = os.path.join(HERE, '..')
 sys.path[:0] = [HERE, ROOT]
 os.chdir(ROOT)
 import nflv, teamrate
-import bench, old_picks, ratings_lib as L, window_eval as W
+import bench, old_picks, structure_eval as T
 from lineup import FIX, Season
 from model import Engine, load_games, load_params, rate
 from teams import IDX
@@ -47,7 +47,7 @@ def season_info(s):
     ss = FastSeason.__new__(FastSeason)
     ss.passing, ss.prev_passing_by_team = defaultdict(lambda: [0, 0.0]), defaultdict(lambda: [0, 0.0])
     ss.prev_qb = defaultdict(lambda: [0, 0.0])
-    ss.snaps, ss.status = defaultdict(dict), defaultdict(dict)
+    ss.snaps, ss.status, ss.cleared = defaultdict(dict), defaultdict(dict), defaultdict(dict)
     ss._load_passing(s, ss.passing); ss._load_passing(s - 1, ss.prev_passing_by_team)
     for (_, _, q), (n, e) in ss.prev_passing_by_team.items():
         ss.prev_qb[q][0] += n; ss.prev_qb[q][1] += e
@@ -74,10 +74,11 @@ def main():
     gl = [g for g in load_games(path) if g['season'] >= FIRST - 1 and g['margin'] is not None]
     info = {r['game_id']: r for r in csv.DictReader(open(path))}
     qbv, _ = teamrate.qb_values()
-    names = teamrate.FEATURES + ['home']
-    rs = W.build(9, 0.0, 0.97, True, list(bench.games().values()), qbv, 0.5)
+    sp = teamrate.load()
+    R = teamrate.Ratings(range(teamrate.FIRST, 2027), sp['k'], sp['carry'], sp['decay'], window=sp['window'], window_weight=sp['window_weight'])
+    rs = T.rows(list(bench.games().values()), R, qbv)[0]
     buckets = {r['id']: r['f'] for r in rs}
-    coef = {s: L.fit([r for r in rs if r['season'] < min(s, 2025)], names, 300) for s in range(FIRST, 2027)}
+    coef = {s: T.fit([r for r in rs if r['season'] < min(s, 2025)])['game'] for s in range(FIRST, 2027)}
     M, X = old_picks.load()
     X.pd = Pandas()
     ex_old, _ = X.compute(path, first=2012)
@@ -96,7 +97,7 @@ def main():
                 f = ctx.features(g, r, extra=ex[g['id']])
                 b, c = buckets[g['id']], coef[s]
                 f.update({'b_' + k: v for k, v in b.items()}, wepa_fix=we[g['id']], base_carry=float(rc[IDX[g['home']]] - rc[IDX[g['away']]]),
-                         rate=sum(c[k] * b[k] for k in c if k != 'home'), rate_noqb=sum(c[k] * b[k] for k in c if k not in ('home', 'qb')),
+                         rate=sum(c[k] * b[k] for k in c if k not in ('home', 'out')), rate_noqb=sum(c[k] * b[k] for k in c if k not in ('home', 'out', 'qb')),
                          div=f['home'] * float(r['div_game'] or 0), thu=f['home'] * float(r['weekday'] == 'Thursday'),
                          bye_old=f['bye'] * (s < 2011))
                 num = lambda k: float(r[k]) if r[k] not in ('', 'NA') else None

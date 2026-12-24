@@ -1,9 +1,7 @@
 """Does counting missing regulars improve the team rating? Method, rejected ideas and sources: research/personnel_2026-12.md.
 
-  python research/personnel_eval.py            # prints and writes research/personnel_results.txt
-  python research/personnel_eval.py --write    # also refits rating_params.json with the settings already in it"""
-import contextlib, datetime, io, json, os, sys
-import numpy as np
+  python research/personnel_eval.py            # prints and writes research/personnel_results.txt; teamrate.py fit refits the weights"""
+import contextlib, io, os, sys
 import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..')]
@@ -29,7 +27,7 @@ def without_report(rs, G):
     gone = {}
     for s in sorted({r['season'] for r in rs if r['season'] >= teamrate.FIRST_REPORTS}):
         ss = Season(s, passing=False)
-        ss.status = {}
+        ss.status, ss.cleared = {}, {}
         gone.update({(s, w, t): -sum(ss.missing(t, w).values()) for w in range(1, 19) for t in teamrate.ABBRS})
     at = lambda r, side: gone.get((r['season'], r['week'], G[r['id']][side]), 0.0)
     return [dict(r, f=dict(r['f'], out=at(r, 'home') - at(r, 'away'))) for r in rs]
@@ -56,13 +54,6 @@ def main():
         print('weights fitted on 2000-24:', {k: round(v, 3) for k, v in fit.items()})
     print(text.getvalue())
     open(os.path.join(HERE, 'personnel_results.txt'), 'w').write(text.getvalue())
-    if '--write' in sys.argv:
-        P, rr = L.loso(rs, W.NAMES, sp['ridge'], W.TRAIN)
-        test = [r for r in rs if r['season'] in L.TEST]
-        sigma = float(np.std(P - np.array([r['margin'] for r in rr])))
-        sp['test'] = {'SAM rating with absences': dict(cv=L.score(P, rr, sigma), test=L.score(L.pred(fit, test), test, sigma)), **sp['test']}
-        sp.update(made=str(datetime.date.today()), coef=fit, hfa=fit['home'], sigma=round(sigma, 2))
-        json.dump(sp, open(teamrate.PARAMS, 'w'), indent=1)
 
 
 if __name__ == '__main__':

@@ -9,24 +9,24 @@
   2026
  ],
  "coef": {
-  "rate": 1.0194939499492166,
-  "home": 2.244661926434981,
-  "qb": 0.22380948368130305,
-  "miss": -0.5913264128358158
+  "rate": 1.010959369948983,
+  "home": 2.2408671171179106,
+  "qb": 0.19732369417661555,
+  "miss": -0.6244790230759245
  },
  "ridge": 10,
  "sigma": 13.39,
  "blend": {
-  "weight_on_sam": 0.226,
+  "weight_on_sam": 0.231,
   "sigma": 11.1
  },
  "test": {
   "sam": {
    "games": 496,
-   "winners": 0.645,
-   "mse": 154.3,
-   "log_loss": 0.623,
-   "brier": 0.217
+   "winners": 0.6308,
+   "mse": 154.4,
+   "log_loss": 0.6239,
+   "brier": 0.2174
   },
   "closing_line": {
    "games": 496,
@@ -38,9 +38,9 @@
   "sam_plus_market": {
    "games": 496,
    "winners": 0.6653,
-   "mse": 147.0,
-   "log_loss": 0.6108,
-   "brier": 0.2122
+   "mse": 147.1,
+   "log_loss": 0.6111,
+   "brier": 0.2123
   },
   "scores_only": {
    "games": 496,

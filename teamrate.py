@@ -34,7 +34,7 @@ FIRST_REPORTS = 2013                                  # first season with snap c
 FIRST = 1999                                          # nflverse play-by-play starts here
 # The fitted features. n_x = the team's offense plus its defense (o_x + d_x), so both sides of a bucket get the same weight.
 SHARED = ['drop', 'rush', 'int', 'ptc']
-FEATURES = ['n_' + c for c in SHARED] + ['o_st', 'n_pen', 'qb']
+FEATURES = ['n_' + c for c in SHARED] + ['o_st', 'n_pen', 'qb', 'out']
 # which features make up each part of the rating shown on the dashboard
 PARTS = {'Offense': ['o_' + c for c in SHARED], 'Defense': ['d_' + c for c in SHARED],
          'Special teams': ['o_st'], 'Penalties': ['n_pen'], 'Quarterback': ['qb'], 'Injuries': ['out']}

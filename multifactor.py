@@ -47,7 +47,7 @@ class Picks:
 
     def features(self, g):
         w, h, a = g['week'], g['home'], g['away']
-        if w not in self._rating:
+        if w not in self._rating:                    # without the rating's Injuries part: `miss` below has its own weight
             self._rating[w] = teamrate.team_points(self.R.features(self.season, w), self.rp, self.qb_now)
         r, q = self._rating[w], self.qb1
         return dict(rate=r[h]['rating'] - r[a]['rating'], home=0.0 if g['neutral'] else 1.0,

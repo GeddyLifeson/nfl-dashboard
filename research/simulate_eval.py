@@ -10,16 +10,14 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..')]
 import bench
-import ratings_lib as L
 import simulate as S
+import structure_eval as T
 import teamrate
-import window_eval as W
 from lineup import FIX
 from model import load_games
 from teams import ABBRS, IDX
 
-NAMES = ['o_drop', 'd_drop', 'o_rush', 'd_rush', 'o_succ', 'd_succ', 'o_int', 'd_int', 'o_pts', 'd_pts', 'o_cap', 'd_cap', 'o_st', 'n_pen', 'qb', 'home']
-CACHE = os.path.join(HERE, '..', 'cache', 'sim_ratings.pkl')
+CACHE = os.path.join(HERE, '..', 'cache', 'sim_ratings2.pkl')
 SCHEDULE = os.path.join(HERE, '..', 'cache', 'schedule.csv')
 FIT, TEST, WEEKS = range(2004, 2015), range(2015, 2025), (5, 9, 11, 14)      # a checkpoint of 11 means after week 10
 
@@ -30,20 +28,16 @@ def ratings():
         return pickle.load(open(CACHE, 'rb'))
     gl = list(bench.games().values())
     qb, _ = teamrate.qb_values()
-    rs = W.build(9, 0.0, 0.97, True, gl, qb, 0.5)
-    R = teamrate.Ratings(range(teamrate.FIRST, 2025), 9, 0.0, 0.97, window=True, window_weight=0.5)
+    sp = teamrate.load()
+    R = teamrate.Ratings(range(teamrate.FIRST, 2027), sp['k'], sp['carry'], sp['decay'], window=sp['window'], window_weight=sp['window_weight'])
+    rs, feats, level, gone = T.rows(gl, R, qb)
     out = {}
     for s in (*FIT, *TEST):
-        coef = L.fit([r for r in rs if r['season'] < s], NAMES, 300)
-        season = sorted((g for g in gl if g['season'] == s), key=lambda g: g['week'])
+        m = T.fit([r for r in rs if r['season'] < s])
         for w in WEEKS:
-            level = {}                                            # QB value going into the team's next game
-            for g in season:
-                if g['week'] >= w:
-                    level.setdefault(g['home'], qb[g['id']][0]); level.setdefault(g['away'], qb[g['id']][1])
-            f = {t: dict(teamrate.derive(x), qb=level[t]) for t, x in R.features(s, w).items()}
-            v = np.array([sum(c * f[t][n] for n, c in coef.items() if n != 'home') for t in ABBRS])
-            out[s, w] = (v - v.mean(), coef['home'])
+            q = {t: next((level[s, x, t] for x in range(w, 19) if (s, x, t) in level), 0.0) for t in ABBRS}      # QB value going into the team's next game
+            pts = teamrate.team_points(feats[s, w], m, q, gone.get((s, w)))
+            out[s, w] = (np.array([pts[t]['rating'] for t in ABBRS]), m['hfa'])
     pickle.dump(out, open(CACHE, 'wb'))
     return out
 

@@ -178,8 +178,8 @@ def derive(f):
 def qb_values(games_path=ALL_GAMES, first=FIRST, qb_override=None, a=0.1):
     """Quarterback value from box-score stats (the public 538 formula), adjusted for the defenses faced, as a running
     average over each QB's starts. Returns ({game_id: (home level, away level)}, {team: level now}) in points per game
-    against a league-average starter. qb_override: {team: player id} for games not played yet."""
-    games = pd.read_csv(games_path)
+    against a league-average starter. games_path: the schedule file, or its table. qb_override: {team: player id} for games not played yet."""
+    games = games_path if isinstance(games_path, pd.DataFrame) else pd.read_csv(games_path)
     games = games[games.season >= first].sort_values(['gameday', 'game_id'])
     fx = lambda t: FIX.get(t, t)
     pw = pd.concat([pd.read_csv(nflv.get('player_week', s), low_memory=False,
@@ -331,6 +331,19 @@ def rank_ranges(power, sims=4000, seed=1):
         p['rank_lo'], p['rank_hi'] = int(np.percentile(r, 10)), int(np.percentile(r, 90))
 
 
+def before_week(sched, season, week):
+    """(schedule with the games from `week` on unplayed, {team: who started in `week`, or in its last game before a bye}),
+    so last week's ranking uses the quarterbacks as they stood then and the arrows show a change of starter."""
+    s = sched.copy()
+    s.loc[(s.season == season) & (s.week >= week), 'home_score'] = np.nan
+    qb = {}
+    for g in s[(s.season == season) & (s.week <= week)].sort_values('week').itertuples():
+        for t, q in ((g.home_team, g.home_qb_id), (g.away_team, g.away_qb_id)):
+            if isinstance(q, str) and q:
+                qb[FIX.get(t, t)] = q
+    return s, qb
+
+
 def current(season, week, games_path, qb_override=None):
     """Live ratings after `week` games weeks: {team: dict(rating, sd, prev, off, def, parts, buckets, traits)};
     sd is the rating's usual error at this point of the season (research/structure_eval.py).
@@ -340,7 +353,8 @@ def current(season, week, games_path, qb_override=None):
     first = max(FIRST, season - 3)
     R = Ratings(range(first, season + 1), sp['k'], sp['carry'], sp['decay'], window=sp.get('window', False), window_weight=sp.get('window_weight', 1.0))
     sched = pd.read_csv(games_path)
-    _, qb_now = qb_values(games_path, first=max(first, int(sched.season.min())), qb_override=qb_override)
+    start = max(first, int(sched.season.min()))
+    _, qb_now = qb_values(sched, first=start, qb_override=qb_override)
     feats = R.features(season, week + 1)
     try:
         out_now, out_prev = live_absences(sched, season, week)
@@ -348,7 +362,10 @@ def current(season, week, games_path, qb_override=None):
         print(f"(absences skipped: {e})")
         out_now = out_prev = None
     now = team_points(feats, sp, qb_now, out_now)
-    prev = team_points(R.features(season, week), sp, qb_now, out_prev) if week > 1 else None
+    prev = None
+    if week > 1:
+        old, starters = before_week(sched, season, week)
+        prev = team_points(R.features(season, week), sp, qb_values(old, first=start, qb_override=starters)[1], out_prev)
     if out_now is None:                          # left out, so the page shows a blank and pipeline.py reports it
         for v in now.values():
             del v['parts']['Injuries']

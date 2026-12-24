@@ -40,7 +40,7 @@ python test_rosters.py      # current-team checks
 python test_audit.py        # bugs found by the December 2026 audit; research/audit_check.py recomputes the page
 python test_simulate.py     # season simulator, tie-breaks, tiers and scorecard checks
 python rosters.py           # list players who left the team they last played for
-python teamrate.py fit      # refit the team rating (rating_params.json); playerrate.py fit, research/traits_eval.py, alltime.py likewise
+python teamrate.py fit      # refit the team rating (rating_params.json); playerrate.py fit and research/traits_eval.py likewise; then alltime.py, which rebuilds alltime_base.json (pipeline.py adds this season to it)
 python gen_md.py head       # markdown overview; python tiktok.py makes the 1080x1920 image
 ```
 
@@ -77,7 +77,7 @@ the starting quarterback from today's nflverse depth chart (`qb_adjust.py`) and 
 report, with weights fitted and tested as described under "Lineup correction" below. `results_margin` in
 league_data.json keeps the pure results prediction.
 
-Movement arrows compare this week's ranking with the ranking the same model gave through last week. Each build saves the rankings and picks to `history/`; a pick is frozen at kickoff, and later builds grade the last one shown before it.
+Movement arrows compare this week's ranking with the ranking the same model gave through last week, with the quarterbacks as they stood then, so a new starter moves the arrow. Each build saves the rankings and picks to `history/`; a pick is frozen at kickoff, and later builds grade the last one shown before it.
 
 The stat tables in `stats/` (FootballDB, collected by hand) are shown for context only. Earlier walk-forward tests found box score stats added nothing beyond game results. A stat is marked when its source table is missing a game the team has played.
 

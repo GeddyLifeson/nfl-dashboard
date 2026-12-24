@@ -222,6 +222,26 @@ def test_alltime_file():
         assert z == sorted(z, reverse=True)
 
 
+def test_alltime_adds_this_season():
+    """The refresh adds the running season to the stored ones and leaves those alone."""
+    base, a = json.load(open(os.path.join(HERE, 'alltime_base.json'))), json.load(open(os.path.join(HERE, 'site', 'alltime.json')))
+    g = pd.read_csv(os.path.join(HERE, 'data', 'games.csv')); g = g[g.home_score.notna()]
+    assert a['last'] == g.season.max() and base['last'] <= a['last']
+    now = [r for r in a['team_seasons'] if r['season'] == a['last']]
+    assert sum(sum(map(int, r['record'].split('-'))) for r in now) == 2 * (g.season == a['last']).sum(), 'every game played so far is counted'
+    strip = lambda rows: sorted((r['season'], r['abbr'], r['record'], r['rating']) for r in rows if r['season'] <= base['last'])
+    assert strip(a['team_seasons']) == strip(base['team_seasons'])
+
+
+def test_last_weeks_quarterbacks():
+    """Last week's ranking takes who started then, or before a bye, and none of that week's results."""
+    row = lambda w, h, a, hq, aq, s: dict(season=2026, week=w, home_team=h, away_team=a, home_qb_id=hq, away_qb_id=aq, home_score=s)
+    sched = pd.DataFrame([row(7, 'KC', 'LAR', 'k1', 'r1', 20.0), row(8, 'KC', 'SF', 'k2', 's1', 17.0), row(9, 'KC', 'LAR', 'k3', 'r3', None)])
+    old, qb = teamrate.before_week(sched, 2026, 8)
+    assert qb == {'KC': 'k2', 'LA': 'r1', 'SF': 's1'}
+    assert list(old.home_score.notna()) == [True, False, False] and list(sched.home_score.notna()) == [True, True, False]
+
+
 def test_last_season_window():
     """The owner's rule: one week of last season drops out per week played; before week 1 all of it, after week 18 none."""
     prev = pd.DataFrame(dict(week=list(range(1, 19)), team='KC', opp='BUF'))

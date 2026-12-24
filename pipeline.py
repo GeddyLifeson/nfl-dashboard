@@ -93,6 +93,11 @@ def main():
     except Exception as e:
         errors.append(f"rosters: {type(e).__name__}: {e}; teams are from each player's last game")
         now = {}
+    for s in (season - 1, season):
+        try:
+            nflv.get('snaps', s)
+        except Exception as e:
+            errors.append(f"snap counts {s}: {type(e).__name__}: {e}; defender ratings and projections may be missing snap data")
     proj = []
     for p in players.projections(season, raw, frozenset(out_players), now):
         if p['pos'] == 'QB' and qb1 and p['team'] in qb1 and lineup.short(p['name']) != lineup.short(qb1[p['team']]):

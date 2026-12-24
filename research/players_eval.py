@@ -54,6 +54,7 @@ def main():
     def say(*a):
         s = ' '.join(str(x) for x in a); print(s, flush=True); lines.append(s)
     df = pr.all_weeks(pr.FIRST, 2026)
+    final, pr.PARAMS = pr.PARAMS, pr.PARAMS + '.tmp'                 # an interrupted run leaves the shipped file alone
     P = dict(pos={})
     say('Repeatability (units before a player\'s own number gets half the weight; split-half correlation in brackets)')
     for pos in pr.POSITIONS:
@@ -160,6 +161,12 @@ def main():
 
     # ---- held-out test against the old position score
     import players as old_players
+    import players_rating_eval as fitted_part
+    json.dump(P, open(pr.PARAMS, 'w'), indent=1)
+    recent = fitted_part.data()
+    snapshots = fitted_part.snapshots(recent)
+    fitted_part.write(snapshots, recent, last=TEST[0] - 1)          # the test below must not see its own seasons
+    P = pr.load()
     say('\nHeld-out test, 2023-2025: rated after week 8, compared with what the player did from week 9 on.')
     say('Rank correlation with the future number (1 = the rating put players in exactly the right order).')
     say(f"{'':6s}{'future yardstick':44s} {'players':>7s} {'new':>6s} {'old':>6s}")
@@ -207,6 +214,9 @@ def main():
     say(f'new rating ahead on {wins} of {len(summary)} yardsticks')
     P.update(made=str(__import__('datetime').date.today()), trained_on=[TRAIN[0], TRAIN[-1]], tested_on=list(TEST), event_points=pr.EVENT_PTS, test=summary)
     json.dump(P, open(pr.PARAMS, 'w'), indent=1)
+    fitted_part.write(snapshots, recent)
+    os.replace(pr.PARAMS, final)
+    pr.PARAMS = final
     open(os.path.join(HERE, 'players_results.txt'), 'w').write('\n'.join(lines) + '\n')
 
 

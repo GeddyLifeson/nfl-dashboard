@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
 
-import build, fetch, lineup, nflv, players, qb_adjust, rosters, teamstats, units  # noqa: E402
+import alltime, build, fetch, lineup, nflv, players, qb_adjust, rosters, teamstats, units  # noqa: E402
 from model import load_games  # noqa: E402
 from teams import display_abbr  # noqa: E402
 
@@ -173,6 +173,7 @@ def main():
     def fantasy_step():                               # Sleeper league lineup, bench, waivers (fantasy_league.py)
         import fantasy_league
         fantasy.update(fantasy_league.run())
+    errors += [e for e in (step('all-time lists', alltime.refresh),) if e]
     err = step('fantasy', fantasy_step)
     if err:
         errors.append(err)

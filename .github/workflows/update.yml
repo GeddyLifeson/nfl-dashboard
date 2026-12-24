@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add history data league_data.json units.json site/data.json site/odds.json
+          git add history data league_data.json units.json site/data.json site/odds.json site/alltime.json
           git diff --cached --quiet || git commit -m "Data update $(date -u +'%Y-%m-%d %H:%M') UTC"
           git push || (git pull --rebase && git push)   # someone may have pushed while this ran
       - uses: actions/configure-pages@v6

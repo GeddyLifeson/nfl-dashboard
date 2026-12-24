@@ -604,7 +604,7 @@ function alltime() {
     if (!atLoading) { atLoading = true; fetch('alltime.json?' + Date.now()).then(r => r.ok ? r.json() : null).then(j => { AT = j || { missing: true }; atLoading = false; if (tab === 'alltime') render(); }).catch(() => { AT = { missing: true }; atLoading = false; if (tab === 'alltime') render(); }); }
     return [el('h2', {}, 'All-time'), el('p', { class: 'muted' }, 'Loading...')];
   }
-  if (AT.missing) return [el('h2', {}, 'All-time'), el('p', { class: 'muted' }, 'The all-time file is not available. Run python alltime.py.')];
+  if (AT.missing) return [el('h2', {}, 'All-time'), el('p', { class: 'muted' }, 'The all-time file is not available.')];
   const v = state.atView || 'teams', pos = state.atPos || 'QB', lim = state.atLimit || 50;
   const bar = el('div', { class: 'bar' }, [['teams', 'Team seasons'], ['franchises', 'Franchises'], ['pseasons', 'Player seasons'], ['careers', 'Careers']].map(([k, l]) =>
     el('button', { class: v === k ? 'on' : '', onclick: () => { state.atView = k; state.atLimit = 50; render(); } }, l)));
@@ -1017,7 +1017,9 @@ function parlay() {
     const when = new Date(g.start).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
     return el('div', { class: 'card game' }, el('h3', {}, g.away + ' at ' + g.home, el('span', { class: 'muted' }, ' · ' + when)), el('div', { class: 'lines' }, rows.flat()), propsView(g));
   });
+  const oddsAge = (Date.now() - new Date(O.updated)) / 864e5;           // days; odds.py fetches at least every other day
   return [el('h2', {}, 'Parlay builder'),
+    oddsAge > 3 ? el('p', { class: 'err', role: 'alert' }, 'These odds are ' + Math.floor(oddsAge) + ' days old. Prices have moved since, so check each one at the book before using it.') : '',
     el('p', { class: 'note' }, 'Pick legs to see the fair price of the whole ticket and what every book pays for it. Buttons show the best price for that leg across books. ' +
       'Fair chances are Pinnacle\'s line with the vig removed (a median across books where Pinnacle has no matching line). Odds as of ' + new Date(O.updated).toLocaleString() + '.'),
     el('div', { class: 'builder' }, el('div', {}, cards), slipView(legs)), middleView(), bar];

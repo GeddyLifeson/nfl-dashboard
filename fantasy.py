@@ -1,19 +1,23 @@
-"""Season-long fantasy football projections for QB, RB, WR and TE (default: Marlon's Sleeper league, full PPR).
+"""Season-long fantasy football projections for QB, RB, WR and TE (default: the owner's Sleeper league, full PPR).
 
 Each projection uses only information available before the game:
   - the player's own recent production and usage, recency-weighted (each older game counts 15% less) with last
     season as a prior worth 3 games: fantasy points, targets, carries, pass attempts, target share, air-yards share,
-    offensive snap share, red-zone-free EPA per game (passing + rushing + receiving EPA);
+    offensive snap share, EPA per game (passing + rushing + receiving); the same usage on a faster decay, the last
+    game's snap share and games missed, to catch role changes;
   - team context from the betting market: the team's implied points (total and spread), home or away;
   - the opponent: fantasy points it has allowed to the position this season versus the league (shrunk);
   - the starting quarterback (nflverse schedule): his passing EPA per attempt and whether he differs from the
     team's last starter;
   - injuries: the player's own Questionable tag and the targets and carries left behind by teammates listed Out
-    or Doubtful;
-  - weather: wind and cold for outdoor games, domes.
+    or Doubtful, or who missed the last game without being on the report;
+  - depth: the player's share of the opportunities among the available teammates at his position, and for a QB
+    whether he is this game's starter;
+  - domes (no observed weather: it is not known before kickoff).
 
-A ridge regression per position turns these into a point projection. backtest() fits on 2017-2024 and reports
-2025 and 2026 against two simple baselines (season-to-date average and recency-weighted average), using MAE and
+A ridge regression per position turns these into a point projection, with an 80% range from how far earlier
+projections of that size missed. backtest() fits on 2014-2024 and reports 2025 and 2026 against two simple
+baselines (season-to-date average and recency-weighted average), using MAE and
 start/sit accuracy (how often the higher-projected of two same-position players outscored the other).
 
 Usage:
@@ -30,14 +34,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEDULE_URL = 'https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv'
 POS = ('QB', 'RB', 'WR', 'TE')
 DECAY, PRIOR_GAMES = 0.85, 3.0
+LAST_WEEK = 17                 # the fantasy season ends here
 
-# Sleeper-style scoring. 'ppr' is Marlon's league; league settings can override any key.
+# Sleeper-style scoring. 'ppr' is the owner's league; league settings can override any key.
 SCORING = {
     'ppr': {'pass_yd': 0.04, 'pass_td': 4, 'pass_int': -2, 'pass_2pt': 2, 'rush_yd': 0.1, 'rush_td': 6, 'rush_2pt': 2,
             'rec': 1.0, 'rec_yd': 0.1, 'rec_td': 6, 'rec_2pt': 2, 'fum_lost': -2, 'st_td': 6},
 }
 SCORING['half'] = dict(SCORING['ppr'], rec=0.5)
-# Marlon's Sleeper league "Premier Bois Roundtable": full PPR, 4-pt pass TD, -1 per interception, -2 fumble lost
+# the owner's Sleeper league: full PPR, 4-pt pass TD, -1 per interception, -2 fumble lost
 SCORING['league'] = dict(SCORING['ppr'], pass_int=-1)
 SCORING['std'] = dict(SCORING['ppr'], rec=0.0)
 
@@ -56,7 +61,9 @@ def points(r, sc):
             + sc['rush_2pt'] * f(r['rushing_2pt_conversions']) + sc['rec'] * f(r['receptions'])
             + sc['rec_yd'] * f(r['receiving_yards']) + sc['rec_td'] * f(r['receiving_tds'])
             + sc['rec_2pt'] * f(r['receiving_2pt_conversions']) + sc['st_td'] * f(r['special_teams_tds'])
-            + sc['fum_lost'] * (f(r['sack_fumbles_lost']) + f(r['rushing_fumbles_lost']) + f(r['receiving_fumbles_lost'])))
+            + sc['rec_td'] * f(r.get('fumble_recovery_tds'))
+            + sc['fum_lost'] * max(f(r.get('fumbles_lost_total')),   # the total also has fumbled kick returns
+                                   f(r['sack_fumbles_lost']) + f(r['rushing_fumbles_lost']) + f(r['receiving_fumbles_lost'])))
 
 
 def schedule(hours=6):
@@ -79,8 +86,7 @@ def schedule(hours=6):
                 implied = (f(total) + sign * f(spread)) / 2
             games[(s, w, g[side + '_team'])] = {
                 'opp': g[other + '_team'], 'home': 1.0 if side == 'home' and g['location'] == 'Home' else 0.0,
-                'implied': implied, 'outdoor': outdoor, 'wind': f(g['wind']) if outdoor and g['wind'] else (8.0 if outdoor else 0.0),
-                'cold': 1.0 if outdoor and g['temp'] and f(g['temp']) < 35 else 0.0,
+                'implied': implied, 'outdoor': outdoor,
                 'qb': g[side + '_qb_id'], 'qb_name': g[side + '_qb_name'], 'played': g['home_score'] != '',
                 'game_id': g['game_id'], 'gameday': g['gameday'], 'gametime': g['gametime']}
     return games
@@ -129,17 +135,12 @@ class Data:
                 self.team_qb[(s, w, team)] = pid
         for h in self.hist.values():
             h.sort(key=lambda g: (g['season'], g['week']))
-        # league average points allowed to each position per team-game, by season
-        self.lg = {}
-        for (s, opp), d in self.allowed.items():
-            for (w, pos), v in d.items():
-                a = self.lg.setdefault((s, pos), [0.0, 0])
-                a[0] += v
-                a[1] += 1
         self.roster = defaultdict(set)         # (season, team) -> player ids who played for team
+        self.played = defaultdict(set)         # (season, team) -> weeks with a game on file
         for pid, h in self.hist.items():
             for g in h:
                 self.roster[(g['season'], g['team'])].add(pid)
+                self.played[(g['season'], g['team'])].add(g['week'])
 
     # ---------- per-player summaries from games before (season, week) ----------
     def split(self, pid, season, week):
@@ -162,11 +163,31 @@ class Data:
             den += PRIOR_GAMES
         return num / den if den else float('nan')
 
+    @staticmethod
+    def fast(games, prior, key):
+        """wavg that forgets quicker, so a new role shows within a couple of games."""
+        num = den = 0.0
+        for i, v in enumerate(g[key] for g in reversed(games) if not math.isnan(g[key])):
+            num += 0.6 ** i * v
+            den += 0.6 ** i
+        pv = [g[key] for g in prior if not math.isnan(g[key])]
+        if pv:
+            num += sum(pv) / len(pv)
+            den += 1
+        return num / den if den else 0.0
+
+    def league_allowed(self, season, pos, week):
+        """Average points a defense has allowed to the position per game before this week (week 1: last season)."""
+        for s, before in ((season, week), (season - 1, 99)):
+            vals = [v for (sea, _), d in self.allowed.items() if sea == s for (w, p), v in d.items() if p == pos and w < before]
+            if vals:
+                return sum(vals) / len(vals)
+        return 1.0
+
     def opp_factor(self, season, opp, pos, week):
         d = self.allowed.get((season, opp), {})
         vals = [v for (w, p), v in d.items() if p == pos and w < week]
-        lg = self.lg.get((season, pos)) or self.lg.get((season - 1, pos))
-        lgavg = lg[0] / lg[1] if lg else 1.0
+        lgavg = self.league_allowed(season, pos, week)
         return ((sum(vals) + 4 * lgavg) / (len(vals) + 4)) / lgavg if lgavg else 1.0
 
     def qb_epa(self, qb, season, week):
@@ -188,9 +209,42 @@ class Data:
                 c += sum(g['carries'] for g in cur) / len(cur)
         return t, c
 
+    def teammates(self, season, week, team, me):
+        """The volume sitting out this week (Out, Doubtful, or missed the last game and not on the report) and where
+        the player ranks among the teammates at his position who are available."""
+        opp = lambda g: 1.6 * self.fast(g, [], 'targets') + 0.7 * self.fast(g, [], 'carries') + 0.4 * self.fast(g, [], 'att')
+        pos = self.meta[me][1]
+        last_week = max((w for w in self.played.get((season, team), ()) if w < week), default=0)
+        t = c = gone = 0.0
+        mine, others = 0.0, []
+        for pid in sorted(self.roster.get((season, team), set()) | {me}):
+            cur = [g for g in self.hist[pid] if g['season'] == season and g['week'] < week]
+            if pid == me:
+                mine = opp(cur)
+                continue
+            if not cur or cur[-1]['team'] != team or cur[-1]['week'] < week - 5:
+                continue
+            status = self.status.get((season, week, pid))
+            if status in ('Out', 'Doubtful') or (status is None and cur[-1]['week'] < last_week):
+                t += sum(g['targets'] for g in cur) / len(cur)
+                c += sum(g['carries'] for g in cur) / len(cur)
+                if self.meta[pid][1] == pos:
+                    gone += sum(1.6 * g['targets'] + 0.7 * g['carries'] + 0.4 * g['att'] for g in cur) / len(cur)
+            elif self.meta[pid][1] == pos:
+                others.append(opp(cur))
+        share = mine / (mine + sum(others)) if mine + sum(others) > 0 else 0.0
+        return {'gone_targets': t, 'gone_carries': c, 'gone_pos': gone, 'share': share,
+                'depth': float(min(sum(v > mine for v in others), 4)), 'share_x_gone': share * gone}
+
     FEATURES = ['pts', 'targets', 'carries', 'att', 'tshare', 'ashare', 'snap', 'epa', 'last3', 'season_avg',
                 'implied', 'home', 'opp', 'pts_x_opp', 'pts_x_implied', 'qb_epa', 'qb_change', 'questionable',
-                'vac_targets', 'vac_carries', 'new_team', 'wind', 'cold', 'outdoor', 'first_games']
+                'vac_targets', 'vac_carries', 'new_team', 'outdoor', 'first_games',
+                'snap_fast', 'tg_fast', 'car_fast', 'pts_fast', 'snap_last', 'snap_trend', 'missed',
+                'gone_targets', 'gone_carries', 'gone_pos', 'share', 'depth', 'share_x_gone',
+                'starter', 'starter_pts', 'starter_implied']
+    # rest-of-season value leaves out what belongs to one game
+    ROS_FEATURES = [k for k in FEATURES if k not in ('implied', 'home', 'pts_x_implied', 'opp', 'pts_x_opp', 'qb_change',
+                                                     'questionable', 'outdoor', 'starter_implied')]
 
     def features(self, pid, season, week, team):
         g = self.games.get((season, week, team))
@@ -211,7 +265,8 @@ class Data:
             last_qb = self.team_qb.get((season, wk, team))
             if last_qb:
                 break
-        qb = g['qb'] or last_qb
+        qb = g['qb'] or last_qb or next((self.team_qb[k] for k in ((season - 1, w, team) for w in range(18, 0, -1))
+                                         if k in self.team_qb), None)   # week 1 with no announced starter
         vt, vc = self.vacated(season, week, team, pid)
         last = (cur or prev)[-1]
         x = {'pts': pts, 'targets': W('targets'), 'carries': W('carries'), 'att': W('att'), 'tshare': W('tshare'),
@@ -224,8 +279,15 @@ class Data:
              'qb_change': 1.0 if (qb and last_qb and qb != last_qb) else 0.0,
              'questionable': 1.0 if self.status.get((season, week, pid)) == 'Questionable' else 0.0,
              'vac_targets': vt, 'vac_carries': vc, 'new_team': 1.0 if last['team'] != team else 0.0,
-             'wind': g['wind'], 'cold': g['cold'], 'outdoor': 1.0 if g['outdoor'] else 0.0,
-             'first_games': 1.0 if len(cur) < 2 else 0.0}
+             'outdoor': 1.0 if g['outdoor'] else 0.0, 'first_games': 1.0 if len(cur) < 2 else 0.0}
+        x.update(self.teammates(season, week, team, pid))
+        mine = [q['week'] for q in cur if q['team'] == team]
+        starter = 1.0 if pos == 'QB' and pid == qb else 0.0
+        x.update(snap_fast=self.fast(cur, prev, 'snap'), tg_fast=self.fast(cur, prev, 'targets'),
+                 car_fast=self.fast(cur, prev, 'carries'), pts_fast=self.fast(cur, prev, 'pts'),
+                 snap_last=last['snap'], snap_trend=last['snap'] - snap,
+                 missed=float(min(4, sum((mine[-1] if mine else 0) < w < week for w in self.played.get((season, team), ())))) if cur else 0.0,
+                 starter=starter, starter_pts=starter * pts, starter_implied=starter * implied)
         for k, v in x.items():
             if isinstance(v, float) and math.isnan(v):
                 x[k] = 0.0
@@ -240,7 +302,7 @@ class Data:
                     continue
                 r = self.features(pid, season, gm['week'], gm['team'])
                 if r:
-                    out.append((pid, gm['week'], r[0], gm['pts']))
+                    out.append((pid, gm['week'], dict(r[0], _team=gm['team']), gm['pts']))
         return out
 
 
@@ -260,8 +322,35 @@ class Ridge:
         return self.b0 + ((X - self.mu) / self.sd) @ self.b
 
 
-def matrix(rows):
-    return np.array([[x[k] for k in Data.FEATURES] for _, _, x, _ in rows]), np.array([y for *_, y in rows])
+def band(model, proj):
+    """(floor, ceiling): 80% of past player-games with this projection scored inside it."""
+    b = model['band']
+    return float(np.interp(proj, b['x'], b['lo'])), float(np.interp(proj, b['x'], b['hi']))
+
+
+def fit_band(pred, y, bins=12):
+    groups = np.array_split(np.argsort(pred), bins)
+    return {'x': [round(float(pred[i].mean()), 2) for i in groups],
+            'lo': [round(float(np.quantile(y[i], 0.1)), 2) for i in groups],
+            'hi': [round(float(np.quantile(y[i], 0.9)), 2) for i in groups]}
+
+
+def season_rows(season, sc):
+    """instances() for one season, loading only that season and the one before."""
+    d = Data(range(season - 1, season + 1), sc)
+    rows = d.instances(season)
+    games = defaultdict(list)
+    for pid, week, x, y in rows:
+        x['_pos'] = d.meta[pid][1]
+        games[pid].append((week, y))
+    for pid, week, x, y in rows:
+        later = [v for w, v in games[pid] if week <= w <= LAST_WEEK]
+        x['_ros'] = sum(later) / len(later) if 2 <= week <= 13 and len(later) >= 3 else None
+    return rows
+
+
+def matrix(rows, feats=Data.FEATURES):
+    return np.array([[x[k] for k in feats] for _, _, x, _ in rows]), np.array([y for *_, y in rows])
 
 
 def startsit(rows, pred, mask):
@@ -283,18 +372,12 @@ def startsit(rows, pred, mask):
     return right / total if total else float('nan'), total
 
 
-def backtest(train=range(2017, 2025), tests=(2025, 2026), sc=SCORING['league']):
-    seasons = range(min(train) - 1, max(tests) + 1)
-    d = Data(seasons, sc)
-    rows = {s: d.instances(s) for s in list(train) + list(tests)}
-    for s, rs in rows.items():
-        for pid, w, x, y in rs:
-            x['_pos'] = d.meta[pid][1]
+def backtest(train=range(2014, 2025), tests=(2025, 2026), sc=SCORING['league']):
+    rows = {s: season_rows(s, sc) for s in list(train) + list(tests)}
     report, models = {}, {}
     for pos in POS:
         tr = [r for s in train for r in rows[s] if r[2]['_pos'] == pos]
         # pick ridge strength on the last training season, then refit on all of it
-        inner = [r for r in tr if True]
         fit_rows = [r for s in list(train)[:-1] for r in rows[s] if r[2]['_pos'] == pos]
         val_rows = [r for r in rows[list(train)[-1]] if r[2]['_pos'] == pos]
         Xf, yf = matrix(fit_rows)
@@ -303,7 +386,11 @@ def backtest(train=range(2017, 2025), tests=(2025, 2026), sc=SCORING['league']):
         X, y = matrix(tr)
         m = Ridge(best[1]).fit(X, y)
         models[pos] = {'lam': best[1], 'b0': float(m.b0), 'mu': m.mu.tolist(), 'sd': m.sd.tolist(),
-                       'b': dict(zip(Data.FEATURES, m.b.tolist()))}
+                       'b': dict(zip(Data.FEATURES, m.b.tolist())), 'band': fit_band(m.predict(X), y)}
+        later = [r for r in tr if r[2]['_ros'] is not None]
+        R = Ridge(best[1]).fit(matrix(later, Data.ROS_FEATURES)[0], np.array([r[2]['_ros'] for r in later]))
+        models[pos]['ros'] = {'b0': float(R.b0), 'mu': R.mu.tolist(), 'sd': R.sd.tolist(),
+                              'b': dict(zip(Data.ROS_FEATURES, R.b.tolist()))}
         for s in tests:
             te = [r for r in rows[s] if r[2]['_pos'] == pos]
             Xt, yt = matrix(te)
@@ -323,10 +410,11 @@ def backtest(train=range(2017, 2025), tests=(2025, 2026), sc=SCORING['league']):
     return out
 
 
-def predict(params, pos, x):
-    m = params['models'][pos]
-    z = [(x[k] - mu) / sd for k, mu, sd in zip(params['features'], m['mu'], m['sd'])]
-    return m['b0'] + sum(zi * m['b'][k] for zi, k in zip(z, params['features']))
+def predict(params, pos, x, ros=False):
+    """Points in this game, or with ros=True points per game over the rest of the fantasy season."""
+    m = params['models'][pos]['ros'] if ros else params['models'][pos]
+    feats = list(m['b'])
+    return m['b0'] + sum((x[k] - mu) / sd * m['b'][k] for k, mu, sd in zip(feats, m['mu'], m['sd']))
 
 
 def week(season=None, wk=None, sc=SCORING['league']):
@@ -344,22 +432,29 @@ def week(season=None, wk=None, sc=SCORING['league']):
     out = []
     for pid, h in d.hist.items():
         cur = [g for g in h if g['season'] == season and g['week'] < wk]
-        if not cur:
+        before = [g for g in h if (g['season'], g['week']) < (season, wk)]   # week 1: data may hold this week's opener
+        if not cur and not (wk == 1 and pid in now and before and before[-1]['season'] == season - 1):
             continue
-        team = now.get(pid, (cur[-1]['team'], ''))[0]
+        team = now.get(pid, (h[-1]['team'], ''))[0]
         g = d.games.get((season, wk, team))
         name, pos = d.meta[pid]
         status = d.status.get((season, wk, pid), '')
+        left = [w for w in range(wk, LAST_WEEK + 1) if (season, w, team) in d.games and not d.games[(season, w, team)]['played']]
+        bye = next((w for w in range(1, 19) if (season, w, team) not in d.games), None) if left else None
+        # on a bye the rest-of-season value comes from the next game
+        r = d.features(pid, season, wk if g else (left[0] if left else wk), team)
+        ros = max(0.0, predict(params, pos, r[0], ros=True)) if r and left else 0.0
+        later = {'ros': round(ros, 2), 'games_left': len(left), 'bye': bye}
         if not g:
-            out.append({'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': '' if team == rosters.FREE_AGENT else 'BYE', 'proj': 0.0, 'status': status})
+            out.append({'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': '' if team == rosters.FREE_AGENT else 'BYE',
+                        'proj': 0.0, 'status': status, **later})
             continue
-        if g['played']:
-            continue
-        x, _ = d.features(pid, season, wk, team)
+        x, _ = r
         p = max(0.0, predict(params, pos, x))
+        lo, hi = band(params['models'][pos], p)
         if status == 'Out':
-            p = 0.0
-        out.append({'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': g['opp'], 'home': bool(g['home']),
+            p = lo = hi = 0.0
+        out.append({**later, 'played': g['played'], 'floor': round(lo, 1), 'ceil': round(hi, 1), 'id': pid, 'name': name, 'pos': pos, 'team': team, 'opp': g['opp'], 'home': bool(g['home']),
                     'proj': round(p, 2), 'status': status, 'implied': g['implied'], 'snap': round(x['snap'], 2),
                     'targets': round(x['targets'], 1), 'carries': round(x['carries'], 1),
                     'opp_factor': round(x['opp'], 2), 'qb': g['qb_name'], 'gameday': g['gameday']})

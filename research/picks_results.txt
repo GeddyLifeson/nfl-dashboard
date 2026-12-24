@@ -1,0 +1,90 @@
+Ideas on the choose years, against team rating + home edge
+scores rating instead of team rating                 2008-2018 n=2816 error 189.23 vs 184.97, diff +4.26 [+2.13, +6.40]  winners 0.650 vs 0.655
+team rating parts as separate inputs                 2008-2018 n=2816 error 185.03 vs 184.97, diff +0.06 [-0.34, +0.44]  winners 0.653 vs 0.655
+all 34 inputs, trained from 2003                     2008-2018 n=2816 error 188.55 vs 184.97, diff +3.58 [+1.08, +5.94]  winners 0.651 vs 0.655
+team rating + all 34                                 2008-2018 n=2816 error 187.36 vs 184.97, diff +2.39 [+0.16, +4.50]  winners 0.654 vs 0.655
+scores, weighted EPA, QB, win totals, injuries       2008-2018 n=2816 error 186.31 vs 184.97, diff +1.34 [-0.47, +3.11]  winners 0.657 vs 0.655
++ scores rating                                      2008-2018 n=2816 error 185.01 vs 184.97, diff +0.04 [-0.05, +0.13]  winners 0.653 vs 0.655
++ scores rating with last season carried over        2008-2018 n=2816 error 184.71 vs 184.97, diff -0.26 [-1.18, +0.70]  winners 0.659 vs 0.655
++ weighted EPA                                       2008-2018 n=2816 error 185.06 vs 184.97, diff +0.10 [-0.15, +0.35]  winners 0.653 vs 0.655
++ ten EPA and success inputs                         2008-2018 n=2816 error 185.89 vs 184.97, diff +0.92 [+0.20, +1.63]  winners 0.654 vs 0.655
++ QB swap (538 value)                                2008-2018 n=2816 error 184.62 vs 184.97, diff -0.35 [-1.22, +0.50]  winners 0.655 vs 0.655
++ QB swap (EPA per dropback)                         2008-2018 n=2816 error 184.60 vs 184.97, diff -0.37 [-0.97, +0.19]  winners 0.655 vs 0.655
++ QB level again (team rating version)               2008-2018 n=2816 error 184.91 vs 184.97, diff -0.06 [-0.48, +0.33]  winners 0.658 vs 0.655
++ QB level again (538 version)                       2008-2018 n=2816 error 184.88 vs 184.97, diff -0.09 [-0.59, +0.40]  winners 0.657 vs 0.655
++ win totals                                         2008-2018 n=2816 error 184.86 vs 184.97, diff -0.11 [-0.66, +0.49]  winners 0.656 vs 0.655
++ win totals, 8-week fade                            2008-2018 n=2816 error 185.14 vs 184.97, diff +0.17 [-0.27, +0.63]  winners 0.657 vs 0.655
++ win totals, 18-week fade                           2008-2018 n=2816 error 185.06 vs 184.97, diff +0.09 [-0.47, +0.65]  winners 0.655 vs 0.655
++ rest days                                          2008-2018 n=2816 error 184.86 vs 184.97, diff -0.11 [-0.89, +0.64]  winners 0.658 vs 0.655
++ bye                                                2008-2018 n=2816 error 184.89 vs 184.97, diff -0.08 [-0.81, +0.61]  winners 0.657 vs 0.655
++ bye before 2011 only                               2008-2018 n=2816 error 184.82 vs 184.97, diff -0.15 [-0.60, +0.26]  winners 0.658 vs 0.655
++ rest and bye                                       2008-2018 n=2816 error 184.92 vs 184.97, diff -0.05 [-0.81, +0.68]  winners 0.657 vs 0.655
++ time zones                                         2008-2018 n=2816 error 185.25 vs 184.97, diff +0.29 [-0.35, +0.92]  winners 0.659 vs 0.655
++ West Coast early game                              2008-2018 n=2816 error 185.57 vs 184.97, diff +0.60 [-0.58, +1.77]  winners 0.652 vs 0.655
++ wind x passing (actual wind)                       2008-2018 n=2816 error 184.98 vs 184.97, diff +0.02 [-0.17, +0.20]  winners 0.655 vs 0.655
++ new coach                                          2008-2018 n=2816 error 185.08 vs 184.97, diff +0.11 [-0.01, +0.23]  winners 0.654 vs 0.655
++ coach fired mid-season                             2008-2018 n=2816 error 184.99 vs 184.97, diff +0.02 [-0.14, +0.17]  winners 0.655 vs 0.655
++ division game                                      2008-2018 n=2816 error 184.80 vs 184.97, diff -0.17 [-0.71, +0.36]  winners 0.658 vs 0.655
++ Thursday game                                      2008-2018 n=2816 error 185.02 vs 184.97, diff +0.05 [-0.15, +0.27]  winners 0.654 vs 0.655
++ home edge changing through the season              2008-2018 n=2816 error 185.02 vs 184.97, diff +0.06 [-0.03, +0.14]  winners 0.654 vs 0.655
++ missing starters                                   2008-2018 n=2816 error 184.85 vs 184.97, diff -0.12 [-0.29, +0.04]  winners 0.653 vs 0.655
++ missing starters, offense and defense              2008-2018 n=2816 error 185.02 vs 184.97, diff +0.05 [-0.26, +0.39]  winners 0.653 vs 0.655
++ both QB swaps                                      2008-2018 n=2816 error 184.53 vs 184.97, diff -0.44 [-1.43, +0.46]  winners 0.655 vs 0.655
++ both QB swaps, missing                             2008-2018 n=2816 error 184.42 vs 184.97, diff -0.55 [-1.55, +0.38]  winners 0.655 vs 0.655
++ QB swap, missing, rest                             2008-2018 n=2816 error 184.42 vs 184.97, diff -0.55 [-1.53, +0.45]  winners 0.656 vs 0.655
++ QB swap, missing, bye before 2011                  2008-2018 n=2816 error 184.35 vs 184.97, diff -0.62 [-1.44, +0.13]  winners 0.657 vs 0.655
++ both QB swaps, missing, division, bye before 2011  2008-2018 n=2816 error 184.11 vs 184.97, diff -0.86 [-2.15, +0.38]  winners 0.662 vs 0.655
++ QB swap, missing, win totals                       2008-2018 n=2816 error 184.46 vs 184.97, diff -0.51 [-1.44, +0.32]  winners 0.658 vs 0.655
++ QB swap, missing, scores, weighted EPA, win totals 2008-2018 n=2816 error 184.85 vs 184.97, diff -0.12 [-1.01, +0.71]  winners 0.657 vs 0.655
+LEAN: team rating, home, QB swap, missing            2008-2018 n=2816 error 184.48 vs 184.97, diff -0.49 [-1.14, +0.12]  winners 0.654 vs 0.655
+LEAN vs team rating + home                           2019-2024 n=1599 error 167.98 vs 168.55, diff -0.57 [-1.82, +0.65]  winners 0.662 vs 0.662
+LEAN vs team rating + home                           2008-2024 n=4415 error 178.50 vs 179.02, diff -0.52 [-1.13, +0.11]  winners 0.657 vs 0.657
+LEAN, seasons fading with a 4-year half-life, vs LEAN 2008-2018 n=2816 error 184.49 vs 184.48, diff +0.01 [-0.14, +0.15]  winners 0.655 vs 0.654
+LEAN, seasons fading with a 8-year half-life, vs LEAN 2008-2018 n=2816 error 184.48 vs 184.48, diff +0.00 [-0.07, +0.07]  winners 0.655 vs 0.654
+LEAN, seasons fading with a 15-year half-life, vs LEAN 2008-2018 n=2816 error 184.48 vs 184.48, diff -0.00 [-0.04, +0.04]  winners 0.655 vs 0.654
+
+Old 34-input model against LEAN
+choose years the old model covers                    2016-2018 n= 768 error 165.76 vs 172.02, diff -6.26 [-10.51, -1.99]  winners 0.661 vs 0.640
+confirm                                              2019-2024 n=1599 error 167.98 vs 168.94, diff -0.96 [-4.07, +2.08]  winners 0.662 vs 0.661
+                                                     Brier 0.2171 vs 0.2180, diff x1000 -0.83 [-3.58, +1.92]  log loss 0.6234 vs 0.6265, diff x1000 -3.01 [-9.34, +3.21]
+pooled                                               2016-2024 n=2367 error 167.26 vs 169.94, diff -2.68 [-5.17, -0.20]  winners 0.662 vs 0.654
+sanity only                                          2025-2026 n= 496 error 154.36 vs 155.80, diff -1.44 [-5.40, +2.31]  winners 0.631 vs 0.643
+                                                     Brier 0.2174 vs 0.2180, diff x1000 -0.65 [-5.15, +3.69]  log loss 0.6239 vs 0.6253, diff x1000 -1.39 [-11.19, +8.06]
+average of old and LEAN, vs LEAN                     2016-2018 n= 768 error 167.45 vs 165.76, diff +1.69 [-0.41, +3.74]  winners 0.654 vs 0.661
+
+Win chances: spread fitted to wins against the spread of the margin misses
+SAM                                                  2008-2018 n=2816 error 184.48 vs 184.48, diff +0.00 [+0.00, +0.00]  winners 0.654 vs 0.654
+                                                     Brier 0.2136 vs 0.2138, diff x1000 -0.15 [-0.57, +0.27]  log loss 0.6152 vs 0.6157, diff x1000 -0.47 [-1.64, +0.72]
+SAM                                                  2019-2024 n=1599 error 167.98 vs 167.98, diff +0.00 [+0.00, +0.00]  winners 0.662 vs 0.662
+                                                     Brier 0.2172 vs 0.2171, diff x1000 +0.05 [-0.42, +0.52]  log loss 0.6237 vs 0.6234, diff x1000 +0.25 [-1.08, +1.63]
+SAM                                                  2008-2024 n=4415 error 178.50 vs 178.50, diff +0.00 [+0.00, +0.00]  winners 0.657 vs 0.657
+                                                     Brier 0.2149 vs 0.2150, diff x1000 -0.08 [-0.37, +0.23]  log loss 0.6183 vs 0.6185, diff x1000 -0.20 [-1.02, +0.68]
+closing line                                         2008-2018 n=2816 error 181.33 vs 181.33, diff +0.00 [+0.00, +0.00]  winners 0.670 vs 0.670
+                                                     Brier 0.2094 vs 0.2103, diff x1000 -0.82 [-1.63, +0.01]  log loss 0.6058 vs 0.6083, diff x1000 -2.42 [-4.56, -0.16]
+closing line                                         2019-2024 n=1599 error 163.73 vs 163.73, diff +0.00 [+0.00, +0.00]  winners 0.666 vs 0.666
+                                                     Brier 0.2102 vs 0.2108, diff x1000 -0.61 [-1.70, +0.51]  log loss 0.6078 vs 0.6094, diff x1000 -1.66 [-4.62, +1.48]
+closing line                                         2008-2024 n=4415 error 174.96 vs 174.96, diff +0.00 [+0.00, +0.00]  winners 0.668 vs 0.668
+                                                     Brier 0.2097 vs 0.2105, diff x1000 -0.75 [-1.38, -0.10]  log loss 0.6065 vs 0.6087, diff x1000 -2.14 [-3.83, -0.38]
+SAM + market                                         2010-2018 n=2304 error 177.19 vs 177.19, diff +0.00 [+0.00, +0.00]  winners 0.664 vs 0.664
+                                                     Brier 0.2106 vs 0.2118, diff x1000 -1.13 [-2.26, -0.01]  log loss 0.6085 vs 0.6117, diff x1000 -3.26 [-6.30, -0.21]
+SAM + market                                         2019-2024 n=1599 error 163.28 vs 163.28, diff +0.00 [+0.00, +0.00]  winners 0.669 vs 0.669
+                                                     Brier 0.2104 vs 0.2111, diff x1000 -0.65 [-1.82, +0.57]  log loss 0.6085 vs 0.6101, diff x1000 -1.66 [-4.96, +1.81]
+SAM + market                                         2010-2024 n=3903 error 171.49 vs 171.49, diff +0.00 [+0.00, +0.00]  winners 0.666 vs 0.666
+                                                     Brier 0.2105 vs 0.2115, diff x1000 -0.94 [-1.77, -0.12]  log loss 0.6085 vs 0.6111, diff x1000 -2.60 [-4.85, -0.31]
+
+SAM + market
+new blend vs closing line                            2010-2018 n=2304 error 177.19 vs 177.62, diff -0.43 [-1.00, +0.15]  winners 0.664 vs 0.665
+                                                     Brier 0.2106 vs 0.2111, diff x1000 -0.45 [-1.05, +0.17]  log loss 0.6085 vs 0.6096, diff x1000 -1.16 [-2.57, +0.28]
+new blend vs closing line                            2019-2024 n=1599 error 163.28 vs 163.73, diff -0.45 [-1.29, +0.36]  winners 0.669 vs 0.666
+                                                     Brier 0.2104 vs 0.2102, diff x1000 +0.23 [-0.56, +0.99]  log loss 0.6085 vs 0.6078, diff x1000 +0.68 [-1.08, +2.40]
+new blend vs closing line                            2010-2024 n=3903 error 171.49 vs 171.93, diff -0.44 [-0.93, +0.04]  winners 0.666 vs 0.666
+                                                     Brier 0.2105 vs 0.2107, diff x1000 -0.17 [-0.67, +0.31]  log loss 0.6085 vs 0.6089, diff x1000 -0.41 [-1.54, +0.69]
+new blend vs closing line                            2025-2026 n= 496 error 147.09 vs 146.67, diff +0.42 [-1.20, +2.10]  winners 0.665 vs 0.661
+                                                     Brier 0.2123 vs 0.2121, diff x1000 +0.16 [-1.92, +2.28]  log loss 0.6111 vs 0.6103, diff x1000 +0.87 [-3.87, +5.82]
+new blend vs old blend                               2019-2024 n=1599 error 163.28 vs 163.67, diff -0.39 [-1.15, +0.35]  winners 0.669 vs 0.666
+                                                     Brier 0.2104 vs 0.2107, diff x1000 -0.26 [-1.46, +0.95]  log loss 0.6085 vs 0.6091, diff x1000 -0.66 [-3.87, +2.63]
+
+SAM (LEAN), 2008-2018: 50-55%: said 0.525 won 0.519 (n=576)  55-60%: said 0.575 won 0.582 (n=519)  60-65%: said 0.625 won 0.608 (n=505)  65-70%: said 0.674 won 0.698 (n=404)  70-75%: said 0.724 won 0.765 (n=328)  75-80%: said 0.772 won 0.801 (n=226)  80-100%: said 0.842 won 0.860 (n=250)
+SAM (LEAN), 2019-2024: 50-55%: said 0.525 won 0.551 (n=341)  55-60%: said 0.575 won 0.617 (n=303)  60-65%: said 0.625 won 0.654 (n=257)  65-70%: said 0.675 won 0.706 (n=221)  70-75%: said 0.725 won 0.688 (n=186)  75-80%: said 0.775 won 0.733 (n=146)  80-100%: said 0.847 won 0.871 (n=140)
+Old model, 2019-2024: 50-55%: said 0.525 won 0.546 (n=355)  55-60%: said 0.574 won 0.601 (n=311)  60-65%: said 0.625 won 0.673 (n=281)  65-70%: said 0.673 won 0.710 (n=262)  70-75%: said 0.725 won 0.742 (n=178)  75-80%: said 0.772 won 0.793 (n=111)  80-100%: said 0.839 won 0.812 (n=96)
+SAM + market, 2019-2024: 50-55%: said 0.529 won 0.493 (n=148)  55-60%: said 0.579 won 0.600 (n=335)  60-65%: said 0.623 won 0.591 (n=323)  65-70%: said 0.675 won 0.719 (n=210)  70-75%: said 0.726 won 0.700 (n=233)  75-80%: said 0.772 won 0.803 (n=122)  80-100%: said 0.859 won 0.848 (n=223)

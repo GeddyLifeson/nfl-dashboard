@@ -9,7 +9,7 @@ the live predictions (build.py), so both measure absences the same way.
   groups: for OL, WR, TE, RB, EDGE, DL, LB, CB, S: the sum over missing players of
           snap share x share of the team's games he played x chance he sits
           (Out 1, Doubtful .85, Questionable .25, regular who missed the last game and is not
-          on the report .9). Only games before this one are used.
+          on the report .9, or .1 when he practised in full and carries no game status). Only games before this one are used.
 """
 import csv, gzip, re
 from collections import defaultdict
@@ -21,6 +21,7 @@ GROUP = {'T': 'OL', 'OT': 'OL', 'G': 'OL', 'OG': 'OL', 'C': 'OL', 'OL': 'OL', 'W
 GROUPS = ['OL', 'WR', 'TE', 'RB', 'EDGE', 'DL', 'LB', 'CB', 'S']
 P_STATUS = {'Out': 1.0, 'Doubtful': 0.85, 'Questionable': 0.25}
 P_MISSED_LAST = 0.9
+P_CLEARED = 0.1                                         # missed the last game, full practice, no game status: 10% sat in 2013-18, 8.5% in 2019-26
 PRIOR_EPA, PRIOR_DB, DB_PER_GAME = -0.10, 150, 35.0
 FIX = {'LAR': 'LA', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LA', 'WSH': 'WAS', 'JAC': 'JAX'}
 
@@ -38,30 +39,44 @@ def short(n):
 class Season:
     """Everything needed to build lineup features for one season's games."""
 
-    def __init__(self, season):
+    def __init__(self, season, passing=True):
         self.season = season
         self.passing = defaultdict(lambda: [0, 0.0])        # (week, team, passer) -> dropbacks, epa
         self.prev_qb = defaultdict(lambda: [0, 0.0])         # passer -> last season's dropbacks, epa
         self.prev_passing_by_team = defaultdict(lambda: [0, 0.0])
-        self._load_passing(season, self.passing)
-        if season - 1 >= 2011:                              # play-by-play goes back further, snap counts start 2012
+        if passing:                                         # not needed for missing(), and slow
+            self._load_passing(season, self.passing)
+        if passing and season - 1 >= 2011:                  # play-by-play goes back further, snap counts start 2012
             self._load_passing(season - 1, self.prev_passing_by_team)
             for (_, _, qb), (n, e) in self.prev_passing_by_team.items():
                 self.prev_qb[qb][0] += n; self.prev_qb[qb][1] += e
         self.snaps = defaultdict(dict)                      # (team, week) -> {player key: (pos, share, name)}
         self.pfr = {}                                       # (team, player key) -> Pro Football Reference id
+        rows, ids = [], defaultdict(set)
         for r in csv.DictReader(open(nflv.get('snaps', season), encoding='utf-8')):
-            if r['game_type'] != 'REG':
-                continue
             pct = max(float(r['offense_pct'] or 0), float(r['defense_pct'] or 0))
-            if pct > 0:
+            if r['game_type'] == 'REG' and pct > 0:
                 team = FIX.get(r['team'], r['team'])
-                self.snaps[(team, int(r['week']))][short(r['player'])] = (r['position'], pct, r['player'])
-                self.pfr[(team, short(r['player']))] = r['pfr_player_id']
+                rows.append((team, pct, r)); ids[(team, short(r['player']))].add(r['pfr_player_id'])
+        self.shared = {k for k, v in ids.items() if len(v) > 1}   # teammates with the same last name and initial
+        for team, pct, r in rows:
+            key = self.key(team, r['player'])
+            self.snaps[(team, int(r['week']))][key] = (r['position'], pct, r['player'])
+            self.pfr[(team, key)] = r['pfr_player_id']
         self.status = defaultdict(dict)                     # (team, week) -> {player key: status}
+        self.cleared = defaultdict(dict)                    # (team, week) -> {player key: True} for a full practice and no status
         for r in csv.DictReader(open(nflv.get('injuries', season), encoding='utf-8')):
-            if r['game_type'] == 'REG' and r['report_status'] in P_STATUS:
-                self.status[(FIX.get(r['team'], r['team']), int(r['week']))][short(r['full_name'])] = r['report_status']
+            if r['game_type'] == 'REG':
+                team = FIX.get(r['team'], r['team'])
+                at, key = (team, int(r['week'])), self.key(team, r['full_name'])
+                if r['report_status'] in P_STATUS:
+                    self.status[at][key] = r['report_status']
+                elif r['practice_status'].startswith('Full'):
+                    self.cleared[at][key] = True
+
+    def key(self, team, name):
+        """Last name and first initial, because sources spell first names differently; the full name when teammates share that."""
+        return norm(name) if (team, short(name)) in self.shared else short(name)
 
     @staticmethod
     def _load_passing(season, into):
@@ -98,6 +113,12 @@ class Season:
             return 0.0
         return (self._est(starter, week) - self._est(main, week)) * DB_PER_GAME
 
+    @staticmethod
+    def _by_short(d):
+        """Teammates with the same last name and initial merged, as when the weights were fitted: telling them apart
+        raised the picks error on 2019-24 (research/audit_2026-12.md), so missing() waits for a refit."""
+        return {k if isinstance(k, tuple) else short(k): v for k, v in d.items()}
+
     def missing(self, team, week):
         """{group: sum of snap share x share of games played x chance he sits} for this game."""
         weeks = sorted(w for (t, w) in self.snaps if t == team and w < week)
@@ -106,10 +127,11 @@ class Season:
             return out
         role = defaultdict(list)
         for w in weeks:
-            for key, (pos, pct, _) in self.snaps[(team, w)].items():
+            for key, (pos, pct, _) in self._by_short(self.snaps[(team, w)]).items():
                 role[key].append((pos, pct))
-        last = self.snaps[(team, weeks[-1])]
-        report = self.status.get((team, week), {})
+        last = self._by_short(self.snaps[(team, weeks[-1])])
+        report = self._by_short(self.status.get((team, week), {}))
+        cleared = self._by_short(self.cleared.get((team, week), {}))
         for key, games in role.items():
             pos = games[-1][0]
             g = GROUP.get(pos)
@@ -120,7 +142,7 @@ class Season:
             if st:
                 p = P_STATUS[st]
             elif key not in last and share >= 0.5 and len(games) >= 2:
-                p = P_MISSED_LAST
+                p = P_CLEARED if key in cleared else P_MISSED_LAST
             else:
                 continue
             out[g] += share * len(games) / len(weeks) * p
@@ -137,7 +159,7 @@ class Season:
             for key, (pos, pct, name) in self.snaps[(team, w)].items():
                 role[key].append((pos, pct)); names[key] = name
         last = self.snaps[(team, weeks[-1])]
-        report = self.status.get((team, week), {})
+        report, cleared = self.status.get((team, week), {}), self.cleared.get((team, week), {})
         rows = []
         for key, games in role.items():
             pos = games[-1][0]
@@ -145,7 +167,7 @@ class Season:
                 continue
             share = sum(p for _, p in games) / len(games)
             st = report.get(key)
-            p = P_STATUS.get(st, 0.0) if st else (P_MISSED_LAST if key not in last and share >= 0.5 and len(games) >= 2 else 0.0)
+            p = P_STATUS.get(st, 0.0) if st else (P_MISSED_LAST if key not in last and key not in cleared and share >= 0.5 and len(games) >= 2 else 0.0)
             if p:
                 rows.append((names[key], pos, st or 'missed last game', round(share * len(games) / len(weeks) * p, 2)))
         return sorted(rows, key=lambda r: -r[3])

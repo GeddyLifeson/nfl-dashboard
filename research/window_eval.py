@@ -1,10 +1,9 @@
 """Last season as a sliding window vs the old fixed prior, for SAM's team ratings (teamrate.py).
 
-  python research/window_eval.py     # prints the comparison, writes research/window_results.txt and
-                                     # (with --write) refits rating_params.json with the window
+  python research/window_eval.py     # prints the comparison, writes research/window_results.txt
 
 Old: each team starts the season at `carry` x its final rating from last season, worth `k` games, and this season's
-games fade 3% a week. Window (Marlon, 2026-12-07): before week w, last season's weeks w..18 plus this season's games,
+games fade 3% a week. Window (owner's rule, 2026-12-07): before week w, last season's weeks w..18 plus this season's games,
 all counted in full, so one week of last season drops out per week played; after week 18 only this season counts.
 Same ridge fit, same games, same yardsticks as research/ratings_eval.py.
 """
@@ -27,13 +26,15 @@ VARIANTS = [(k, ww, dec) for k in (6, 9) for ww in (1.0, 0.5) for dec in (1.0, 0
 def build(k, carry, decay, window, gl, qb, ww=1.0):
     R = teamrate.Ratings(SEASONS, k, carry, decay, window=window, window_weight=ww)
     memo, out = {}, []
+    gone = {(s, *k): v for s in {g['season'] for g in gl} for k, v in teamrate.absences(s).items()}
     for g in gl:
         key = (g['season'], g['week'])
         if key not in memo:
             memo[key] = {t: teamrate.derive(f) for t, f in R.features(*key).items()}
         fh, fa = memo[key][g['home']], memo[key][g['away']]
-        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n != 'qb'}
+        f = {n: fh[n] - fa[n] for n in teamrate.FEATURES if n not in ('qb', 'out')}
         qh, qa = qb.get(g['id'], (0.0, 0.0))
+        f['out'] = gone.get((g['season'], g['week'], g['home']), 0.0) - gone.get((g['season'], g['week'], g['away']), 0.0)
         f['qb'], f['home'] = qh - qa, 0.0 if g['neutral'] else 1.0
         out.append(dict(id=g['id'], season=g['season'], week=g['week'], margin=g['margin'], spread=g['spread'], f=f))
     return out
@@ -79,13 +80,6 @@ def main():
         ix = [i for i, r in enumerate(w['rr']) if lo <= r['week'] <= hi]
         y = np.array([w['rr'][i]['margin'] for i in ix])
         say(f'  2000-24 weeks {lo:2d}-{hi:2d}: {len(ix):4d} games, error window {np.mean((w["P_cv"][ix] - y) ** 2):.2f} vs old {np.mean((old["P_cv"][ix] - y) ** 2):.2f}')
-    if '--write' in sys.argv:
-        out = dict(live, made=str(__import__('datetime').date.today()), k=k, carry=0.0, decay=dec, window=True, window_weight=ww, ridge=w['lam'], coef=w['coef'],
-                   hfa=w['coef']['home'], sigma=round(w['sigma'], 2),
-                   test={'SAM rating, last-season window': dict(cv=L.score(w['P_cv'], w['rr'], w['sigma']), test=L.score(w['P_te'], w['test'], w['sigma'])),
-                         'SAM rating, old fixed prior': dict(cv=L.score(old['P_cv'], old['rr'], old['sigma']), test=L.score(old['P_te'], old['test'], old['sigma']))})
-        json.dump(out, open(teamrate.PARAMS, 'w'), indent=1)
-        say('wrote', teamrate.PARAMS)
     open(os.path.join(HERE, 'window_results.txt'), 'w').write('\n'.join(lines) + '\n')
 
 

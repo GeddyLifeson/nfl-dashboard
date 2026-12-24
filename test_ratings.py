@@ -2,7 +2,7 @@
 import json, os, re
 import numpy as np
 import pandas as pd
-import playerrate as pr, teamrate, traits
+import players, playerrate as pr, teamrate, traits
 from teams import ABBRS, IDX
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,6 +55,84 @@ def test_team_points_add_up():
     assert teamrate.ovr(0) == 78 and teamrate.ovr(50) == 99 and teamrate.ovr(-50) == 60
 
 
+def test_every_part_points_the_right_way():
+    """Being better at anything, on either side of the ball, must never lower the rating or its own part."""
+    sp = teamrate.load(); zero = {p + c: 0.0 for c in teamrate.CATS for p in ('o_', 'd_')}
+    base = teamrate.team_points({t: dict(zero) for t in ABBRS}, sp)['KC']['rating']
+    for k, part in (('o_pass', 'Offense'), ('d_pass', 'Defense'), ('o_rush', 'Offense'), ('d_rush', 'Defense'), ('o_int', 'Offense'), ('d_int', 'Defense'), ('o_ptc', 'Offense'), ('d_ptc', 'Defense'),
+                    ('o_punt', 'Special teams'), ('d_punt', 'Special teams'), ('d_ko', 'Special teams'), ('d_pen_o', 'Penalties'), ('o_pen_d', 'Penalties')):
+        v = teamrate.team_points({t: dict(zero, **({k: 5.0} if t == 'KC' else {})) for t in ABBRS}, sp)['KC']
+        assert v['rating'] > base and v['parts'][part] > 0, k
+    assert all(sp['coef']['o_' + c] == sp['coef']['d_' + c] for c in teamrate.SHARED)
+
+
+def test_rank_ranges():
+    """A team far ahead is always first; two teams a hair apart share a range; no error measured, no ranges."""
+    power = [dict(rating=r, rating_sd=1.0) for r in (20.0, 3.0, 2.9, -20.0)]
+    teamrate.rank_ranges(power)
+    assert (power[0]['rank_lo'], power[0]['rank_hi']) == (1, 1) and (power[3]['rank_lo'], power[3]['rank_hi']) == (4, 4)
+    assert (power[1]['rank_lo'], power[1]['rank_hi']) == (2, 3) == (power[2]['rank_lo'], power[2]['rank_hi'])
+    bare = [dict(rating=1.0, rating_sd=None)]
+    teamrate.rank_ranges(bare)
+    assert 'rank_lo' not in bare[0] and set(teamrate.load()['sd_by_week']) == {str(w) for w in range(1, 19)}
+
+
+def test_missing_regulars_lower_the_rating():
+    sp = teamrate.load()
+    feats = {t: {p + c: 0.0 for c in teamrate.CATS for p in ('o_', 'd_')} for t in ABBRS}
+    healthy, hurt = (teamrate.team_points(feats, sp, {}, out)['KC'] for out in ({}, {'KC': -32.0 / 31}))
+    assert sp['coef']['out'] > 0 and abs(healthy['rating'] - hurt['rating'] - sp['coef']['out']) < 1e-9
+    assert teamrate.absences(2012) == {}, 'no snap counts before 2013'
+
+    class Fake(teamrate.Season):
+        def __init__(self, season, passing=True):
+            assert not passing
+            star, back = ('T', 1.0, 'Star Tackle'), ('G', 1.0, 'Other Guard')
+            self.snaps = {('KC', w): {'star': star, 'other': back} for w in (1, 2, 3)}
+            self.snaps[('KC', 4)] = {'other': back}
+            self.status = {('KC', 4): {'star': 'Out'}, ('KC', 5): {}}
+            self.cleared = {('KC', 6): {'star': True}}
+    real, teamrate.Season = teamrate.Season, Fake
+    try:
+        gone = teamrate.absences.__wrapped__(2026, (4, 5, 6, 19))
+    finally:
+        teamrate.Season = real
+    assert gone[(4, 'KC')] == -1.0 and gone[(4, 'BUF')] == 0.0
+    assert -0.7 < gone[(5, 'KC')] < -0.6, 'three of four games played, and a regular who missed the last game'
+    assert -0.08 < gone[(6, 'KC')] < -0.07, 'the same regular after a full practice with no game status is expected to play'
+    assert not any(w == 19 for w, _ in gone), 'nobody is missing once the season is over'
+
+
+def test_partly_played_week():
+    """After the Thursday game, teams yet to play are scored for this week and its report, the others for their next game."""
+    def sched(*games):
+        return pd.DataFrame([dict(season=2026, week=w, home_team=h, away_team=a, home_score=s) for w, h, a, s in games])
+    thursday = sched((8, 'KC', 'BUF', 20.0), (8, 'LAR', 'SF', None), (9, 'LAR', 'KC', None), (9, 'NYJ', 'SF', None), (10, 'BUF', 'NYJ', None))
+    now, prev = teamrate.game_weeks(thursday, 2026, 8, unplayed=True), teamrate.game_weeks(thursday, 2026, 8)
+    assert now == {'KC': 9, 'BUF': 10, 'LA': 8, 'SF': 8, 'NYJ': 9} and prev == {'KC': 8, 'BUF': 8, 'LA': 8, 'SF': 8, 'NYJ': 9}
+    real, asked = teamrate.absences, []
+    teamrate.absences = lambda season, weeks: asked.append(weeks) or {(w, t): -float(w) for w in weeks if w <= 18 for t in ABBRS}
+    try:
+        now, prev = teamrate.live_absences(thursday, 2026, 8)
+        assert (now['SF'], now['KC'], now['BUF']) == (-8.0, -9.0, -10.0) and (prev['SF'], prev['KC']) == (-8.0, -8.0)
+        last = sched((18, 'KC', 'BUF', 20.0), (18, 'LAR', 'SF', None))
+        now, _ = teamrate.live_absences(last, 2026, 18)
+        assert (now['SF'], now['KC']) == (-18.0, 0.0), 'week 18 still counts for teams yet to play'
+        now, _ = teamrate.live_absences(last.assign(home_score=20.0), 2026, 18)
+        assert set(now.values()) == {0.0}, 'nobody is missing once the season is over'
+    finally:
+        teamrate.absences = real
+    assert asked == [(8, 9, 10), (18,), (18,)]
+
+
+def test_unknown_starter_is_a_backup():
+    """A starter with no history gets the backup level, not the average of the quarterback he replaces."""
+    path = os.path.join(HERE, 'data', 'games.csv')
+    first = int(pd.read_csv(path).season.max()) - 1
+    _, now = teamrate.qb_values(path, first=first, qb_override={'KC': 'nobody', 'SF': 'no one'})
+    assert abs(now['KC'] - now['SF']) < 1e-12 and now['KC'] < 0
+
+
 def test_shrinkage_and_scales():
     t = pd.DataFrame(dict(n=[10.0, 100.0], d=[10.0, 1000.0]))
     r, mu = pr.rate(t, 'n', 'd', 100.0, 0.2)
@@ -67,6 +145,48 @@ def test_shrinkage_and_scales():
         assert pp['value_sd'] > 0 and all(v > 0 for v in pp['m'].values()), pos
     assert P['pos']['QB']['m']['int'] > P['pos']['QB']['m']['sack'], 'interception rate takes longer to trust than sack rate'
     assert P['pos']['QB']['repl'] < P['pos']['QB']['eff_mean'], 'bench QBs are worse than the average starter'
+
+
+def test_likely_ranks():
+    best, worst = pr.likely_ranks([3.0, 1.0, 0.95], [16, 16, 16], dict(unc=[0.04, 8]))
+    assert list(best) == [1, 2, 2] and list(worst) == [1, 3, 3], 'a clear leader is certain, a near-tie is not'
+    few, many = (pr.likely_ranks(np.linspace(2, 0, 20), [g] * 20, dict(unc=[1.0, 8])) for g in (2, 200))
+    assert (few[1] - few[0]).sum() > (many[1] - many[0]).sum(), 'more games, narrower ranges'
+    value = np.linspace(2, 0, 30)
+    best, worst = pr.likely_ranks(value, [8] * 30, dict(unc=[4.0, 8]))
+    assert all(best[i] <= i + 1 <= worst[i] for i in range(30)), 'the range holds the shown rank'
+
+
+def test_no_wrong_way_defender_weights():
+    P = pr.load()
+    for pos in ('EDGE', 'DL', 'LB', 'CB', 'S'):
+        assert min(P['pos'][pos]['line'][1:]) >= 0, (pos, 'a play or a snap never lowers a defender', P['pos'][pos]['line'])
+
+
+def test_defender_value_uses_snap_share():
+    P = pr.load()
+    for pos in ('EDGE', 'DL', 'LB', 'CB', 'S'):
+        events = pr.SPEC[pos]['events']
+        q = pd.DataFrame({pr.EV_COL[e]: [2.0, 2.0] for e in events} | {'games': [6.0, 6.0]}, index=['starter', 'backup'])
+        x = pd.DataFrame({'r_' + e: [0.0, 0.0] for e in events} | {'snap': [0.9, 0.3], 'snap_prior': [0.9, 0.3]}, index=q.index)
+        v = pr.defense_value_from(q, pos, P['pos'][pos], x)
+        assert v[0] > v[1], (pos, 'the same plays from a player who is on the field more are worth more going forward')
+
+
+def test_projections_are_fitted_and_sane():
+    line = players.fit_line(np.array([[1.0], [2.0], [3.0], [4.0]]), [2.0, 4.0, 6.0, 8.0], ridge=1e-9)
+    assert abs(players.predict(line, [5.0]) - 10) < 1e-6 and players.predict(line, [-9.0]) == 0.0
+    coef = json.load(open(os.path.join(HERE, 'projection_params.json')))['coef']
+    assert set(coef) == {f'{p} {k}' for p in players.PROJ for k in players.PROJ[p]}
+    game = lambda w, team, k: dict(id='a', name='A Back', pos='RB', week=w, team=team, opp='BUF', snap=0.6,
+                                   **{s: float(k) if s in ('carries', 'targets') else 10.0 * k for s in players.STATS})
+    C = dict(players={'a': [game(1, 'KC', 1), game(2, 'KC', 1), game(3, 'KC', 50)]},
+             teams={('KC', w): dict.fromkeys(players.STATS, 100.0) for w in (1, 2, 3)}, prev={}, rows=[], opp={},
+             means={('RB', k): 1.0 for k in players.PROJ['RB']}, eff={('RB', k): 1.0 for k in players.PROJ['RB']})
+    before = players.features(C, 'a', 'RB', 'KC', 'BUF', 3)
+    C['players']['a'][2] = game(3, 'KC', 1)
+    assert players.features(C, 'a', 'RB', 'KC', 'BUF', 3) == before, 'the game being projected must not be an input'
+    assert players.features(C, 'a', 'RB', 'KC', 'BUF', 2) is None, 'two earlier games are needed'
 
 
 def test_tags():
@@ -103,7 +223,7 @@ def test_alltime_file():
 
 
 def test_last_season_window():
-    """Marlon's rule: one week of last season drops out per week played; before week 1 all of it, after week 18 none."""
+    """The owner's rule: one week of last season drops out per week played; before week 1 all of it, after week 18 none."""
     prev = pd.DataFrame(dict(week=list(range(1, 19)), team='KC', opp='BUF'))
     assert len(teamrate.last_season_window(prev, 1)) == 18
     assert list(teamrate.last_season_window(prev, 2).week) == list(range(2, 19))

@@ -14,12 +14,13 @@ http://127.0.0.1:8030 with a Refresh button. Data older than 6 hours refreshes w
 
 - **Rankings:** power rating (points better than an average team), plus offense and defense ranks by
   opponent-adjusted EPA per play. Strength of wins is how many more games a team has won than an average
-  team would have against the same opponents in the same stadiums. Sort by any column.
-- **Teams:** 27 offense, defense and turnover stats from play-by-play, each with its league rank, and the next game.
+  team would have against the same opponents in the same stadiums. Teams that are not clearly apart share a tier. Expected
+  wins and playoff, division and No. 1 seed chances come from playing out the rest of the season 10,000 times. Sort by any column.
+- **Teams:** 27 offense, defense and turnover stats from play-by-play, each with its league rank, the power rank by week, and the next game.
 - **Games:** next week's picks with win chance, the market line, and who is missing; last week's picks graded.
 - **Player rankings:** QB, RB, WR, TE, EDGE, DL, LB, CB, S and K, rated 0-100 within each position.
 - **Player projections:** next-game passing, rushing and receiving stats for QBs, RBs, WRs and TEs.
-- **Model accuracy:** every backtest below, so each number can be checked.
+- **Model accuracy:** this season's saved picks against the results, then every backtest below, so each number can be checked.
 
 ## Scripts
 
@@ -27,14 +28,17 @@ http://127.0.0.1:8030 with a Refresh button. Data older than 6 hours refreshes w
 python pipeline.py          # everything below, then site/data.json for the app
 python fetch.py             # scores, schedule and betting lines -> data/games.csv
 python build.py             # ratings, picks with lineup correction -> league_data.json, history/
+python simulate.py          # playoff chances from the current ratings
 python units.py             # offense, defense, QB EPA rankings -> units.json
 python teamstats.py         # team stats with ranks from play-by-play
 python backtest.py          # re-tune the game model (params.json)
 python lineup_backtest.py   # re-fit the QB and injury correction (lineup_weights.json)
-python players.py           # re-tune player projections (projection_params.json)
+python players.py           # refit player projections (projection_params.json)
 python test_model.py        # model checks
 python test_ratings.py      # team rating, player rating, tag and all-time checks
 python test_rosters.py      # current-team checks
+python test_audit.py        # bugs found by the December 2026 audit; research/audit_check.py recomputes the page
+python test_simulate.py     # season simulator, tie-breaks, tiers and scorecard checks
 python rosters.py           # list players who left the team they last played for
 python teamrate.py fit      # refit the team rating (rating_params.json); playerrate.py fit, research/traits_eval.py, alltime.py likewise
 python gen_md.py head       # markdown overview; python tiktok.py makes the 1080x1920 image
@@ -52,22 +56,28 @@ notes say where he went. If the roster file can't be read or is behind, the page
 The power rating (`teamrate.py`) is points per game better than an average team on a neutral field, built only
 from what happens on the field: no sportsbook number is used anywhere in it. Every play since 1999 is sorted
 into buckets (dropbacks, runs, interceptions, penalties, kicks, punts, returns) plus the scores; each bucket is
-adjusted for opponents, weighted toward recent games and started from half of last season; and each bucket's
+adjusted for opponents and weighted toward recent games, with last season fading out week by week; and each bucket's
 weight is how well it predicted future margins in past seasons. The current starting quarterback's value is
-added. Offense, Defense, Special teams, Penalties and Quarterback add up to the rating. How it was tested, and
-the results against the previous rating, are in `research/RATINGS.md`.
+added, and points come off for regulars at other positions who are out for the team's next game (injury report)
+or missed its last one (snap counts), which includes players who were traded or released.
+Offense, Defense, Special teams, Penalties, Quarterback and Injuries add up to the rating. How it was tested, and
+the results against the previous rating, are in `research/RATINGS.md`, `research/structure_2026-12.md` and
+`research/personnel_2026-12.md`. Each rating's usual error (`rating_sd`) and likely rank range (`rank_lo` to `rank_hi`)
+are measured in `research/structure_2026-12.md`. Final numbers with every change together:
+`research/combined_2026-12.md`.
 
 Player ratings (`playerrate.py`), play-style tags (`traits.py`) and the All-time tab (`alltime.py`,
 `site/alltime.json`) come from the same work and are described there too. `python test_ratings.py` checks them.
 
-The game picks below are a separate model (`multifactor.py`) and were not changed.
+The game picks (`multifactor.py`) start from this rating and add home field, a quarterback swap and missing starters. The tests
+against the earlier 34-input picks model are in `research/picks_2026-12.md`; `python multifactor.py fit` refits them.
 
-Predictions also adjust for the current lineup (`build.py` -> `lineup_adjustments`, features in `lineup.py`):
+The older "scores model" picks shown beside SAM's adjust for the current lineup (`build.py` -> `lineup_adjustments`, features in `lineup.py`):
 the starting quarterback from today's nflverse depth chart (`qb_adjust.py`) and missing players from the injury
 report, with weights fitted and tested as described under "Lineup correction" below. `results_margin` in
 league_data.json keeps the pure results prediction.
 
-Movement arrows compare this week's ranking with the ranking the same model gave through last week. Each build saves the rankings and picks to `history/`, and later builds grade those picks once the games are played.
+Movement arrows compare this week's ranking with the ranking the same model gave through last week. Each build saves the rankings and picks to `history/`; a pick is frozen at kickoff, and later builds grade the last one shown before it.
 
 The stat tables in `stats/` (FootballDB, collected by hand) are shown for context only. Earlier walk-forward tests found box score stats added nothing beyond game results. A stat is marked when its source table is missing a game the team has played.
 
@@ -92,9 +102,11 @@ scaled by the fitted weight. Missing corners, edge rushers, linebackers, receive
 count; tight ends, interior linemen and safeties showed no measurable effect. Absences come from the
 official injury report and from regulars who missed the previous game.
 
-Player projections (`players.py`) blend recent games, last season and the opponent's allowance to the
-position, with per-stat settings tuned on 2023-2024. On 2025 they beat a plain season average on 11 of
-14 stats, by small margins: single-game player stats are noisy.
+Player projections (`players.py`) are a fitted mix, one per stat, of the player's recent and season averages, last
+season, his share of the team's targets, carries or passes times team volume and steadied efficiency, his snap share
+and the opponent's allowance to the position. No sportsbook number is used. Fitted on 2014-2024, one season at a time
+on earlier seasons only, squared error is 4.0% below the previous formula on 2021-2024 (95% interval 3.4% to 4.5%).
+Numbers for every stat: `research/players_proj_results.txt` and `research/players_2026-12.md`.
 
 ## Against the sportsbooks
 
@@ -110,6 +122,7 @@ Public data that arrives before kickoff is already in the closing line. The real
 - `fetch.py`, `data/games.csv`: nflverse schedule from 2021 on. `data/ledger.jsonl` logs each download and stat table with its hash.
 - `model.py`: the rating engine. `backtest.py` tunes and tests it, and `params.json` holds the frozen settings and test results.
 - `build.py`, `stats.py`: weekly output. `gen_md.py` and `tiktok.py` turn it into the document and the image.
+- `simulate.py`: rest-of-season simulator with the NFL tie-break order. Tested in `research/page_2026-12.md`.
 - `edge.py`: betting rules graded by profit against the sportsbooks.
 - `design/Main.dc.html`: hand-made design export for the Oct 18 graphic. It has its content baked in and is not updated by the scripts.
 

@@ -28,7 +28,7 @@ jobs:
       TZ: America/Chicago          # times shown on the page
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,6 +45,7 @@ jobs:
         run: python pipeline.py
       - name: Refresh parlay-builder odds (on its own budget; skipped without the ODDS_API_KEY secret)
         run: python odds.py
+        continue-on-error: true      # a sportsbook outage must not hold back the rankings
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       - name: Save picks history and scores
@@ -53,10 +54,17 @@ jobs:
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add history data league_data.json units.json site/data.json site/odds.json
           git diff --cached --quiet || git commit -m "Data update $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git push
+          git push || (git pull --rebase && git push)   # someone may have pushed while this ran
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub sometimes cannot find the artifact uploaded a second earlier; the same artifact deploys fine later.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5

@@ -20,7 +20,8 @@ header .spacer { flex: 1; }
 nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
 button { font: 600 13px var(--body); color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
 button:hover { background: #26303b; }
-button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.on, button.on:hover { background: var(--accent); border-color: var(--accent); color: #14100c; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 button:disabled { cursor: wait; color: var(--muted); }
 main { padding: 16px 24px 48px; max-width: 1400px; }
 h2 { font: 600 18px var(--head); margin: 24px 0 8px; }
@@ -31,7 +32,14 @@ select, input { font: 14px var(--body); color: var(--text); background: var(--ra
 .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
 table { border-collapse: collapse; width: 100%; background: var(--surface); }
 th, td { padding: 6px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
-th { position: sticky; top: 0; background: var(--raised); color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; cursor: pointer; user-select: none; }
+th { position: sticky; top: 0; background: var(--raised); color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+th button { all: unset; cursor: pointer; user-select: none; } th button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+tr.tier td, tr.tier:hover td { padding: 5px 10px; background: var(--raised); color: var(--muted); font-size: 12px; font-weight: 600; }
+tr.tier span { position: sticky; left: 10px; }
+.trend { display: block; width: 100%; max-width: 720px; height: auto; font: 12px var(--body); }
+.trend .g { stroke: var(--line); } .trend text { fill: var(--muted); } .trend .v { fill: var(--text); font-weight: 600; }
+.trend path { fill: none; stroke: var(--accent); stroke-width: 2; } .trend circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.trend .hit { fill: transparent; stroke: none; } .trend .hit:hover { fill: rgba(255,255,255,.12); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tr:hover td { background: #1a2029; }
 .good { color: var(--good); } .bad { color: var(--bad); } .muted { color: var(--muted); }
@@ -41,7 +49,7 @@ tr.best td { font-weight: 600; }
 .tag.warn { color: var(--bad); border-color: var(--bad); }
 .meter { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--line); vertical-align: middle; margin-left: 8px; }
 .meter i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; } .grid > *, .builder > * { min-width: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
 .card .big { font: 600 28px var(--head); }
 .status { color: var(--muted); font-size: 13px; }
@@ -55,7 +63,7 @@ tr.best td { font-weight: 600; }
 .pick { display: flex; justify-content: space-between; gap: 8px; text-align: left; font-weight: 400; }
 .pick b { font-variant-numeric: tabular-nums; }
 .pick small { color: var(--muted); }
-.pick.on small { color: #fff; }
+.pick.on small { color: #14100c; }
 .leg { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .leg button { padding: 0 8px; }
 .ticketbar { display: none; }
@@ -73,7 +81,7 @@ tr.best td { font-weight: 600; }
 .pc .side { text-align: right; font: 600 12px var(--head); letter-spacing: 1px; color: var(--muted); }
 .pc .side b { display: block; font-size: 18px; color: var(--text); }
 .pc .mono { align-self: center; display: grid; place-items: center; width: 74px; height: 74px; margin: 6px 0 8px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--tc1), var(--tc2)); border: 2px solid var(--tier); font: 700 26px var(--head); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), linear-gradient(135deg, var(--tc1), var(--tc2)); border: 2px solid var(--tier); font: 700 26px var(--head); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
 .pc .nm { text-align: center; font: 600 15px/1.2 var(--head); letter-spacing: .3px; padding: 4px 0 6px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .pc .nm small { display: block; font: 600 10px var(--body); letter-spacing: 1.5px; color: var(--tier); text-transform: uppercase; margin-top: 2px; }
 .traits { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: -2px 0 8px; } .traits.team { justify-content: flex-start; margin: 6px 0 0; }
@@ -92,9 +100,9 @@ tr.best td { font-weight: 600; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin: 8px 0 16px; }
 .tile { --tc1: #333; display: flex; flex-direction: column; align-items: center; padding: 6px 4px; border-radius: 6px; border: 1px solid var(--line); border-top: 4px solid var(--tc1); background: var(--surface); font: 600 13px var(--head); }
 .tile span { font-size: 18px; } .tile small { font: 600 10px var(--body); color: var(--muted); }
-.tile.on { background: var(--raised); border-color: var(--accent); border-top-color: var(--tc1); }
+.tile.on, .tile.on:hover { color: var(--text); background: var(--raised); border-color: var(--accent); border-top-color: var(--tc1); }
 .tp { --tc1: #333; --tc2: #555; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
-.tp .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 16px 20px; background: linear-gradient(110deg, var(--tc1) 0%, var(--tc2) 55%, #10151b 100%); }
+.tp .hdr { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 16px 20px; background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), linear-gradient(110deg, var(--tc1) 0%, var(--tc2) 55%, #10151b 100%); }
 .tp .hdr .mono { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 12px; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.5); font: 700 22px var(--head); }
 .tp .hdr h3 { margin: 0; font: 700 26px/1.1 var(--head); letter-spacing: .5px; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .tp .hdr .sub { font-size: 13px; opacity: .9; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
@@ -109,14 +117,19 @@ tr.best td { font-weight: 600; }
 .ab b { text-align: right; font: 700 15px var(--head); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rk { font: 600 11px var(--body); color: var(--muted, #8b95a3); margin-left: 4px; } .plate .rk { display: block; margin: 3px 0 0; font-size: 10px; color: inherit; opacity: .75; }
 details.more { margin-top: 16px; } details.more summary { cursor: pointer; color: var(--muted); font-weight: 600; }
-@media (max-width: 640px) { .cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; } .tp .plates { margin-left: 0; } .pc .attrs { grid-template-columns: 1fr; } .ab { grid-template-columns: 96px 1fr 66px; } }
+details.how { margin: 0 0 12px; }
+@media (max-width: 640px) { .cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; } .tp .plates { margin-left: 0; } .pc .attrs, .pc.mini .attrs { grid-template-columns: 1fr; } .ab { grid-template-columns: 96px 1fr 66px; } }
 @media (max-width: 900px) {
-  .builder { grid-template-columns: 1fr; } .builder .slip { position: static; }
+  .builder { grid-template-columns: minmax(0, 1fr); } .builder .slip { position: static; }
   .ticketbar { display: flex; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px;
-    background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; z-index: 5; }
+    background: var(--accent); color: #14100c; font-weight: 600; text-decoration: none; z-index: 5; }
   main.has-bar { padding-bottom: 72px; }
 }
-@media (max-width: 640px) { header, nav, main { padding-left: 12px; padding-right: 12px; } .grid { grid-template-columns: 1fr; } .lines { grid-template-columns: 70px 1fr 1fr; } }
+@media (max-width: 640px) { header, nav, main { padding-left: 12px; padding-right: 12px; } .grid { grid-template-columns: minmax(0, 1fr); } .lines { grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr); }
+  nav { flex-wrap: nowrap; overflow-x: auto; } nav button { flex: none; }
+  button, select, input:not([type=checkbox]) { min-height: 44px; } details.more summary { padding: 12px 0; } th button { min-height: 0; padding: 10px 0; }
+  .leg button { min-width: 44px; }
+  td.stick, th.stick { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); } td.stick { background: var(--surface); } }
 </style>
 </head>
 <body>
@@ -124,10 +137,10 @@ details.more { margin-top: 16px; } details.more summary { cursor: pointer; color
   <h1>NFL Dashboard</h1>
   <span class="meta" id="meta">Loading...</span>
   <span class="spacer"></span>
-  <span class="status" id="status"></span>
+  <span class="status" id="status" role="status"></span>
   <button id="refresh">Refresh data</button>
 </header>
-<nav id="tabs"></nav>
+<nav id="tabs" aria-label="Sections"></nav>
 <main id="view"></main>
 <script>
 const TABS = [['rankings', 'Rankings'], ['teams', 'Teams'], ['games', 'Games'], ['players', 'Player cards'], ['projections', 'Player projections'], ['alltime', 'All-time'], ['fantasy', 'Fantasy'], ['parlay', 'Parlay builder'], ['model', 'Model accuracy']];
@@ -147,18 +160,22 @@ function el(tag, props, ...kids) {
   for (const [k, v] of Object.entries(props || {})) {
     if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
   }
+  if (tag === 'button' && /\bon\b/.test(n.className)) n.setAttribute('aria-pressed', 'true');
+  if (tag === 'input' && props.placeholder) n.setAttribute('aria-label', props.placeholder);
   for (const k of kids.flat()) if (k !== null && k !== undefined) n.append(k instanceof Node ? k : String(k));
   return n;
 }
 const fmt = (v, d = 1) => (v === null || v === undefined || v === '') ? '' : (typeof v === 'number' ? v.toFixed(d) : v);
 const signed = (v, d = 1) => (v > 0 ? '+' : '') + Number(v).toFixed(d);
 const pct = v => Math.round(v * 100) + '%';
+const chance = v => v < 0.005 ? '<1%' : v > 0.995 ? '>99%' : pct(v);      // simulated, so never shown as certain
 function rankCell(r, total = 32) {
   const cls = r <= total / 4 ? 'good' : r > total * 3 / 4 ? 'bad' : '';
   return el('td', { class: 'num ' + cls }, r);
 }
 
-// Sortable table: cols = [{key, label, num, render(row) -> td|text, sort(row) -> value}]
+// Sortable table: cols = [{key, label, num, stick, render(row) -> td|text, sort(row) -> value}]
+// initial.group(row) -> heading text for runs of rows, shown only while the table is in its first order.
 function table(cols, rows, initial) {
   let sortKey = initial ? initial.key : null, asc = initial ? initial.asc : true;
   const box = el('div', { class: 'wrap' });
@@ -168,30 +185,45 @@ function table(cols, rows, initial) {
       const x = col.sort ? col.sort(a) : a[col.key], y = col.sort ? col.sort(b) : b[col.key];
       return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
     }) : rows;
-    const head = el('tr', {}, cols.map(c => el('th', {
-      class: c.num ? 'num' : '', title: 'Sort', onclick: () => { asc = sortKey === c.key ? !asc : !!c.ascFirst; sortKey = c.key; draw(); }
-    }, c.label + (c.key === sortKey ? (asc ? ' ▲' : ' ▼') : ''))));
-    const body = data.map(r => el('tr', { class: r._cls || '' }, cols.map(c => {
-      const v = c.render ? c.render(r) : r[c.key];
-      return v instanceof Node && v.tagName === 'TD' ? v : el('td', { class: c.num ? 'num' : '' }, v);
-    })));
+    const cls = c => (c.num ? 'num ' : '') + (c.stick ? 'stick' : '');
+    const head = el('tr', {}, cols.map((c, i) => el('th', { class: cls(c), scope: 'col', 'aria-sort': c.key !== sortKey ? 'none' : asc ? 'ascending' : 'descending' },
+      el('button', { title: c.title || 'Sort', onclick: () => { asc = sortKey === c.key ? !asc : !!c.ascFirst; sortKey = c.key; draw(); box.querySelectorAll('th button')[i].focus(); } },
+        c.label + (c.key === sortKey ? (asc ? ' ▲' : ' ▼') : '')))));
+    const grouped = initial && initial.group && sortKey === initial.key && asc === initial.asc;
+    let last = null;
+    const body = data.flatMap(r => {
+      const tr = el('tr', { class: r._cls || '' }, cols.map(c => {
+        const v = c.render ? c.render(r) : r[c.key];
+        return v instanceof Node && v.tagName === 'TD' ? v : el('td', { class: cls(c) }, v);
+      }));
+      const g = grouped ? initial.group(r) : null;
+      if (!g || g === last) return [tr];
+      last = g;
+      return [el('tr', { class: 'tier' }, el('td', { colspan: cols.length }, el('span', {}, g))), tr];
+    });
     box.replaceChildren(el('table', {}, el('thead', {}, head), el('tbody', {}, body)));
   }
   draw();
   return box;
 }
 
+const playoffOdds = () => D.playoffs && D.playoffs.length === D.power.length ? Object.fromEntries(D.playoffs.map(p => [p.abbr, p])) : null;
+
 function rankings() {
-  const by = state.rankBy;
+  const by = state.rankBy, has = k => D.power[0] && D.power[0][k] !== undefined, P = playoffOdds();
   const bar = el('div', { class: 'bar' }, [['pos', 'Overall'], ['off_rank', 'Offense'], ['def_rank', 'Defense']].map(([k, l]) =>
     el('button', { class: by === k ? 'on' : '', onclick: () => { state.rankBy = k; render(); } }, l)));
   const t = table([
     { key: 'pos', label: 'Power', num: true, ascFirst: true },
-    { key: 'team', label: 'Team', ascFirst: true },
+    { key: 'team', label: 'Team', ascFirst: true, stick: true },
     { key: 'record', label: 'Record', ascFirst: true },
     { key: 'rating', label: 'SAM rating', num: true, render: r => signed(r.rating) },
+    ...(has('rank_lo') ? [{ key: 'rank_lo', label: 'Likely rank', num: true, ascFirst: true, title: 'Where the team lands 8 times in 10 once the rating\'s own error is allowed for', render: r => r.rank_lo === r.rank_hi ? r.rank_lo : r.rank_lo + ' to ' + r.rank_hi }] : []),
+    ...(P ? [{ key: 'xw', label: 'Expected wins', num: true, sort: r => P[r.abbr].wins, render: r => el('td', { class: 'num', title: P[r.abbr].wins_lo + ' to ' + P[r.abbr].wins_hi + ' in most runs' }, P[r.abbr].wins.toFixed(1)) },
+      ...[['playoff', 'Playoffs'], ['division', 'Win division'], ['seed1', 'No. 1 seed']].map(([k, label]) => ({ key: k, label, num: true, sort: r => P[r.abbr][k], render: r => chance(P[r.abbr][k]) }))] : []),
     ...(D.power[0] && D.power[0].parts ? [{ key: 'off_pts', label: 'Offense pts', num: true, render: r => signed(r.off_pts) }, { key: 'def_pts', label: 'Defense pts', num: true, render: r => signed(r.def_pts) },
-      { key: 'qb_pts', label: 'of which QB', num: true, render: r => signed(r.parts.Quarterback) }, { key: 'st_pts', label: 'Special teams', num: true, render: r => signed(r.parts['Special teams']) }] : []),
+      { key: 'qb_pts', label: 'of which QB', num: true, render: r => signed(r.parts.Quarterback) }, { key: 'st_pts', label: 'Special teams', num: true, render: r => signed(r.parts['Special teams']) },
+      { key: 'inj_pts', label: 'Injuries', num: true, title: 'Regulars out for the next game or no longer with the team, quarterbacks not included, against the average team', render: r => r.parts.Injuries === undefined ? '' : signed(r.parts.Injuries) }] : []),
     { key: 'score_rating', label: 'Scores only', num: true, render: r => r.score_rating === undefined ? '' : signed(r.score_rating) },
     { key: 'move', label: 'Move', num: true, render: r => el('td', { class: 'num ' + (r.move > 0 ? 'good' : r.move < 0 ? 'bad' : 'muted') }, r.move > 0 ? '▲' + r.move : r.move < 0 ? '▼' + (-r.move) : '=') },
     { key: 'off_rank', label: 'Offense', num: true, ascFirst: true, render: r => rankCell(r.off_rank) },
@@ -203,9 +235,20 @@ function rankings() {
     ...(D.power[0] && D.power[0].sow !== undefined ? [{ key: 'sow', label: 'Strength of wins', num: true,
       render: r => el('td', { class: 'num ' + (r.sow > 0 ? 'good' : r.sow < 0 ? 'bad' : 'muted'),
         title: '#' + r.sow_rank + (r.sow_best ? ' · best result: ' + r.sow_best.opp + ' (' + signed(r.sow_best.value, 2) + ')' : '') + (r.sow_worst ? ' · worst: ' + r.sow_worst.opp + ' (' + signed(r.sow_worst.value, 2) + ')' : '') }, signed(r.sow, 2)) }] : []),
-  ], D.power, { key: by, asc: true });
+  ], D.power, { key: by, asc: true, group: by === 'pos' && has('tier') ? r => 'Tier ' + r.tier : null });
   return [el('h2', {}, 'Power rankings'),
-    el('p', { class: 'note' }, D.power[0] && D.power[0].parts ? 'SAM rating = points per game better than an average team on a neutral field. It is built only from what happens on the field, with no sportsbook number anywhere in it: every play since 1999 is sorted into buckets (dropbacks, runs, interceptions, penalties, kicks, punts, returns) plus the scores, each adjusted for the opponents faced and weighted toward recent games, with half of last season as the starting point. The weight on each bucket is how well it predicted FUTURE margins in past seasons, so lucky things count for little. Offense pts includes the current starting quarterback ("of which QB" shows his share, against an average starter); Defense pts is points saved. Offense, defense, special teams and penalties add up to the rating. "Scores only" is the old rating from final scores alone. Ranks for offense and defense come from these point values. Strength of wins = how many more games the team has won than an average team would have against the same opponents in the same stadiums: beating a good team adds a lot, losing to a bad one costs a lot (hover for the best and worst result). Click any column to sort.' : 'SAM rating = points per game better than an average team on a neutral field. Click any column to sort.'),
+    el('p', { class: 'note' }, 'The rating is how many points better or worse than an average team each team is, on a neutral field. It uses only what happens on the field, never betting numbers.' +
+      (has('tier') ? ' Teams in the same tier are not clearly apart.' : '') + (P ? ' Expected wins and playoff chances come from playing out the rest of the season 10,000 times.' : '')),
+    el('details', { class: 'more how' }, el('summary', {}, 'How this works, column by column'),
+      [has('parts') ? ['SAM rating', 'Every play goes into a bucket (dropbacks, runs, interceptions, penalties, kicks and punts), along with the score. Each bucket is adjusted for the opponents faced, and recent games count more. The weights are the ones that best predicted later games in past seasons. Last season fades out a week at a time and is gone after week 18.'] : null,
+       has('tier') ? ['Tiers', 'A new tier starts at the first team that the top team of the tier above is better than with at least 80% certainty. Neighbours on either side of a line can still be close.'] : null,
+       has('rank_lo') ? ['Likely rank', 'Where the team lands 8 times in 10 once the rating\'s usual error is allowed for.'] : null,
+       P ? ['Expected wins and chances', 'Each run lets teams turn out better or worse than their rating and drift from week to week, then applies the NFL seeding and tie-break rules. The No. 1 seed gets the only bye in each conference. When tested on 2015-2024, teams given 80-90% made the playoffs 83% of the time and teams given 20-30% made it 34% of the time. Injuries still to come are not predicted.'] : null,
+       has('parts') ? ['Offense, defense, QB', 'Points per game against an average team. Offense includes the starting quarterback, and "of which QB" is his share. Defense is points saved. These, special teams, penalties and injuries add up to the rating.'] : null,
+        has('parts') ? ['Injuries', 'Regulars at other positions who are out for the next game or have left the team, against the average team, so a healthy team shows a plus.'] : null,
+       has('score_rating') ? ['Scores only', 'The older rating, built from final scores alone.'] : null,
+       has('sow') ? ['Strength of wins', 'How many more games the team has won than an average team would have against the same opponents in the same stadiums. Point at a number to see the best and worst result.'] : null,
+      ].filter(Boolean).map(([k, v]) => el('p', { class: 'note' }, el('b', {}, k + ': '), v))),
     bar, t];
 }
 
@@ -339,6 +382,8 @@ function buildCards() {
   }
 }
 
+const likely = r => r.rank_best === undefined ? '' : r.rank_best === r.rank_worst ? String(r.rank_best) : r.rank_best + '-' + r.rank_worst;
+
 function playerCard(c, mini) {
   const [, tcls, tname] = tierOf(c.ovr);
   const full = (D.power.find(t => t.abbr === c.team) || {}).team || c.team;
@@ -348,7 +393,7 @@ function playerCard(c, mini) {
     el('div', { class: 'nm' }, c.name, el('small', {}, tname + ' · #' + c.rank + ' ' + c.pos)),
     traitChips(c.traits || []),
     el('div', { class: 'attrs' }, c.attrs.map(([l, t, v, rk]) => el('div', { class: 'at', title: t + ' · #' + rk + ' among ' + c.pos + 's' }, l, el('b', { class: rateCls(v) }, v, rankTag(rk))))),
-    el('div', { class: 'foot' }, c.games + ' games · ' + (c.value !== undefined ? signed(c.value, 2) + ' pts/game ' : 'rating ' + c.rating + '/100 '), rankTag(c.rank)));
+    el('div', { class: 'foot' }, c.games + ' games · ' + (c.rank_best === undefined ? '' : 'likely #' + likely(c) + ' · ') + (c.value !== undefined ? signed(c.value, 2) + ' pts/game ' : 'rating ' + c.rating + '/100 '), rankTag(c.rank)));
 }
 
 // Team ratings: each stat's league rank (1 = best, already flipped for "fewer is better" stats) scaled to 99 (1st) down to 60 (32nd).
@@ -386,11 +431,36 @@ function barRanks() {                                // league rank (1-32, ties 
 }
 const barColor = v => v >= 90 ? '#4cc38a' : v >= 80 ? '#38c6c0' : v >= 70 ? '#aab4c0' : v >= 65 ? '#e3a44c' : '#f07178';
 
+function rankTrend(abbr) {
+  const H = D.rank_history, r = H && H.ranks[abbr];
+  const pts = r ? H.weeks.map((w, i) => ({ w, r: r[i] })).filter(p => p.r) : [];
+  if (pts.length < 2) return '';
+  const svg = (tag, props, ...kids) => {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(props)) n.setAttribute(k, v);
+    n.append(...kids); return n;
+  };
+  const W = window.innerWidth <= 640 ? 340 : 720, HT = 220, L = 30, R = 14, T = 16, B = 26, w0 = pts[0].w, w1 = pts[pts.length - 1].w;
+  const x = w => L + 12 + (w - w0) / (w1 - w0) * (W - L - R - 24), y = k => T + (k - 1) / 31 * (HT - T - B);
+  const step = (x(w1) - x(w0)) / (w1 - w0);
+  const low = Math.min(...pts.map(p => p.r)), high = Math.max(...pts.map(p => p.r));
+  const named = new Set([pts[0], pts[pts.length - 1], pts.find(p => p.r === low), pts.find(p => p.r === high)]);
+  return [el('h2', {}, 'Power rank by week'),
+    el('p', { class: 'note' }, 'The rank published after each week. 1 is best. The rating formula changed during the season, so some early moves come from that and not from results.'),
+    el('div', { class: 'card' }, svg('svg', { class: 'trend', viewBox: '0 0 ' + W + ' ' + HT, role: 'img', 'aria-label': 'Power rank by week: ' + pts.map(p => 'week ' + p.w + ', ' + p.r).join('; ') },
+      ...[1, 8, 16, 24, 32].flatMap(k => [svg('line', { class: 'g', x1: L, x2: W - R, y1: y(k), y2: y(k) }), svg('text', { x: L - 8, y: y(k) + 4, 'text-anchor': 'end' }, String(k))]),
+      ...pts.map(p => svg('text', { x: x(p.w), y: HT - 6, 'text-anchor': 'middle' }, (p.w === w0 ? 'Wk ' : '') + p.w)),
+      svg('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + x(p.w) + ' ' + y(p.r)).join('') }),
+      ...pts.map(p => svg('circle', { cx: x(p.w), cy: y(p.r), r: 5 })),
+      ...[...named].map(p => svg('text', { class: 'v', x: x(p.w), y: y(p.r) + (p.r > 28 ? -10 : p.r < 4 ? 20 : p.r === high ? 20 : -10), 'text-anchor': 'middle' }, String(p.r))),
+      ...pts.map(p => svg('rect', { class: 'hit', x: x(p.w) - step / 2, y: T - 8, width: step, height: HT - T - B + 16 }, svg('title', {}, 'Week ' + p.w + ': ranked ' + p.r)))))];
+}
+
 function teams() {
   if (!CARDS) buildCards();
   const list = [...D.power].sort((a, b) => a.team.localeCompare(b.team));
   state.team = state.team || list[0].abbr;
-  const t = D.power.find(x => x.abbr === state.team);
+  const t = D.power.find(x => x.abbr === state.team), odds = (playoffOdds() || {})[t.abbr];
   const R = teamRatings(t), BR = barRanks()[t.abbr];
   const tiles = el('div', { class: 'tiles' }, [...D.power].sort((a, b) => a.pos - b.pos).map(x => el('button', {
     class: 'tile' + (x.abbr === t.abbr ? ' on' : ''), style: teamVars(x.abbr), title: x.team + ' · power #' + x.pos, onclick: () => { state.team = x.abbr; render(); }
@@ -401,6 +471,7 @@ function teams() {
       el('div', { class: 'plates' }, [['OVR', R.ovr, t.pos, 'Power rank #' + t.pos + ' · ' + signed(t.rating) + ' pts vs an average team'], ['OFF', R.off, t.off_rank, 'Offense rank #' + t.off_rank + (t.off_pts !== undefined ? ' · ' + signed(t.off_pts) + ' pts per game, QB included' : '') + ' (EPA/play ' + signed(t.off_epa, 3) + ')'], ['DEF', R.def, t.def_rank, 'Defense rank #' + t.def_rank + (t.def_pts !== undefined ? ' · ' + signed(t.def_pts) + ' pts per game saved' : '') + ' (EPA/play allowed ' + signed(t.def_epa, 3) + ')']]
         .map(([l, v, rk, why]) => el('div', { class: 'plate', title: why }, el('b', {}, v), el('small', {}, l), rankTag(rk))))),
     t.parts ? el('p', { class: 'note', style: 'margin:8px 14px 0' }, 'Where the ' + signed(t.rating) + ' comes from (points per game vs an average team): ' + Object.entries(t.parts).map(([k, v]) => k + ' ' + signed(v)).join(' · ')) : '',
+    odds ? el('p', { class: 'note', style: 'margin:8px 14px 0' }, 'Rest of the season: ' + odds.wins.toFixed(1) + ' expected wins (' + odds.wins_lo + ' to ' + odds.wins_hi + ' in most runs) · playoffs ' + chance(odds.playoff) + ' · ' + odds.division_name + ' title ' + chance(odds.division) + ' · No. 1 seed ' + chance(odds.seed1)) : '',
     el('div', { class: 'body' }, Object.entries(R.groups).map(([g, rows]) => el('div', {}, el('h4', {}, g),
       rows.map(r => el('div', { class: 'ab', title: r.why }, el('span', {}, r.label), el('span', { class: 'track' }, el('i', { style: 'width:' + r.v + '%;background:' + barColor(r.v) })), el('b', {}, r.v, BR[g + '|' + r.label] ? rankTag(BR[g + '|' + r.label]) : '')))))));
   const roster = POS_ORDER.flatMap(p => (CARDS[p] || []).filter(c => c.team === t.abbr).slice(0, p === 'WR' || p === 'CB' || p === 'EDGE' || p === 'LB' ? 2 : 1));
@@ -410,7 +481,7 @@ function teams() {
   const side = s => table([{ key: 'label', label: 'Stat' }, { key: 'value', label: 'Value', num: true }, { key: 'rank', label: 'Rank', num: true, ascFirst: true, render: r => rankCell(r.rank) }], stats.filter(x => x.side === s));
   return [el('h2', {}, 'Team ratings'),
     el('p', { class: 'note' }, (t.ovr ? 'OVR, OFF and DEF come from SAM\'s team rating in points, not from rank: an average team is 78, and each point per game is worth 2.2 on OVR and 3 on OFF and DEF, so gaps between teams show (60-99). OFF includes the current starting quarterback. The line under the name shows the parts that add up to the rating. ' : 'OVR, OFF and DEF are league ranks turned into a 60-99 score. ') + 'Each bar below is a raw stat\'s league rank turned into a 60-99 score (1st = 99, 32nd = 60) and is there for context; hover a bar to see the stats behind it. The number in parentheses is the league rank. Tags under the team name are play styles that were tested on past seasons and kept only if teams that earned them through week 8 kept showing them afterwards (hover a tag for its rule). Tiles are in power order.'),
-    tiles, panel,
+    tiles, panel, rankTrend(t.abbr),
     el('h2', {}, 'Top players'),
     roster.length ? el('div', { class: 'cards minis' }, roster.map(c => playerCard(c, true))) : el('p', { class: 'muted' }, 'No qualifying players yet.'),
     el('h2', {}, 'Next game'), g ? gameCard(g) : el('div', { class: 'card' }, 'No game scheduled in the next week.'),
@@ -426,7 +497,7 @@ function gameCard(g) {
   return el('div', { class: 'card' },
     el('div', { class: 'muted' }, 'Week ' + g.week + ' · ' + g.day + (g.neutral ? ' · neutral site' : '')),
     el('div', { class: 'big' }, g.away + ' @ ' + g.home),
-    el('div', {}, 'Pick: ', el('b', {}, fav + ' by ' + Math.abs(g.home_margin).toFixed(1)), ' · ' + pct(prob) + ' to win'),
+    el('div', {}, 'Pick: ', el('b', {}, fav + ' by ' + Math.abs(g.home_margin).toFixed(1)), ' · ' + pct(prob) + ' to win', g.late ? el('span', { class: 'tag warn' }, ' made after kickoff, not graded') : ''),
     el('div', { class: 'muted' }, g.line === null ? 'No market line yet' : 'Market: ' + g.home + ' ' + signed(-g.line, 1) + (lineFav && lineFav !== fav ? ' (picks the other side)' : '')),
     notes.map(([team, a]) => el('div', { class: 'muted' }, team + ' lineup ' + signed(a.points) + ': ' + a.notes.join('; '))));
 }
@@ -434,7 +505,7 @@ function gameCard(g) {
 function games() {
   const weeks = [...new Set(D.games.map(g => g.week))];
   const out = [el('h2', {}, 'Predictions'),
-    el('p', { class: 'note' }, 'SAM\'s pick comes from its multi-factor model: scores, efficiency per play (including nfelo-style weighted EPA), a 538-style QB value with today\'s starter swapped in, missing starters from the latest injury report, a preseason prior from betting win totals, rest, travel, wind and coaching changes. "SAM + market" mixes SAM with the market line (weight fitted on past seasons) and is shown only as a second number. Fitted on 2014-2024 and tested on 2025-2026 without refitting. "Scores model" is the old pick from final scores plus the QB and injury correction. The market line is shown for comparison; where SAM and the market disagree, the market has been right more often so far.')];
+    el('p', { class: 'note' }, 'SAM\'s pick is the gap between the two team ratings plus home field, a correction when today\'s starting quarterback is not the team\'s usual one, and missing starters from the latest injury report. No sportsbook number goes into it. "SAM + market" moves the market line part of the way toward SAM (the share is fitted on past seasons) and is shown only as a second number. Fitted on 2003-2024 and tested season by season. "Scores model" is the old pick from final scores plus its own QB and injury correction (the Lineup column). Once a game kicks off its pick is frozen. Where SAM and the market disagree, the market has been right more often so far.')];
   for (const w of weeks) {
     const rows = D.games.filter(g => g.week === w).map(g => {
       const homeFav = g.home_margin > 0;
@@ -442,7 +513,7 @@ function games() {
       const lineFav = g.line === null ? null : (g.line > 0 ? g.home : g.away);
       const adj = Object.entries(g.lineup || {}).filter(([, a]) => a && Math.abs(a.points) >= 0.1).map(([t, a]) => t + ' ' + signed(a.points)).join(', ');
       const om = g.lineup_margin === undefined ? null : g.lineup_margin;
-      return { day: g.day, game: g.away + ' @ ' + g.home, pick: fav, by: Math.abs(g.home_margin), prob: homeFav ? g.home_win : 1 - g.home_win,
+      return { day: g.day, late: g.late, game: g.away + ' @ ' + g.home, pick: fav, by: Math.abs(g.home_margin), prob: homeFav ? g.home_win : 1 - g.home_win,
         old: om === null ? '' : (om > 0 ? g.home : g.away) + ' by ' + Math.abs(om).toFixed(1),
         mkt: g.sam_market ? (g.sam_market.margin > 0 ? g.home : g.away) + ' by ' + Math.abs(g.sam_market.margin).toFixed(1) : '',
         line: g.line === null ? '' : g.home + ' ' + signed(-g.line, 1), disagree: lineFav && lineFav !== fav, adj,
@@ -450,12 +521,12 @@ function games() {
     });
     out.push(el('h2', {}, 'Week ' + w), table([
       { key: 'day', label: 'Date', ascFirst: true }, { key: 'game', label: 'Game', ascFirst: true },
-      { key: 'pick', label: 'Pick', render: r => el('td', {}, el('b', {}, r.pick), ' by ' + r.by.toFixed(1)) },
+      { key: 'pick', label: 'Pick', render: r => el('td', {}, el('b', {}, r.pick), ' by ' + r.by.toFixed(1), r.late ? el('span', { class: 'tag warn', title: 'Made after kickoff, so it is not graded' }, ' late') : '') },
       { key: 'prob', label: 'Win chance', num: true, render: r => pct(r.prob) },
       { key: 'old', label: 'Scores model', render: r => r.old },
       { key: 'mkt', label: 'SAM + market', render: r => r.mkt },
       { key: 'line', label: 'Market', render: r => el('td', {}, r.line, r.disagree ? el('span', { class: 'tag warn', title: 'Market picks the other team' }, ' differs') : '') },
-      { key: 'adj', label: 'Lineup', title: 'Points from QB changes and injuries' },
+      { key: 'adj', label: 'Lineup', title: 'Points from QB changes and injuries in the scores model' },
       { key: 'notes', label: 'Who is missing', render: r => el('td', { class: 'muted', title: r.notes }, r.notes.length > 90 ? r.notes.slice(0, 90) + '...' : r.notes) },
     ], rows));
   }
@@ -499,14 +570,18 @@ function players() {
     WR: 'fitted efficiency per target above a bench receiver, times his targets per game; minimum 20 targets',
     TE: 'fitted efficiency per target above a bench tight end, times his targets per game; minimum 15 targets',
     K: 'field goals and extra points made above expected for their distance, over the last three seasons'
-  }[pos] || 'each sack, QB hit, tackle for loss, stop, pass broken up, interception and forced fumble counted at its measured point value, against the average ' + pos + '. Box score only: public data has no coverage or blocking grades') +
-    '). Every stat is pulled toward the position average until there is enough of it to trust, and last season counts at a discount where testing showed it helps. Rating 100 = best at the position.';
+  }[pos] || 'sacks, QB hits, tackles for loss, stops, passes broken up, interceptions, forced fumbles and share of snaps, weighted by how well each predicted the plays defenders made later, against the average ' + pos + '. Box score and snap counts only: public data has no coverage or blocking grades') +
+    '). Every stat is pulled toward the position average until there is enough of it to trust, and last season counts at a discount where testing showed it helps. Rating 100 = best at the position.' +
+    ((pos === 'EDGE' || pos === 'DL' || pos === 'LB' || pos === 'CB' || pos === 'S') ? ' For defenders it is the points of plays he is expected to make per game from here, not a count of what he has already made.' : '') +
+    ' Likely rank shows how far his place moves in 8 of 10 redraws when every value is blurred by how much ratings have missed later play; at most positions more games narrow it only a little. Overlapping ranges are near-ties.' +
+    (pos === 'K' ? ' Kicking barely repeats from one half-season to the next, so do not read this order as skill.' : '');
   if (view === 'table') {
     const rows = (D.players[pos] || []).filter(match);
-    const extra = rows.length ? Object.keys(rows[0]).filter(k => !['rank', 'name', 'team', 'games', 'rating', 'id', 'ovr', 'value', 'attrs', 'traits'].includes(k)) : [];
+    const extra = rows.length ? Object.keys(rows[0]).filter(k => !['rank', 'name', 'team', 'games', 'rating', 'id', 'ovr', 'value', 'attrs', 'traits', 'rank_best', 'rank_worst'].includes(k)) : [];
     const cols = [{ key: 'rank', label: 'Rank', num: true, ascFirst: true }, { key: 'name', label: 'Player', ascFirst: true }, { key: 'team', label: 'Team', ascFirst: true },
       { key: 'rating', label: 'Rating', num: true, render: r => el('td', { class: 'num' }, r.rating, el('span', { class: 'meter' }, el('i', { style: 'width:' + r.rating + '%' }))) },
-      ...(isNew ? [{ key: 'ovr', label: 'OVR', num: true }, { key: 'value', label: 'Pts/game', num: true, render: r => signed(r.value, 2) }] : []),
+      ...(isNew ? [{ key: 'ovr', label: 'OVR', num: true }, { key: 'value', label: 'Pts/game', num: true, render: r => signed(r.value, 2) },
+        { key: 'rank_best', label: 'Likely rank', ascFirst: true, render: r => el('td', { class: 'num muted' }, likely(r)) }] : []),
       { key: 'games', label: 'Games', num: true }].concat(extra.map(k => ({ key: k, label: LABEL[k] || k, num: true })));
     return [...head, el('p', { class: 'note' }, isNew ? newHow : 'Rating 100 = best at the position this season. ' + how), table(cols, rows)];
   }
@@ -581,7 +656,7 @@ function projections() {
     { key: 'pos', label: 'Pos', ascFirst: true }, { key: 'team', label: 'Team', ascFirst: true }, { key: 'opp', label: 'Opponent', ascFirst: true }, { key: 'day', label: 'Date', ascFirst: true }]
     .concat(keys.map(k => ({ key: k, label: LABEL[k], num: true, render: r => r[k] === undefined ? '' : fmt(r[k], /tds|interceptions|receptions/.test(k) ? 1 : 0), sort: r => r[k] === undefined ? -1 : r[k] })));
   return [el('h2', {}, 'Next-game projections'),
-    el('p', { class: 'note' }, 'Recent games weighted most, blended with last season, adjusted for what the opponent allows to the position. Players ruled out or who missed their last game are marked. Only the current starting QB gets a passing projection. Accuracy is on the Model accuracy tab.'),
+    el('p', { class: 'note' }, 'Built from each player\'s recent games, last season, his share of the team\'s targets and carries, his share of snaps and what the opponent allows to the position, weighted by how well each predicted past games. No sportsbook number is used. Players ruled out or who missed their last game are marked. Only the current starting QB gets a passing projection. Accuracy is on the Model accuracy tab.'),
     bar, table(cols, rows)];
 }
 
@@ -593,6 +668,7 @@ function fantasy() {
   const starting = new Set(F.changes.start.map(p => p.id));
   const lineupCols = [{ key: 'slot', label: 'Slot' }, { key: 'name', label: 'Player', render: r => who(r) }, { key: 'pos', label: 'Pos' },
     { key: 'team', label: 'Team' }, { key: 'opp', label: 'Game' }, { key: 'proj', label: 'Projected', num: true, render: r => el('td', { class: 'num' }, fmt(r.proj)) },
+    { key: 'floor', label: 'Range', num: true, render: r => el('td', { class: 'num muted' }, r.floor === null || r.floor === undefined ? '-' : fmt(r.floor) + ' to ' + fmt(r.ceil)) },
     { key: 'sam', label: 'SAM / Sleeper', num: true, render: src }];
   const benchCols = lineupCols.filter(c => c.key !== 'slot');
   const change = F.changes.start.length
@@ -603,6 +679,15 @@ function fantasy() {
     { key: 'proj', label: 'Projected', num: true, render: r => el('td', { class: 'num ' + (r.better ? 'good' : '') }, fmt(r.proj)) },
     { key: 'sam', label: 'SAM / Sleeper', num: true, render: src },
     { key: 'trending_adds', label: 'Sleeper adds (48h)', num: true, render: r => el('td', { class: 'num muted' }, r.trending_adds ? r.trending_adds.toLocaleString() : '') }];
+  const rosRows = Object.values(F.ros_waivers || {}).flat();
+  const rosCols = [{ key: 'name', label: 'Player', render: r => who(r) }, { key: 'pos', label: 'Pos' }, { key: 'team', label: 'Team' },
+    { key: 'ros', label: 'Points a game', num: true, render: r => el('td', { class: 'num' }, fmt(r.ros)) }, { key: 'games_left', label: 'Games left', num: true },
+    { key: 'bye', label: 'Bye', num: true },
+    { key: 'total', label: 'Rest of season', num: true, render: r => el('td', { class: 'num ' + (r.upgrade ? 'good' : '') }, fmt(r.total)) }];
+  const byes = Object.entries(F.byes || {}).map(([w, names]) => 'Week ' + w + ': ' + names.join(', ')).join(' · ');
+  const rest = rosRows.length ? [el('h3', {}, 'Waivers for the rest of the season'),
+    el('p', { class: 'note' }, 'SAM\'s points a game from here to week 17, times games left (bye taken out), assuming the player plays. Players on IR, PUP or suspended are left out, and a player listed Out loses this week. Green beats your weakest player at that position. Opponent strength is left out: it did not improve the estimate in past seasons. ' + (F.week >= 2 && F.week <= 13 ? '' : 'This estimate was tested on weeks 2 to 13 only, so treat it with more caution this week.') + (byes ? ' Your byes: ' + byes + '.' : '')),
+    table(rosCols, rosRows)] : [];
   const pos = F.rankings[state.fanPos] ? state.fanPos : 'QB';
   const bar = el('div', { class: 'bar' }, Object.keys(F.rankings).map(p => el('button', { class: p === pos ? 'on' : '', onclick: () => { state.fanPos = p; render(); } }, p)));
   const rankCols = [{ key: 'name', label: 'Player', render: r => el('td', {}, r.name, r.status ? el('span', { class: 'tag warn' }, ' ' + r.status) : '') },
@@ -616,8 +701,27 @@ function fantasy() {
     el('h3', {}, 'Waiver options this week'),
     el('p', { class: 'note' }, 'Unrostered players with the highest projection at each position. Green means more than your lowest-projected player at that position.'),
     table(waiverCols, waiverRows),
+    ...rest,
     el('h3', {}, 'This week\'s projections'), bar, table(rankCols, F.rankings[pos]),
-    el('p', { class: 'note' }, 'In past seasons (2025 and 2026 so far) SAM beat season averages at every position, and was slightly behind Sleeper\'s projections for RB and WR and about even for QB and TE; the average of the two was about as good as the better one. Kicker scoring is close to random. Past accuracy does not guarantee future results.')];
+    el('p', { class: 'note' }, 'The range is where 8 of 10 past games with a similar SAM projection landed, moved to sit around the SAM/Sleeper average; that moved range has not been tested. In walk-forward tests on 2019-2024, SAM\'s own QB, RB, WR and TE projections missed by less than its previous version at every position; the start/sit gain at WR and TE was too small to tell from zero. The previous version was slightly behind Sleeper\'s projections for RB and WR, and that comparison has not been rerun. Kicker scoring is close to random. Past accuracy does not guarantee future results.')];
+}
+
+function scorecardView() {
+  const c = D.scorecard;
+  if (!c) return [];
+  const n = c.right + c.wrong, ln = c.line.right + c.line.wrong, closer = c.miss < c.line_miss;
+  const luck = b => { const d = 1.96 * Math.sqrt(b.said * (1 - b.said) / b.games); return pct(Math.max(b.said - d, 0)) + ' to ' + pct(Math.min(b.said + d, 1)); };
+  return [el('h2', {}, 'This season\'s picks so far: ' + c.right + '-' + c.wrong + (c.ties ? ' (' + c.ties + ' tied game)' : '')),
+    el('p', { class: 'note' }, 'Each game counts once, on the last pick shown before kickoff. The model changed during the season, so this covers every version of it. ' + (n ? pct(c.right / n) + ' of picks were right' + (ln ? '; the betting favorite won ' + pct(c.line.right / ln) + ' of the games that had one' : '') + '. ' : '') +
+      (c.line_games ? 'The average pick missed the final margin by ' + c.miss.toFixed(1) + ' points, against ' + c.line_miss.toFixed(1) + ' for the betting line' + (closer ? '.' : ', so the line has been closer.') : '')),
+    el('div', { class: 'grid' },
+      el('div', {}, el('h3', {}, 'Do the win chances hold up?'),
+        table([{ key: 'lo', label: 'Chance given', ascFirst: true, render: b => b.lo + '-' + b.hi + '%' }, { key: 'games', label: 'Games', num: true }, { key: 'said', label: 'Average chance', num: true, render: b => pct(b.said) },
+          { key: 'won', label: 'Really won', num: true, render: b => pct(b.won) }, { key: 'luck', label: 'Luck alone allows', num: true, sort: b => b.said, render: luck }], c.bands),
+        el('p', { class: 'note', style: 'margin-top:8px' }, 'If the chances are right, "Really won" should fall inside the last column about 19 times in 20. The column is wide because there are few games.')),
+      el('div', {}, el('h3', {}, 'Week by week'),
+        table([{ key: 'week', label: 'Week', num: true, ascFirst: true }, { key: 'right', label: 'Right', num: true }, { key: 'wrong', label: 'Wrong', num: true }, { key: 'miss', label: 'Average miss (pts)', num: true, render: w => w.miss.toFixed(1) }], c.weeks))),
+    el('h2', {}, 'Tests on past games'), el('p', { class: 'note' }, 'Everything below re-runs the models on past games they were not fitted on.')];
 }
 
 function model() {
@@ -639,17 +743,17 @@ function model() {
       { key: 'ats', label: 'ATS' }, { key: 'ml', label: 'ML bets' }], blendRows),
     el('p', { class: 'note' }, 'Moneyline win chances: ' + (bl.use_ml ? 'in use' : 'tracked only') + ' · Spreads: ' + (bl.use ? 'in use' : 'tracked only, not proven against the spread'))] : [];
   const sm = m.sam && m.sam.test ? m.sam : null;
-  const samPart = sm ? [el('h2', {}, 'Game picks: SAM multi-factor model'),
+  const samPart = sm ? [el('h2', {}, 'Game picks: SAM'),
     el('p', { class: 'note' }, 'Fitted on ' + sm.trained_on.join('-') + ', then frozen and tested on every ' + sm.tested_on.join('-') + ' game with a closing line, using only information from before each game. Margin error is mean squared error (lower is better); win-chance error is log loss.'),
     table([{ key: 'k', label: 'Test' }, { key: 'games', label: 'Games', num: true }, { key: 'winners', label: 'Picks winner', num: true, render: r => (r.winners * 100).toFixed(1) + '%' },
       { key: 'mse', label: 'Margin error', num: true }, { key: 'log_loss', label: 'Win-chance error', num: true, render: r => r.log_loss === undefined ? '' : r.log_loss.toFixed(4) }],
-      [{ k: 'SAM multi-factor (headline)', ...sm.test.sam }, ...(sm.test.scores_only ? [{ k: 'Scores only (old model)', ...sm.test.scores_only }] : []),
+      [{ k: 'SAM (headline)', ...sm.test.sam }, ...(sm.test.scores_only ? [{ k: 'Scores only (old model)', ...sm.test.scores_only }] : []),
        ...(sm.nfelo && sm.nfelo.nfelo_model ? [{ k: 'nfelo, its own number (benchmark)', ...sm.nfelo.nfelo_model }] : []),
        ...(sm.test.sam_plus_market ? [{ k: 'SAM + market (second number)', ...sm.test.sam_plus_market }] : []),
        ...(sm.nfelo && sm.nfelo.nfelo_blend ? [{ k: 'nfelo + market (benchmark)', ...sm.nfelo.nfelo_blend }] : []),
        { k: 'Closing market line', ...sm.test.closing_line }])] : [];
   const rt = m.ratings || {};
-  const teamRows = rt.team ? Object.entries(rt.team.test).flatMap(([k, v]) => [{ k: k + ' · ' + rt.team.trained_on.join('-') + ', each season predicted from the others', ...v.cv }, { k: k + ' · ' + rt.team.tested_on.join('-') + ' frozen test', ...v.test }]) : [];
+  const teamRows = rt.team ? Object.entries(rt.team.test).flatMap(([k, v]) => [{ k: k + ' · 2008-' + rt.team.trained_on[1] + ', each season predicted from earlier ones', ...v.cv }, { k: k + ' · ' + rt.team.tested_on.join('-') + ' frozen test', ...v.test }]) : [];
   const plRows = rt.players ? Object.entries(rt.players.test).map(([k, v]) => ({ k, ...v })) : [];
   const ratingPart = rt.team ? [el('h2', {}, 'Team ratings (power rankings)'),
     el('p', { class: 'note' }, 'How well the rating gap alone (plus home field) predicted games it never saw. No sportsbook number is used in the rating: book inputs = ' + rt.team.book_inputs + '. Margin error is mean squared error (lower is better).'),
@@ -659,7 +763,7 @@ function model() {
     plRows.length ? el('p', { class: 'note' }, 'Players were rated after week 8 of ' + rt.players.tested_on.join(', ') + ' (seasons not used to build the ratings), then compared with what they did from week 9 on. The number is a rank correlation: 1 means the rating had players in exactly the right order, 0 means it told you nothing. "Old" is the previous position score put through the same test. Kicker accuracy barely carries over from one half-season to the next, so neither rating predicts it.') : '',
     plRows.length ? table([{ key: 'k', label: 'Position and what happened next' }, { key: 'players', label: 'Players', num: true }, { key: 'new', label: 'New rating', num: true, render: r => r.new.toFixed(3) }, { key: 'old', label: 'Old rating', num: true, render: r => r.old.toFixed(3) },
       { key: 'better', label: 'Better?', render: r => el('td', { class: r.new > r.old ? 'good' : 'bad' }, r.new > r.old ? 'Yes' : 'No') }], plRows) : ''] : [];
-  return [...ratingPart, ...samPart, ...blendPart, el('h2', {}, 'Game predictions'),
+  return [...scorecardView(), ...ratingPart, ...samPart, ...blendPart, el('h2', {}, 'Game predictions'),
     el('p', { class: 'note' }, 'Settings tuned on 2022-2024, then frozen and tested week by week on later seasons, using only games before each prediction. Error is mean squared error of the predicted margin (lower is better).'),
     table([{ key: 'k', label: 'Test' }, { key: 'games', label: 'Games', num: true }, { key: 'model_acc', label: 'Model picks winner', num: true, render: r => pct(r.model_acc) },
       { key: 'home_acc', label: 'Always home team', num: true, render: r => pct(r.home_acc) }, { key: 'line_acc', label: 'Market line', num: true, render: r => pct(r.line_acc) },
@@ -670,11 +774,10 @@ function model() {
       [{ k: 'Results only', ...lw.test.results_only }, { k: 'With lineup correction', ...lw.test.with_lineup }]) : el('p', { class: 'muted' }, 'Run lineup_backtest.py to fit the lineup correction.'),
     lw.weights ? el('p', { class: 'note' }, Object.entries(lw.weights).map(([k, v]) => k + ' ' + signed(v, 2)).join(' · ')) : '',
     el('h2', {}, 'Player projections'),
-    el('p', { class: 'note' }, 'Average miss per player-game on 2025, frozen settings tuned on 2023-2024, compared with a plain season-to-date average.'),
-    table([{ key: 'k', label: 'Stat' }, { key: 'n', label: 'Player-games', num: true }, { key: 'model_mae', label: 'Projection miss', num: true }, { key: 'season_avg_mae', label: 'Season-average miss', num: true },
-      { key: 'better', label: 'Better?', render: r => r.model_mae === r.season_avg_mae ? el('td', { class: 'muted' }, 'Tie')
-        : el('td', { class: r.better ? 'good' : 'bad' }, r.better ? 'Yes' : 'No') }], proj),
-    m.pick_record ? el('h2', {}, 'Published picks so far: ' + m.pick_record.right + '-' + m.pick_record.wrong) : ''];
+    el('p', { class: 'note' }, 'Typical miss per player-game on 2025, fitted on earlier seasons only, compared with a plain season-to-date average. It is the root mean squared error, which is lowest when a projection is the true average; the plain average miss rewards guessing zero touchdowns.'),
+    table([{ key: 'k', label: 'Stat' }, { key: 'n', label: 'Player-games', num: true }, { key: 'model_rmse', label: 'Projection miss', num: true }, { key: 'season_avg_rmse', label: 'Season-average miss', num: true },
+      { key: 'better', label: 'Better?', render: r => r.model_rmse === r.season_avg_rmse ? el('td', { class: 'muted' }, 'Tie')
+        : el('td', { class: r.better ? 'good' : 'bad' }, r.better ? 'Yes' : 'No') }], proj)];
 }
 
 // ---- Parlay builder: odds.json holds each US book's price and the sharp (Pinnacle, vig removed) chance per leg;
@@ -709,6 +812,9 @@ function pairJoint(a, b) {
     return td.fair * o / (1 + o);
   }
   if (a.market === 'prop' || b.market === 'prop') return a.fair * b.fair;
+  const kinds = [a, b].map(l => l.market === 'total' ? 'total' : l.market === 'ML' ? 'win' : 'cover');
+  if (kinds.includes('win') && kinds.includes('cover'))      // a favorite that covers has won, and an underdog that wins has covered
+    return a.side === b.side ? Math.min(a.fair, b.fair) : Math.max(a.fair + b.fair - 1, 0);
   const joint = a.fair * b.fair + pairPhi(a, b) * Math.sqrt(a.fair * (1 - a.fair) * b.fair * (1 - b.fair));
   return Math.max(Math.min(joint, a.fair, b.fair), 0);
 }
@@ -959,28 +1065,41 @@ function slipView(legs) {
   return box;
 }
 
+const FOCUSABLE = 'button, input, select, summary, a[href]';
 function render() {
-  document.getElementById('tabs').replaceChildren(...TABS.map(([k, l]) => el('button', { class: tab === k ? 'on' : '', onclick: () => { tab = k; localStorage.setItem('tab', k); render(); } }, l)));
+  const was = document.activeElement, box = was && was.closest('#tabs, #view');
+  const at = box ? [...box.querySelectorAll(FOCUSABLE)].indexOf(was) : -1, caret = was && was.tagName === 'INPUT' && was.type !== 'number' && was.type !== 'checkbox' ? was.selectionStart : null;
+  document.getElementById('tabs').replaceChildren(...TABS.map(([k, l]) => el('button', { class: tab === k ? 'on' : '', ...(tab === k ? { 'aria-current': 'page' } : {}), onclick: () => { tab = k; localStorage.setItem('tab', k); render(); } }, l)));
   const view = { rankings, teams, games, players, projections, alltime, fantasy, parlay, model }[tab] || rankings;
   document.getElementById('view').classList.remove('has-bar');
-  document.getElementById('view').replaceChildren(...view().flat());
+  document.getElementById('view').replaceChildren(...view().flat(Infinity));
+  const again = at >= 0 ? box.querySelectorAll(FOCUSABLE)[at] : null;
+  if (again && again.tagName === was.tagName) {
+    again.focus({ preventScroll: box.id === 'view' });
+    if (caret !== null && again.type !== 'checkbox' && again.type !== 'number') again.setSelectionRange(caret, caret);
+  }
 }
 
 async function load() {
-  const r = await fetch('data.json?' + Date.now());
-  if (!r.ok) { document.getElementById('meta').textContent = 'No data yet: press Refresh data.'; return; }
-  D = await r.json();
+  const get = () => fetch('data.json?' + Date.now()).then(r => r.ok ? r.json() : null);
+  let d;
+  try { d = await get().catch(get); } catch (e) { document.getElementById('meta').textContent = 'The data did not load. Check your connection and reload the page.'; return; }
+  if (!d) { document.getElementById('meta').textContent = 'No data yet: press Refresh data.'; return; }
+  D = d;
   CARDS = null; BAR_RANKS = null;
   document.getElementById('meta').textContent = D.season + ' season · games through ' + D.through + ' · updated ' + D.updated;
   if (D.errors && D.errors.length) document.getElementById('status').replaceChildren(el('span', { class: 'err' }, 'Some data failed to update: ' + D.errors.join('; ')));
   render();
+  const nav = document.getElementById('tabs'), on = nav.querySelector('.on');
+  if (on) nav.scrollLeft = on.offsetLeft - 12;
 }
 
 async function poll() {
-  const res = await fetch('api/status').catch(() => null);
+  const onPC = ['127.0.0.1', 'localhost'].includes(location.hostname);
+  const res = onPC ? await fetch('api/status').catch(() => null) : null;
   if (!res || !res.ok) {                      // hosted copy: no server, GitHub refreshes it on a schedule
     document.getElementById('refresh').remove();
-    document.getElementById('status').textContent = 'Updates automatically several times a day';
+    if (!(D && D.errors && D.errors.length)) document.getElementById('status').textContent = 'Updates automatically several times a day';
     return;
   }
   const s = await res.json();

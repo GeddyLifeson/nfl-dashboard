@@ -21,6 +21,8 @@ Full outputs are in the `*_results.txt` files next to this one.
 
 ## Team rating (teamrate.py)
 
+The inputs, weights and test of the live rating changed on 2026-12-23: see `structure_2026-12.md`. The November study is kept below.
+
 Every play since 1999 goes into a bucket: dropbacks that did not end in a turnover, designed runs, interceptions,
 lost fumbles, penalties, field goals, punts, kickoffs, plus successful plays above average, points, and the capped
 final margin (blowouts past 21 count as 21). Each bucket is in expected points per game, adjusted for opponents
@@ -48,7 +50,7 @@ For scale only, never used in the fit: the closing line's error on 2014-24 is 16
 
 ## Last season: sliding window (2026-12-07)
 
-Marlon's rule: last season should fade out week by week as this season's games are played. Preseason is all of
+The owner's rule: last season should fade out week by week as this season's games are played. Preseason is all of
 last season; each week played drops one week of last season; after week 18 only this season counts. Before, last
 season was a fixed starting point (half of last season's final rating, worth 9 games for the team rating and 8
 games / 200 plays for the picks), so it was still about 47% of the team rating's weight in week 13 and never
@@ -89,12 +91,13 @@ win-total rating (picks only) and player cards.
 - Linebackers with at least one sack or QB hit per five tackles are rated as edge rushers (the stat file labels
   both kinds "LB").
 - OVR = 72 for an average qualifier, 9 per standard deviation.
+- Since 2026-12: a defender's value is what he is expected to make per game from here, fitted on 2013-2024 from those
+  steadied rates and his share of snaps. Every player also has a likely rank range (80%). See `players_2026-12.md`.
 
-Test on 2023-2025 (not used above): rate after week 8, compare with weeks 9+. Rank correlation, new vs old:
-ahead on 13 of 21 measures. Clearly better on defenders' plays made (DL 0.62 vs 0.43, CB 0.59 vs 0.45, EDGE 0.62
-vs 0.57), RB yards (0.52 vs 0.44) and WR yards and EPA per game (0.67 vs 0.61, 0.41 vs 0.39). About level for QBs
-(0.463 vs 0.462). Behind on sacks per game for EDGE and DL (the old score was mostly sacks) and on raw passes
-defended for CB and S. Neither rating predicts kickers (0.04-0.12).
+Test on 2023-2025: rate after week 8, compare with weeks 9+, defenders' lines fitted on 2013-2022. Rank correlation,
+new vs the old position score: ahead on 13 of 21 measures. Sacks per game are now ahead for EDGE (0.57 vs 0.54) and
+DL (0.38 vs 0.37). Behind by 0.01 or less on passes defended for CB and S, LB plays made and one RB measure; further
+behind on LB stops (0.73 vs 0.74), TE yards (0.56 vs 0.57) and kicker accuracy, which neither rating predicts.
 
 Limits that no formula fixes with public data: no coverage or blocking grades, so corners who are never thrown
 at and all offensive linemen cannot be rated properly; pressures are not recorded, only sacks and hits.
@@ -118,3 +121,9 @@ It still uses book win totals as one input; removing them costs it nothing measu
 
 1999 is the first season with play-by-play. Team seasons use that season's games only. Player seasons are compared
 with the same position that same year. Careers before 1999 are cut off at 1999. Regular season only.
+
+## Injuries part (2026-12-23)
+
+Regulars at other positions who are out for the next game, or have left the team, now count against it (0.61 points each). Walk-forward error
+2014-24: 170.70 against 171.43, difference -0.73 (-1.24 to -0.24). A new quarterback estimate, removing the
+quarterback double count, roster continuity and coaching changes did not hold up. Details: `personnel_2026-12.md`.

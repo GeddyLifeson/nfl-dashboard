@@ -13,7 +13,7 @@ def load_games(path='data/games.csv'):
     for r in csv.DictReader(open(path)):
         played = r['home_score'] != ''
         games.append(dict(
-            id=r['game_id'], season=int(r['season']), week=int(r['week']), day=r['gameday'],
+            id=r['game_id'], season=int(r['season']), week=int(r['week']), day=r['gameday'], time=r.get('gametime') or '',
             away=r['away_team'], home=r['home_team'], neutral=r['location'] == 'Neutral',
             margin=int(r['home_score']) - int(r['away_score']) if played else None,
             spread=float(r['spread_line']) if r['spread_line'] else None))

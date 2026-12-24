@@ -1,9 +1,10 @@
-"""Kicker and team defense (DEF) projections for Marlon's Sleeper league scoring.
+"""Kicker and team defense (DEF) projections for the owner's Sleeper league scoring.
 
 Kicker features: recency-weighted kicker points (last season as a 3-game prior), the team's implied points from the
-betting total and spread, dome, wind and cold.
+betting total and spread, dome.
 Defense features: recency-weighted DEF points, the opponent's implied points, the opponent offense's recent
-giveaways (interceptions + fumbles lost) and sacks taken per game, home, wind.
+giveaways (interceptions + fumbles lost) and sacks taken per game, home, dome.
+No observed weather: it is not known before kickoff.
 A ridge regression per type, fit on 2017-2024 and tested on 2025 and 2026 against the recency-weighted average.
 
 Usage: python fantasy_kdst.py backtest | week [SEASON WEEK]
@@ -96,15 +97,15 @@ class TeamData:
             den += PRIOR_GAMES
         return num / den if den else None
 
-    K_FEAT = ['pts', 'implied', 'dome', 'wind', 'cold']
-    D_FEAT = ['pts', 'opp_implied', 'opp_give', 'opp_sacked', 'home', 'wind']
+    K_FEAT = ['pts', 'implied', 'dome']
+    D_FEAT = ['pts', 'opp_implied', 'opp_give', 'opp_sacked', 'home', 'dome']
 
     def k_features(self, pid, s, w, team):
         g = self.games.get((s, w, team))
         p = self.wavg(self.k[pid], s, w, 'pts')
         if not g or p is None:
             return None
-        return {'pts': p, 'implied': g['implied'] or 22.0, 'dome': 0.0 if g['outdoor'] else 1.0, 'wind': g['wind'], 'cold': g['cold']}
+        return {'pts': p, 'implied': g['implied'] or 22.0, 'dome': 0.0 if g['outdoor'] else 1.0}
 
     def d_features(self, team, s, w):
         g = self.games.get((s, w, team))
@@ -116,7 +117,7 @@ class TeamData:
         sacked = self.wavg(self.off[g['opp']], s, w, 'sacked')
         return {'pts': p, 'opp_implied': (og['implied'] if og and og['implied'] is not None else 22.0),
                 'opp_give': 1.3 if give is None else give, 'opp_sacked': 2.5 if sacked is None else sacked,
-                'home': g['home'], 'wind': g['wind']}
+                'home': g['home'], 'dome': 0.0 if g['outdoor'] else 1.0}
 
     def rows(self, kind, season):
         out = []

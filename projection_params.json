@@ -1,166 +1,315 @@
 {
- "made": "2026-10-26",
+ "made": "2026-12-23",
  "tuned_on": [
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
   2023,
   2024
  ],
  "tested_on": 2025,
- "params": {
-  "QB passing_yards": [
-   0.85,
-   0.0,
-   0.5
-  ],
-  "QB passing_tds": [
-   0.85,
-   0.0,
-   0.0
-  ],
-  "QB passing_interceptions": [
-   0.85,
-   2.0,
-   0.5
-  ],
-  "QB rushing_yards": [
-   1.0,
-   2.0,
-   0.0
-  ],
-  "WR receptions": [
-   0.85,
-   2.0,
-   0.0
-  ],
-  "WR receiving_yards": [
-   1.0,
-   2.0,
-   0.0
-  ],
-  "WR receiving_tds": [
-   1.0,
-   0.0,
-   0.0
-  ],
-  "TE receptions": [
-   0.85,
-   2.0,
-   0.0
-  ],
-  "TE receiving_yards": [
-   1.0,
-   2.0,
-   0.0
-  ],
-  "TE receiving_tds": [
-   1.0,
-   0.0,
-   0.0
-  ],
-  "RB rushing_yards": [
-   0.85,
-   2.0,
-   0.5
-  ],
-  "RB rushing_tds": [
-   0.7,
-   0.0,
-   0.0
-  ],
-  "RB receptions": [
-   1.0,
-   2.0,
-   0.5
-  ],
-  "RB receiving_yards": [
-   1.0,
-   2.0,
-   0.5
-  ]
- },
  "test": {
   "QB passing_yards": {
-   "n": 481,
-   "model_mae": 66.17,
-   "season_avg_mae": 67.85,
+   "n": 426,
+   "model_mae": 57.12,
+   "season_avg_mae": 61.04,
+   "model_rmse": 71.98,
+   "season_avg_rmse": 77.33,
    "better": true
   },
   "QB passing_tds": {
-   "n": 481,
+   "n": 426,
    "model_mae": 0.97,
-   "season_avg_mae": 0.96,
-   "better": false
+   "season_avg_mae": 1.03,
+   "model_rmse": 1.18,
+   "season_avg_rmse": 1.25,
+   "better": true
   },
   "QB passing_interceptions": {
-   "n": 481,
-   "model_mae": 0.65,
-   "season_avg_mae": 0.66,
+   "n": 426,
+   "model_mae": 0.67,
+   "season_avg_mae": 0.69,
+   "model_rmse": 0.8,
+   "season_avg_rmse": 0.88,
    "better": true
   },
   "QB rushing_yards": {
-   "n": 481,
-   "model_mae": 11.67,
-   "season_avg_mae": 11.81,
+   "n": 426,
+   "model_mae": 11.55,
+   "season_avg_mae": 11.75,
+   "model_rmse": 15.12,
+   "season_avg_rmse": 15.72,
    "better": true
   },
   "RB rushing_yards": {
-   "n": 1264,
-   "model_mae": 18.85,
-   "season_avg_mae": 18.64,
-   "better": false
+   "n": 983,
+   "model_mae": 23.37,
+   "season_avg_mae": 23.4,
+   "model_rmse": 32.24,
+   "season_avg_rmse": 33.1,
+   "better": true
   },
   "RB rushing_tds": {
-   "n": 1264,
-   "model_mae": 0.34,
-   "season_avg_mae": 0.33,
-   "better": false
+   "n": 983,
+   "model_mae": 0.45,
+   "season_avg_mae": 0.44,
+   "model_rmse": 0.61,
+   "season_avg_rmse": 0.64,
+   "better": true
   },
   "RB receptions": {
-   "n": 1264,
-   "model_mae": 1.01,
-   "season_avg_mae": 1.01,
+   "n": 983,
+   "model_mae": 1.2,
+   "season_avg_mae": 1.22,
+   "model_rmse": 1.55,
+   "season_avg_rmse": 1.61,
    "better": true
   },
   "RB receiving_yards": {
-   "n": 1264,
-   "model_mae": 9.59,
-   "season_avg_mae": 9.68,
+   "n": 983,
+   "model_mae": 11.49,
+   "season_avg_mae": 11.9,
+   "model_rmse": 15.94,
+   "season_avg_rmse": 16.83,
    "better": true
   },
   "WR receptions": {
-   "n": 1919,
-   "model_mae": 1.33,
-   "season_avg_mae": 1.34,
+   "n": 1466,
+   "model_mae": 1.58,
+   "season_avg_mae": 1.62,
+   "model_rmse": 2.0,
+   "season_avg_rmse": 2.08,
    "better": true
   },
   "WR receiving_yards": {
-   "n": 1919,
-   "model_mae": 20.41,
-   "season_avg_mae": 20.6,
+   "n": 1466,
+   "model_mae": 24.37,
+   "season_avg_mae": 25.08,
+   "model_rmse": 31.37,
+   "season_avg_rmse": 32.6,
    "better": true
   },
   "WR receiving_tds": {
-   "n": 1919,
-   "model_mae": 0.29,
-   "season_avg_mae": 0.29,
+   "n": 1466,
+   "model_mae": 0.37,
+   "season_avg_mae": 0.36,
+   "model_rmse": 0.48,
+   "season_avg_rmse": 0.52,
    "better": true
   },
   "TE receptions": {
-   "n": 976,
-   "model_mae": 1.22,
-   "season_avg_mae": 1.24,
+   "n": 619,
+   "model_mae": 1.56,
+   "season_avg_mae": 1.62,
+   "model_rmse": 2.0,
+   "season_avg_rmse": 2.07,
    "better": true
   },
   "TE receiving_yards": {
-   "n": 976,
-   "model_mae": 15.06,
-   "season_avg_mae": 15.2,
+   "n": 619,
+   "model_mae": 19.22,
+   "season_avg_mae": 19.69,
+   "model_rmse": 25.32,
+   "season_avg_rmse": 26.21,
    "better": true
   },
   "TE receiving_tds": {
-   "n": 976,
-   "model_mae": 0.29,
-   "season_avg_mae": 0.29,
+   "n": 619,
+   "model_mae": 0.38,
+   "season_avg_mae": 0.37,
+   "model_rmse": 0.53,
+   "season_avg_rmse": 0.56,
    "better": true
   }
+ },
+ "coef": {
+  "QB passing_yards": [
+   76.238638,
+   0.253013,
+   0.17152,
+   0.015048,
+   0.131738,
+   0.002121,
+   0.097198,
+   -0.338916,
+   0.506505,
+   0.0,
+   0.201428
+  ],
+  "QB passing_tds": [
+   0.293168,
+   0.66288,
+   0.11592,
+   -0.011064,
+   0.06377,
+   -0.211852,
+   -0.138536,
+   -0.570376,
+   0.591483,
+   0.002195,
+   0.081216
+  ],
+  "QB passing_interceptions": [
+   0.444917,
+   0.089042,
+   -0.088654,
+   -0.008377,
+   0.049947,
+   0.153501,
+   0.130559,
+   -0.310283,
+   0.842562,
+   0.0,
+   0.091051
+  ],
+  "QB rushing_yards": [
+   0.196336,
+   0.484096,
+   0.113287,
+   0.003553,
+   0.134508,
+   0.207692,
+   0.107503,
+   -0.473069,
+   0.276299,
+   0.0,
+   0.031492
+  ],
+  "WR receptions": [
+   0.233578,
+   0.354703,
+   0.014737,
+   -0.010225,
+   0.120891,
+   0.158198,
+   0.281225,
+   -0.109968,
+   0.086597,
+   0.0,
+   0.138226
+  ],
+  "WR receiving_yards": [
+   2.676741,
+   0.317219,
+   -0.012495,
+   -0.03273,
+   0.134478,
+   0.329519,
+   0.1779,
+   -0.141311,
+   0.174213,
+   0.0,
+   0.130275
+  ],
+  "WR receiving_tds": [
+   0.008192,
+   0.351427,
+   0.03922,
+   -0.027092,
+   0.115547,
+   -0.220192,
+   -0.039335,
+   -0.424863,
+   0.47137,
+   0.004485,
+   0.047061
+  ],
+  "TE receptions": [
+   0.160312,
+   0.337656,
+   0.013882,
+   -0.003601,
+   0.129033,
+   0.271918,
+   0.219245,
+   -0.480532,
+   0.424598,
+   0.0,
+   0.076139
+  ],
+  "TE receiving_yards": [
+   1.793624,
+   0.330898,
+   -0.133428,
+   -0.021098,
+   0.168893,
+   0.426967,
+   0.180346,
+   -0.321374,
+   0.220776,
+   0.0,
+   0.098816
+  ],
+  "TE receiving_tds": [
+   0.033404,
+   0.363012,
+   0.030247,
+   -0.000684,
+   0.077072,
+   -0.159613,
+   -0.035718,
+   -0.795192,
+   0.863182,
+   0.004318,
+   0.073475
+  ],
+  "RB rushing_yards": [
+   3.141508,
+   0.190338,
+   -0.10864,
+   0.040238,
+   0.095145,
+   0.395668,
+   0.321719,
+   -0.123677,
+   0.055521,
+   0.0,
+   0.334921
+  ],
+  "RB rushing_tds": [
+   -0.008914,
+   0.040651,
+   0.002849,
+   0.004886,
+   0.129626,
+   0.015973,
+   0.15087,
+   -0.191192,
+   0.337559,
+   0.004966,
+   0.105193
+  ],
+  "RB receptions": [
+   0.265714,
+   0.170322,
+   -0.023709,
+   -0.031355,
+   0.155006,
+   0.217672,
+   0.374097,
+   -0.177175,
+   0.201894,
+   0.0,
+   0.167504
+  ],
+  "RB receiving_yards": [
+   1.888058,
+   0.096295,
+   -0.048657,
+   -0.013832,
+   0.163938,
+   0.41443,
+   0.245368,
+   -0.280387,
+   0.419097,
+   0.0,
+   0.153406
+  ]
  }
 }

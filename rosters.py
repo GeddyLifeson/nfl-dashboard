@@ -44,6 +44,10 @@ def by_pfr(season):
     return {r['pfr_id']: team for r, team in resolve(_rows(season)) if r['pfr_id']}
 
 
+def pfr_to_gsis(season):
+    return {r['pfr_id']: r['gsis_id'] for r in _rows(season) if r['pfr_id'] and r['gsis_id']}
+
+
 def latest_week(season):
     return max(int(r['week']) for r in _rows(season))
 

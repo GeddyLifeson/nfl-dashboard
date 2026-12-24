@@ -25,12 +25,26 @@ KEEP_CREDITS = 150          # leave this many for SAM's own scheduled runs
 MARKET = {'h2h': 'ML', 'spreads': 'spread', 'totals': 'total'}
 
 
-def due(prev, now):
+def due(prev, now, credits):
     if not prev:
         return True
     age = (now - datetime.datetime.fromisoformat(prev['updated'])).total_seconds() / 3600
     sunday = now.astimezone(ZoneInfo('America/Chicago')).weekday() == 6
-    return age >= (5 if sunday else 44) and prev.get('remaining', 999) > KEEP_CREDITS
+    if age < (5 if sunday else 44):
+        return False
+    left = prev.get('remaining', 999)
+    return (left if left > KEEP_CREDITS else credits()) > KEEP_CREDITS   # the saved count goes stale when the quota resets
+
+
+def credits_left(key):
+    """Credits left now, read from the sports list, which costs none (the-odds-api.com/liveapi/guides/v4)."""
+    with urllib.request.urlopen('https://api.the-odds-api.com/v4/sports/?apiKey=' + key, timeout=30) as r:
+        return int(float(r.headers.get('x-requests-remaining') or 0))
+
+
+def not_started(games, field, now):
+    """In-play prices differ between books by the second, so a started game is dropped."""
+    return [g for g in games if datetime.datetime.fromisoformat(g[field].replace('Z', '+00:00')) > now]
 
 
 def fair(prices):
@@ -55,7 +69,7 @@ def fair(prices):
 
 def legs(event):
     """Flat leg list: one entry per market, side and line, with fair chance and each US book's price."""
-    groups = {}                                     # (market, line key) -> {side: {book: price}}
+    groups = {}                                     # (market, home team's line or the total) -> {side: {book: price}}
     for bk in event.get('bookmakers', []):
         book = BOOKS.get(bk['key'])
         if not book:
@@ -64,7 +78,7 @@ def legs(event):
             kind = MARKET.get(m['key'])
             for o in m['outcomes']:
                 if kind == 'spread':
-                    key, side, line = (kind, abs(o['point'])), o['name'], o['point']
+                    key, side, line = (kind, o['point'] if o['name'] == event['home_team'] else -o['point']), o['name'], o['point']
                 elif kind == 'total':
                     key, side, line = (kind, o['point']), o['name'], o['point']
                 else:
@@ -72,9 +86,12 @@ def legs(event):
                 g = groups.setdefault(key, {})
                 g.setdefault((side, line), {})[book] = o['price']
     out = []
-    for (kind, _), sides in groups.items():
+    posted = lambda key: sum(len(p) for p in groups.get(key, {}).values())
+    for (kind, pt), sides in groups.items():
         if len(sides) != 2:
             continue                                # e.g. one book's -3 against another's +3.5
+        if kind == 'spread' and pt and (posted((kind, -pt)), -pt) > (posted((kind, pt)), pt):
+            continue                                # books split on the favorite: the page shows one pair per number, so keep the one more books post
         f, src = fair({k: v for k, v in sides.items()})
         for (side, line), prices in sides.items():
             us = {b: p for b, p in prices.items() if b != 'Pinnacle'}
@@ -93,8 +110,9 @@ def main(force=False):
     if not key:
         print('odds: no ODDS_API_KEY secret, parlay builder keeps its last odds')
         return
-    if not force and not due(prev, now):
+    if not force and not due(prev, now, lambda: credits_left(key)):
         if prev:                                    # Gemini is free: refresh its prices on every run
+            prev['games'] = not_started(prev['games'], 'start', now)
             n = add_gemini(prev['games'])
             prev['gemini_updated'] = now.isoformat(timespec='seconds')
             save(prev)
@@ -104,7 +122,7 @@ def main(force=False):
         events = json.load(r)
         remaining = int(float(r.headers.get('x-requests-remaining') or 0))
     games = []
-    for e in sorted(events, key=lambda e: e['commence_time']):
+    for e in sorted(not_started(events, 'commence_time', now), key=lambda e: e['commence_time']):
         ls = legs(e)
         if ls:
             games.append(dict(id=e['id'], home=e['home_team'], away=e['away_team'], start=e['commence_time'], legs=ls))

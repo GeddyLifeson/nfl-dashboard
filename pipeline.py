@@ -1,6 +1,6 @@
 """Refresh everything the app shows and write site/data.json.
 Run: python pipeline.py   (the app's Refresh button and the scheduled tasks call this)"""
-import contextlib, datetime, io, json, os, sys
+import contextlib, datetime, glob, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -22,6 +22,36 @@ def step(label, fn):
         return f"{label}: {'; '.join(skipped)}" if skipped else None
     except (Exception, SystemExit) as e:              # fetch.py refuses a bad download with sys.exit
         return f"{label}: {type(e).__name__}: {e}"
+
+
+def scorecard(season):
+    """This season's picks, as last shown before kickoff, against the results: record, average miss, and how often favorites won at each win chance."""
+    games = load_games()
+    margin = {g['id']: g['margin'] for g in games if g['season'] == season and g['margin'] is not None}
+    rows = []
+    for i, p in build.archived_picks(games).items():
+        if i in margin:
+            home = p['home_margin'] > 0
+            rows.append(dict(week=p['week'], p=p['home_win'] if home else 1 - p['home_win'], won=None if margin[i] == 0 else home == (margin[i] > 0),
+                             miss=abs(p['home_margin'] - margin[i]), line=p['line'], line_miss=None if p['line'] is None else abs(p['line'] - margin[i]),
+                             line_won=None if not p['line'] or margin[i] == 0 else (p['line'] > 0) == (margin[i] > 0)))
+    if not rows:
+        return None
+    graded = [r for r in rows if r['won'] is not None]
+    mean = lambda xs: round(sum(xs) / len(xs), 4) if xs else None
+    record = lambda rs, k='won': dict(right=sum(r[k] is True for r in rs), wrong=sum(r[k] is False for r in rs))
+    both = [r for r in rows if r['line'] is not None]
+    bands = [(lo, hi, [r for r in graded if lo <= r['p'] < hi]) for lo, hi in ((0, 0.6), (0.6, 0.7), (0.7, 0.8), (0.8, 1.01))]
+    return dict(**record(rows), ties=len(rows) - len(graded), brier=mean([(r['p'] - r['won']) ** 2 for r in graded]),
+                miss=mean([r['miss'] for r in both]), line_miss=mean([r['line_miss'] for r in both]), line=record(both, 'line_won'), line_games=len(both),
+                bands=[dict(lo=round(100 * lo) or 50, hi=min(round(100 * hi), 100), games=len(rs), said=mean([r['p'] for r in rs]), won=mean([r['won'] for r in rs])) for lo, hi, rs in bands if rs],
+                weeks=[dict(week=w, **record([r for r in rows if r['week'] == w]), miss=mean([r['miss'] for r in rows if r['week'] == w])) for w in sorted({r['week'] for r in rows})])
+
+
+def rank_history(season):
+    """Every saved weekly ranking: the weeks, and each team's rank in them (None where a week has no rank for it)."""
+    files = [json.load(open(p)) for p in sorted(glob.glob(f'history/{season}-w*.json'))]
+    return dict(weeks=[f['week'] for f in files], ranks={t: [f['ranks'].get(t) for f in files] for t in sorted({t for f in files for t in f['ranks']})})
 
 
 def recent_results(season):
@@ -127,6 +157,17 @@ def main():
     pl_p = json.load(open('player_params.json')) if os.path.exists('player_params.json') else None
     ratings_info = dict(team={k: tr_p[k] for k in ('trained_on', 'tested_on', 'test', 'book_inputs')} if tr_p else None,
                         players={k: pl_p[k] for k in ('trained_on', 'tested_on', 'test')} if pl_p else None)
+    season_so_far, playoffs = {}, []
+
+    def history_step():
+        season_so_far.update(scorecard=scorecard(season), rank_history=rank_history(season))
+
+    def playoff_step():                               # playoff chances from the ratings (simulate.py)
+        import simulate
+        for p, tier in zip(power, simulate.tiers(power)):
+            p['tier'] = tier
+        playoffs.extend(simulate.run(league))
+    errors += [e for e in (step('season so far', history_step), step('playoff chances', playoff_step)) if e]
     fantasy = {}
 
     def fantasy_step():                               # Sleeper league lineup, bench, waivers (fantasy_league.py)
@@ -142,7 +183,7 @@ def main():
         model=dict(game=params.get('tested', {}), lineup=dict(train=lw.get('train'), test=lw.get('test'), weights=lw.get('weights')),
                    projections=pp.get('test', {}), blend=blend,
                    sam=dict({k: sam[k] for k in ('trained_on', 'tested_on', 'test')}, nfelo={k: bench[k] for k in ('nfelo_model', 'nfelo_blend') if k in bench}) if sam else None, pick_record=league.get('pick_record'), ratings=ratings_info),
-        fantasy=fantasy or None,
+        playoffs=playoffs, **season_so_far, fantasy=fantasy or None,
         errors=errors)
     os.makedirs('site', exist_ok=True)
     with open('site/data.json.tmp', 'w', encoding='utf-8') as f:

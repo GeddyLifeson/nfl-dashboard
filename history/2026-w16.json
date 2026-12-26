@@ -12,8 +12,8 @@
   "DET": 8,
   "CAR": 9,
   "MIN": 10,
-  "LAR": 11,
-  "DEN": 12,
+  "DEN": 11,
+  "LAR": 12,
   "GB": 13,
   "DAL": 14,
   "NE": 15,
@@ -36,38 +36,38 @@
   "MIA": 32
  },
  "ratings": {
-  "SF": 8.62,
-  "BUF": 8.42,
-  "JAX": 6.34,
-  "KC": 6.16,
-  "CIN": 5.74,
-  "CHI": 5.01,
-  "SEA": 4.44,
-  "DET": 4.4,
-  "CAR": 2.93,
-  "MIN": 2.88,
-  "LAR": 2.45,
-  "DEN": 1.9,
-  "GB": 1.8,
-  "DAL": 0.85,
-  "NE": 0.72,
-  "HOU": -0.41,
-  "PIT": -0.51,
-  "TB": -0.74,
-  "NYJ": -1.19,
-  "WAS": -1.22,
-  "BAL": -1.59,
-  "CLE": -1.67,
-  "NYG": -2.35,
-  "NO": -3.45,
-  "TEN": -3.63,
-  "IND": -3.77,
-  "LV": -5.21,
-  "LAC": -5.62,
-  "ATL": -5.84,
-  "PHI": -8.06,
-  "ARI": -8.1,
-  "MIA": -9.28
+  "SF": 8.59,
+  "BUF": 8.54,
+  "JAX": 6.31,
+  "KC": 6.13,
+  "CIN": 5.71,
+  "CHI": 4.98,
+  "SEA": 4.62,
+  "DET": 4.37,
+  "CAR": 2.9,
+  "MIN": 2.85,
+  "DEN": 2.74,
+  "LAR": 2.35,
+  "GB": 1.77,
+  "DAL": 0.82,
+  "NE": 0.48,
+  "HOU": -0.44,
+  "PIT": -0.54,
+  "TB": -0.77,
+  "NYJ": -1.22,
+  "WAS": -1.25,
+  "BAL": -1.62,
+  "CLE": -1.7,
+  "NYG": -2.38,
+  "NO": -3.48,
+  "TEN": -3.66,
+  "IND": -3.8,
+  "LV": -5.24,
+  "LAC": -5.65,
+  "ATL": -5.87,
+  "PHI": -8.09,
+  "ARI": -8.13,
+  "MIA": -9.31
  },
  "upcoming": [
   {
@@ -231,7 +231,7 @@
   },
   {
    "id": "2026_16_CIN_IND",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-26",
@@ -285,7 +285,7 @@
   },
   {
    "id": "2026_16_WAS_MIN",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-26",
@@ -293,13 +293,13 @@
    "home": "MIN",
    "neutral": false,
    "home_margin": 6.7,
-   "home_win": 0.691,
+   "home_win": 0.69,
    "line": 7.0,
    "results_margin": 7.6,
    "lineup_margin": 7.1,
    "model": "SAM",
    "factors": {
-    "rate": 4.18,
+    "rate": 4.17,
     "home": 2.24,
     "qb": 0.0,
     "miss": 0.24
@@ -338,7 +338,7 @@
   },
   {
    "id": "2026_16_TB_ATL",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -388,7 +388,7 @@
   },
   {
    "id": "2026_16_CLE_BAL",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -438,7 +438,7 @@
   },
   {
    "id": "2026_16_LAC_MIA",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -491,7 +491,7 @@
   },
   {
    "id": "2026_16_ARI_NO",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -545,28 +545,28 @@
   },
   {
    "id": "2026_16_NE_NYJ",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
    "away": "NE",
    "home": "NYJ",
    "neutral": false,
-   "home_margin": 1.9,
-   "home_win": 0.557,
+   "home_margin": 2.1,
+   "home_win": 0.563,
    "line": 3.0,
    "results_margin": -4.0,
    "lineup_margin": -0.5,
    "model": "SAM",
    "factors": {
-    "rate": -2.35,
+    "rate": -2.14,
     "home": 2.24,
     "qb": 1.84,
     "miss": 0.18
    },
    "sam_market": {
-    "margin": 2.7,
-    "win": 0.598,
+    "margin": 2.8,
+    "win": 0.599,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -594,7 +594,7 @@
   },
   {
    "id": "2026_16_CAR_PIT",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -603,7 +603,7 @@
    "neutral": false,
    "home_margin": -1.7,
    "home_win": 0.449,
-   "line": -3.0,
+   "line": -2.5,
    "results_margin": 2.5,
    "lineup_margin": 3.5,
    "model": "SAM",
@@ -614,8 +614,8 @@
     "miss": 0.78
    },
    "sam_market": {
-    "margin": -2.7,
-    "win": 0.404,
+    "margin": -2.3,
+    "win": 0.417,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -646,7 +646,7 @@
   },
   {
    "id": "2026_16_TEN_LV",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -697,7 +697,7 @@
   },
   {
    "id": "2026_16_SF_KC",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -706,7 +706,7 @@
    "neutral": false,
    "home_margin": -0.9,
    "home_win": 0.472,
-   "line": -3.0,
+   "line": -2.5,
    "results_margin": -0.1,
    "lineup_margin": 0.1,
    "model": "SAM",
@@ -717,8 +717,8 @@
     "miss": 0.97
    },
    "sam_market": {
-    "margin": -2.5,
-    "win": 0.41,
+    "margin": -2.1,
+    "win": 0.424,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -745,7 +745,7 @@
   },
   {
    "id": "2026_16_JAX_DAL",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-27",
@@ -796,7 +796,7 @@
   },
   {
    "id": "2026_16_NYG_DET",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-28",
@@ -806,8 +806,8 @@
    "home_margin": 8.9,
    "home_win": 0.746,
    "line": 6.0,
-   "results_margin": 8.1,
-   "lineup_margin": 8.3,
+   "results_margin": 8.2,
+   "lineup_margin": 8.4,
    "model": "SAM",
    "factors": {
     "rate": 7.08,
@@ -849,7 +849,7 @@
   },
   {
    "id": "2026_17_BAL_CIN",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2026-12-31",
@@ -863,7 +863,7 @@
    "lineup_margin": 8.2,
    "model": "SAM",
    "factors": {
-    "rate": 6.7,
+    "rate": 6.71,
     "home": 2.24,
     "qb": 0.0,
     "miss": 1.05
@@ -898,7 +898,7 @@
   },
   {
    "id": "2026_17_WAS_JAX",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-02",
@@ -951,7 +951,7 @@
   },
   {
    "id": "2026_17_KC_LAC",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-02",
@@ -1002,7 +1002,7 @@
   },
   {
    "id": "2026_17_NO_ATL",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1054,7 +1054,7 @@
   },
   {
    "id": "2026_17_SEA_CAR",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1063,9 +1063,9 @@
    "neutral": false,
    "home_margin": 0.5,
    "home_win": 0.515,
-   "line": -3.5,
-   "results_margin": -3.9,
-   "lineup_margin": -5.3,
+   "line": null,
+   "results_margin": -4.0,
+   "lineup_margin": -5.4,
    "model": "SAM",
    "factors": {
     "rate": -1.45,
@@ -1073,11 +1073,7 @@
     "qb": 0.0,
     "miss": -0.28
    },
-   "sam_market": {
-    "margin": -2.6,
-    "win": 0.408,
-    "weight_on_sam": 0.231
-   },
+   "sam_market": null,
    "lineup": {
     "CAR": {
      "points": -2.5,
@@ -1107,7 +1103,7 @@
   },
   {
    "id": "2026_17_IND_CLE",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1159,7 +1155,7 @@
   },
   {
    "id": "2026_17_NYG_DAL",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1210,7 +1206,7 @@
   },
   {
    "id": "2026_17_BUF_MIA",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1220,8 +1216,8 @@
    "home_margin": -15.7,
    "home_win": 0.12,
    "line": null,
-   "results_margin": -11.6,
-   "lineup_margin": -11.9,
+   "results_margin": -11.7,
+   "lineup_margin": -12.0,
    "model": "SAM",
    "factors": {
     "rate": -16.55,
@@ -1257,7 +1253,7 @@
   },
   {
    "id": "2026_17_MIN_NYJ",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1306,7 +1302,7 @@
   },
   {
    "id": "2026_17_LA_TB",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1315,9 +1311,9 @@
    "neutral": false,
    "home_margin": -1.0,
    "home_win": 0.471,
-   "line": -4.5,
-   "results_margin": -2.7,
-   "lineup_margin": 0.3,
+   "line": null,
+   "results_margin": -2.6,
+   "lineup_margin": 0.4,
    "model": "SAM",
    "factors": {
     "rate": -4.34,
@@ -1325,11 +1321,7 @@
     "qb": 0.0,
     "miss": 1.12
    },
-   "sam_market": {
-    "margin": -3.7,
-    "win": 0.37,
-    "weight_on_sam": 0.231
-   },
+   "sam_market": null,
    "lineup": {
     "TB": {
      "points": -0.4,
@@ -1357,7 +1349,7 @@
   },
   {
    "id": "2026_17_PIT_TEN",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1367,8 +1359,8 @@
    "home_margin": -0.2,
    "home_win": 0.493,
    "line": -2.5,
-   "results_margin": -5.4,
-   "lineup_margin": -5.4,
+   "results_margin": -5.3,
+   "lineup_margin": -5.3,
    "model": "SAM",
    "factors": {
     "rate": -2.29,
@@ -1409,7 +1401,7 @@
   },
   {
    "id": "2026_17_LV_ARI",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1461,7 +1453,7 @@
   },
   {
    "id": "2026_17_DET_CHI",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1514,7 +1506,7 @@
   },
   {
    "id": "2026_17_PHI_SF",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -1566,21 +1558,21 @@
   },
   {
    "id": "2026_17_DEN_NE",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "DEN",
    "home": "NE",
    "neutral": false,
-   "home_margin": -1.7,
-   "home_win": 0.45,
+   "home_margin": -1.9,
+   "home_win": 0.444,
    "line": null,
-   "results_margin": 1.6,
-   "lineup_margin": -0.8,
+   "results_margin": 1.7,
+   "lineup_margin": -0.7,
    "model": "SAM",
    "factors": {
-    "rate": -2.3,
+    "rate": -2.5,
     "home": 2.24,
     "qb": -1.84,
     "miss": 0.21
@@ -1614,7 +1606,7 @@
   },
   {
    "id": "2026_17_HOU_GB",
-   "made": "2026-12-25T22:35:13+00:00",
+   "made": "2026-12-26T05:02:08+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-04",

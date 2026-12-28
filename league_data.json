@@ -90,20 +90,20 @@
    "move": 0,
    "record": "13-2",
    "gp": 15,
-   "rating": 9.18,
+   "rating": 9.39,
    "score_rating": 6.7,
    "margin": 7.9,
-   "sos": 0.2,
-   "sos_rank": 11,
-   "sow": 5.71,
+   "sos": 0.3,
+   "sos_rank": 10,
+   "sow": 5.72,
    "sow_rank": 1,
    "sow_best": {
     "opp": "DEN",
-    "value": 0.65
+    "value": 0.66
    },
    "sow_worst": {
     "opp": "NE",
-    "value": -0.58
+    "value": -0.57
    },
    "off_avg": 9.9,
    "def_avg": 24.5,
@@ -398,15 +398,15 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 7.58,
+   "off_pts": 7.57,
    "def_pts": 0.28,
    "parts": {
     "Offense": 4.54,
     "Defense": 0.28,
-    "Special teams": 0.64,
+    "Special teams": 0.63,
     "Penalties": -0.06,
-    "Quarterback": 3.04,
-    "Injuries": 0.75
+    "Quarterback": 3.03,
+    "Injuries": 0.97
    },
    "buckets": {
     "o_drop": 3.24,
@@ -434,369 +434,14 @@
    ]
   },
   {
-   "team": "San Francisco 49ers",
-   "abbr": "SF",
-   "pos": 2,
-   "prev_pos": 2,
-   "move": 0,
-   "record": "13-2",
-   "gp": 15,
-   "rating": 7.29,
-   "score_rating": 6.4,
-   "margin": 9.1,
-   "sos": -0.7,
-   "sos_rank": 24,
-   "sow": 5.18,
-   "sow_rank": 2,
-   "sow_best": {
-    "opp": "SEA",
-    "value": 0.71
-   },
-   "sow_worst": {
-    "opp": "ATL",
-    "value": -0.63
-   },
-   "off_avg": 8.9,
-   "def_avg": 10.7,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "30.8",
-     "rank": 3,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "365.0",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.542",
-     "rank": 2,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "4.0",
-     "rank": 1,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "27.8",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "128.6",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.2",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "28.4",
-     "rank": 28,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "236.4",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "51.9",
-     "rank": 1,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "50.0",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "20.6",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.0",
-     "rank": 11,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "5.0",
-     "rank": 1,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "48.6",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "18.6",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "297.2",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.292",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.6",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "26.6",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "97.6",
-     "rank": 11,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.6",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "34.8",
-     "rank": 21,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "199.6",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "40.8",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "55.6",
-     "rank": 20,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "17.0",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.4",
-     "rank": 14,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "2.2",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.6",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "0.4",
-     "rank": 12,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Brock Purdy",
-    "qb1rate": 119.3,
-    "qb1ypa": 8.4,
-    "qbrate": 119.3,
-    "qbsack": 2.1,
-    "hon": 13
-   },
-   "rating_model": "SAM team rating",
-   "rating_sd": 3.21,
-   "off_pts": 7.24,
-   "def_pts": 0.8,
-   "parts": {
-    "Offense": 4.28,
-    "Defense": 0.8,
-    "Special teams": -0.71,
-    "Penalties": -0.1,
-    "Quarterback": 2.96,
-    "Injuries": 0.06
-   },
-   "buckets": {
-    "o_drop": 4.16,
-    "o_rush": 0.95,
-    "d_drop": 0.77,
-    "d_rush": -0.09,
-    "o_st": -1.0,
-    "n_pen": -0.43,
-    "o_int": 0.09,
-    "d_int": 0.06
-   },
-   "traits": [
-    [
-     "Pass-first offense",
-     "Throws more often than the situation calls for."
-    ],
-    [
-     "Strong passing game",
-     "Dropbacks produce far more than average, after adjusting for the defenses faced."
-    ],
-    [
-     "Strong run game",
-     "Runs produce far more than average, after adjusting for the defenses faced."
-    ],
-    [
-     "Explosive offense",
-     "Lots of 20+ yard plays."
-    ]
-   ]
-  },
-  {
    "team": "Cincinnati Bengals",
    "abbr": "CIN",
-   "pos": 3,
+   "pos": 2,
    "prev_pos": 4,
-   "move": 1,
+   "move": 2,
    "record": "10-5",
    "gp": 15,
-   "rating": 6.97,
+   "rating": 7.19,
    "score_rating": 2.39,
    "margin": 5.3,
    "sos": -1.3,
@@ -1104,24 +749,24 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 6.29,
-   "def_pts": -0.85,
+   "off_pts": 6.28,
+   "def_pts": -0.83,
    "parts": {
-    "Offense": 3.29,
-    "Defense": -0.85,
-    "Special teams": 0.21,
+    "Offense": 3.28,
+    "Defense": -0.83,
+    "Special teams": 0.2,
     "Penalties": 0.14,
-    "Quarterback": 3.01,
-    "Injuries": 1.18
+    "Quarterback": 3.0,
+    "Injuries": 1.4
    },
    "buckets": {
-    "o_drop": 2.54,
+    "o_drop": 2.53,
     "o_rush": 0.49,
-    "d_drop": -1.03,
-    "d_rush": -0.41,
+    "d_drop": -1.04,
+    "d_rush": -0.39,
     "o_st": 0.29,
     "n_pen": 0.58,
-    "o_int": 0.21,
+    "o_int": 0.22,
     "d_int": -0.02
    },
    "traits": [
@@ -1136,6 +781,361 @@
    ]
   },
   {
+   "team": "San Francisco 49ers",
+   "abbr": "SF",
+   "pos": 3,
+   "prev_pos": 2,
+   "move": -1,
+   "record": "13-2",
+   "gp": 15,
+   "rating": 6.61,
+   "score_rating": 6.4,
+   "margin": 9.1,
+   "sos": -0.7,
+   "sos_rank": 25,
+   "sow": 5.16,
+   "sow_rank": 2,
+   "sow_best": {
+    "opp": "SEA",
+    "value": 0.71
+   },
+   "sow_worst": {
+    "opp": "ATL",
+    "value": -0.65
+   },
+   "off_avg": 8.9,
+   "def_avg": 10.7,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "30.8",
+     "rank": 3,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "365.0",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.542",
+     "rank": 2,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "4.0",
+     "rank": 1,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "27.8",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "128.6",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.2",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "28.4",
+     "rank": 28,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "236.4",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "51.9",
+     "rank": 1,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "50.0",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "20.6",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.0",
+     "rank": 11,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "5.0",
+     "rank": 1,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "48.6",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "18.6",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "297.2",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.292",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.6",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "26.6",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "97.6",
+     "rank": 11,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.6",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "34.8",
+     "rank": 21,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "199.6",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "40.8",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "55.6",
+     "rank": 20,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "17.0",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.4",
+     "rank": 14,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "2.2",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.6",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "0.4",
+     "rank": 12,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Brock Purdy",
+    "qb1rate": 119.3,
+    "qb1ypa": 8.4,
+    "qbrate": 119.3,
+    "qbsack": 2.1,
+    "hon": 13
+   },
+   "rating_model": "SAM team rating",
+   "rating_sd": 3.21,
+   "off_pts": 7.22,
+   "def_pts": 0.81,
+   "parts": {
+    "Offense": 4.27,
+    "Defense": 0.81,
+    "Special teams": -0.72,
+    "Penalties": -0.1,
+    "Quarterback": 2.95,
+    "Injuries": -0.59
+   },
+   "buckets": {
+    "o_drop": 4.17,
+    "o_rush": 0.94,
+    "d_drop": 0.77,
+    "d_rush": -0.08,
+    "o_st": -1.01,
+    "n_pen": -0.42,
+    "o_int": 0.1,
+    "d_int": 0.05
+   },
+   "traits": [
+    [
+     "Pass-first offense",
+     "Throws more often than the situation calls for."
+    ],
+    [
+     "Strong passing game",
+     "Dropbacks produce far more than average, after adjusting for the defenses faced."
+    ],
+    [
+     "Strong run game",
+     "Runs produce far more than average, after adjusting for the defenses faced."
+    ],
+    [
+     "Explosive offense",
+     "Lots of 20+ yard plays."
+    ]
+   ]
+  },
+  {
    "team": "Kansas City Chiefs",
    "abbr": "KC",
    "pos": 4,
@@ -1143,20 +1143,20 @@
    "move": 1,
    "record": "10-5",
    "gp": 15,
-   "rating": 6.54,
+   "rating": 6.52,
    "score_rating": 5.2,
    "margin": 7.3,
    "sos": -0.2,
-   "sos_rank": 18,
-   "sow": 2.46,
+   "sos_rank": 19,
+   "sow": 2.44,
    "sow_rank": 8,
    "sow_best": {
-    "opp": "SF",
-    "value": 0.66
+    "opp": "LAR",
+    "value": 0.65
    },
    "sow_worst": {
     "opp": "NE",
-    "value": -0.58
+    "value": -0.57
    },
    "off_avg": 9.6,
    "def_avg": 10.3,
@@ -1451,25 +1451,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 2.14,
+   "off_pts": 2.12,
    "def_pts": 4.18,
    "parts": {
-    "Offense": 0.8,
+    "Offense": 0.79,
     "Defense": 4.18,
     "Special teams": -0.56,
     "Penalties": -0.02,
-    "Quarterback": 1.34,
-    "Injuries": 0.81
+    "Quarterback": 1.33,
+    "Injuries": 0.79
    },
    "buckets": {
-    "o_drop": 0.35,
+    "o_drop": 0.36,
     "o_rush": 0.8,
     "d_drop": 1.66,
     "d_rush": 1.09,
-    "o_st": -0.78,
+    "o_st": -0.79,
     "n_pen": -0.08,
-    "o_int": 0.24,
-    "d_int": -0.04
+    "o_int": 0.25,
+    "d_int": -0.05
    },
    "traits": [
     [
@@ -1483,357 +1483,19 @@
    ]
   },
   {
-   "team": "Jacksonville Jaguars",
-   "abbr": "JAX",
-   "pos": 5,
-   "prev_pos": 3,
-   "move": -2,
-   "record": "11-4",
-   "gp": 15,
-   "rating": 6.34,
-   "score_rating": 7.05,
-   "margin": 9.9,
-   "sos": -1.1,
-   "sos_rank": 29,
-   "sow": 3.17,
-   "sow_rank": 6,
-   "sow_best": {
-    "opp": "CIN",
-    "value": 0.76
-   },
-   "sow_worst": {
-    "opp": "NYG",
-    "value": -0.56
-   },
-   "off_avg": 13.3,
-   "def_avg": 10.5,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "25.7",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "347.7",
-     "rank": 11,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.427",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "2.3",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "27.8",
-     "rank": 10,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "112.8",
-     "rank": 14,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.7",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "30.7",
-     "rank": 22,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "234.8",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "47.9",
-     "rank": 3,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "40.0",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "21.3",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.7",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "7.8",
-     "rank": 22,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "68.7",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "17.3",
-     "rank": 3,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "346.0",
-     "rank": 21,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.291",
-     "rank": 3,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.2",
-     "rank": 1,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "22.3",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "72.2",
-     "rank": 1,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.7",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "35.3",
-     "rank": 23,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "273.8",
-     "rank": 30,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "36.2",
-     "rank": 10,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "37.5",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "19.2",
-     "rank": 11,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.5",
-     "rank": 10,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "1.8",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.2",
-     "rank": 3,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "0.8",
-     "rank": 4,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Trevor Lawrence",
-    "qb1rate": 106.3,
-    "qb1ypa": 8.0,
-    "qbrate": 106.3,
-    "qbsack": 5.2,
-    "hon": 5
-   },
-   "rating_model": "SAM team rating",
-   "rating_sd": 3.21,
-   "off_pts": 2.25,
-   "def_pts": 3.78,
-   "parts": {
-    "Offense": 1.43,
-    "Defense": 3.78,
-    "Special teams": 0.43,
-    "Penalties": -0.08,
-    "Quarterback": 0.81,
-    "Injuries": -0.03
-   },
-   "buckets": {
-    "o_drop": 1.07,
-    "o_rush": 0.05,
-    "d_drop": 1.34,
-    "d_rush": 1.2,
-    "o_st": 0.6,
-    "n_pen": -0.35,
-    "o_int": -0.38,
-    "d_int": 1.21
-   },
-   "traits": []
-  },
-  {
    "team": "Chicago Bears",
    "abbr": "CHI",
-   "pos": 6,
+   "pos": 5,
    "prev_pos": 7,
-   "move": 1,
+   "move": 2,
    "record": "12-3",
    "gp": 15,
-   "rating": 5.65,
+   "rating": 5.87,
    "score_rating": 4.43,
    "margin": 5.9,
-   "sos": 0.4,
+   "sos": 0.5,
    "sos_rank": 8,
-   "sow": 4.62,
+   "sow": 4.65,
    "sow_rank": 3,
    "sow_best": {
     "opp": "SEA",
@@ -1841,7 +1503,7 @@
    },
    "sow_worst": {
     "opp": "MIN",
-    "value": -0.48
+    "value": -0.47
    },
    "off_avg": 10.7,
    "def_avg": 8.8,
@@ -2136,21 +1798,21 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 4.81,
-   "def_pts": 0.62,
+   "off_pts": 4.79,
+   "def_pts": 0.63,
    "parts": {
-    "Offense": 3.35,
-    "Defense": 0.62,
-    "Special teams": 0.74,
+    "Offense": 3.34,
+    "Defense": 0.63,
+    "Special teams": 0.73,
     "Penalties": 0.06,
-    "Quarterback": 1.46,
-    "Injuries": -0.57
+    "Quarterback": 1.45,
+    "Injuries": -0.35
    },
    "buckets": {
     "o_drop": 1.46,
     "o_rush": 0.91,
-    "d_drop": 0.79,
-    "d_rush": -0.14,
+    "d_drop": 0.78,
+    "d_rush": -0.13,
     "o_st": 1.03,
     "n_pen": 0.24,
     "o_int": 0.26,
@@ -2168,6 +1830,344 @@
    ]
   },
   {
+   "team": "Jacksonville Jaguars",
+   "abbr": "JAX",
+   "pos": 6,
+   "prev_pos": 3,
+   "move": -3,
+   "record": "11-4",
+   "gp": 15,
+   "rating": 5.86,
+   "score_rating": 7.05,
+   "margin": 9.9,
+   "sos": -1.0,
+   "sos_rank": 28,
+   "sow": 3.21,
+   "sow_rank": 6,
+   "sow_best": {
+    "opp": "CIN",
+    "value": 0.76
+   },
+   "sow_worst": {
+    "opp": "NYG",
+    "value": -0.55
+   },
+   "off_avg": 13.3,
+   "def_avg": 10.5,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "25.7",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "347.7",
+     "rank": 11,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.427",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "2.3",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "27.8",
+     "rank": 10,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "112.8",
+     "rank": 14,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.7",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "30.7",
+     "rank": 22,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "234.8",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "47.9",
+     "rank": 3,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "40.0",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "21.3",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.7",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "7.8",
+     "rank": 22,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "68.7",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "17.3",
+     "rank": 3,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "346.0",
+     "rank": 21,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.291",
+     "rank": 3,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.2",
+     "rank": 1,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "22.3",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "72.2",
+     "rank": 1,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.7",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "35.3",
+     "rank": 23,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "273.8",
+     "rank": 30,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "36.2",
+     "rank": 10,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "37.5",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "19.2",
+     "rank": 11,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.5",
+     "rank": 10,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "1.8",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.2",
+     "rank": 3,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "0.8",
+     "rank": 4,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Trevor Lawrence",
+    "qb1rate": 106.3,
+    "qb1ypa": 8.0,
+    "qbrate": 106.3,
+    "qbsack": 5.2,
+    "hon": 5
+   },
+   "rating_model": "SAM team rating",
+   "rating_sd": 3.21,
+   "off_pts": 2.11,
+   "def_pts": 3.84,
+   "parts": {
+    "Offense": 1.74,
+    "Defense": 3.84,
+    "Special teams": 0.47,
+    "Penalties": -0.1,
+    "Quarterback": 0.37,
+    "Injuries": -0.46
+   },
+   "buckets": {
+    "o_drop": 0.79,
+    "o_rush": 0.3,
+    "d_drop": 1.29,
+    "d_rush": 1.24,
+    "o_st": 0.66,
+    "n_pen": -0.41,
+    "o_int": -0.4,
+    "d_int": 1.32
+   },
+   "traits": []
+  },
+  {
    "team": "Seattle Seahawks",
    "abbr": "SEA",
    "pos": 7,
@@ -2175,12 +2175,12 @@
    "move": -1,
    "record": "10-5",
    "gp": 15,
-   "rating": 4.92,
+   "rating": 5.12,
    "score_rating": 6.17,
    "margin": 7.6,
-   "sos": -0.4,
-   "sos_rank": 21,
-   "sow": 2.14,
+   "sos": -0.6,
+   "sos_rank": 23,
+   "sow": 2.09,
    "sow_rank": 9,
    "sow_best": {
     "opp": "KC",
@@ -2483,25 +2483,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -0.35,
+   "off_pts": -0.38,
    "def_pts": 4.66,
    "parts": {
-    "Offense": 0.0,
+    "Offense": -0.01,
     "Defense": 4.66,
     "Special teams": 0.69,
     "Penalties": -0.09,
     "Quarterback": -0.36,
-    "Injuries": 0.01
+    "Injuries": 0.23
    },
    "buckets": {
-    "o_drop": 1.18,
-    "o_rush": -0.08,
+    "o_drop": 1.19,
+    "o_rush": -0.09,
     "d_drop": 2.24,
     "d_rush": 1.03,
     "o_st": 0.97,
     "n_pen": -0.37,
-    "o_int": -0.09,
-    "d_int": 0.63
+    "o_int": -0.08,
+    "d_int": 0.62
    },
    "traits": [
     [
@@ -2518,20 +2518,20 @@
    "move": 0,
    "record": "11-3",
    "gp": 14,
-   "rating": 4.11,
+   "rating": 4.33,
    "score_rating": 4.24,
    "margin": 5.9,
    "sos": -0.5,
-   "sos_rank": 23,
-   "sow": 3.69,
+   "sos_rank": 21,
+   "sow": 3.72,
    "sow_rank": 5,
    "sow_best": {
     "opp": "MIN",
-    "value": 0.64
+    "value": 0.65
    },
    "sow_worst": {
     "opp": "CHI",
-    "value": -0.39
+    "value": -0.38
    },
    "off_avg": 6.8,
    "def_avg": 24.3,
@@ -2826,21 +2826,21 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 4.93,
+   "off_pts": 4.92,
    "def_pts": 0.06,
    "parts": {
     "Offense": 3.07,
     "Defense": 0.06,
     "Special teams": 0.44,
     "Penalties": -0.07,
-    "Quarterback": 1.86,
-    "Injuries": -1.24
+    "Quarterback": 1.85,
+    "Injuries": -1.01
    },
    "buckets": {
     "o_drop": 1.53,
-    "o_rush": 0.59,
+    "o_rush": 0.58,
     "d_drop": 0.46,
-    "d_rush": 0.07,
+    "d_rush": 0.08,
     "o_st": 0.61,
     "n_pen": -0.3,
     "o_int": 0.65,
@@ -2856,20 +2856,20 @@
    "move": 0,
    "record": "9-6",
    "gp": 15,
-   "rating": 3.42,
+   "rating": 4.02,
    "score_rating": 0.97,
    "margin": 2.8,
-   "sos": -0.1,
-   "sos_rank": 15,
-   "sow": 1.53,
+   "sos": -0.0,
+   "sos_rank": 14,
+   "sow": 1.54,
    "sow_rank": 11,
    "sow_best": {
     "opp": "CIN",
-    "value": 0.65
+    "value": 0.66
    },
    "sow_worst": {
     "opp": "TB",
-    "value": -0.55
+    "value": -0.57
    },
    "off_avg": 12.2,
    "def_avg": 20.4,
@@ -3164,15 +3164,15 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 5.04,
+   "off_pts": 5.03,
    "def_pts": -1.24,
    "parts": {
-    "Offense": 3.57,
+    "Offense": 3.56,
     "Defense": -1.24,
     "Special teams": -0.22,
     "Penalties": -0.07,
     "Quarterback": 1.47,
-    "Injuries": -0.09
+    "Injuries": 0.51
    },
    "buckets": {
     "o_drop": 0.99,
@@ -3199,20 +3199,20 @@
    "move": 3,
    "record": "11-4",
    "gp": 15,
-   "rating": 2.93,
+   "rating": 3.14,
    "score_rating": 2.76,
    "margin": 2.3,
-   "sos": 0.8,
-   "sos_rank": 6,
-   "sow": 3.95,
+   "sos": 0.7,
+   "sos_rank": 7,
+   "sow": 3.89,
    "sow_rank": 4,
    "sow_best": {
     "opp": "CAR",
-    "value": 0.66
+    "value": 0.68
    },
    "sow_worst": {
     "opp": "PIT",
-    "value": -0.5
+    "value": -0.49
    },
    "off_avg": 20.0,
    "def_avg": 16.1,
@@ -3507,24 +3507,24 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 1.14,
-   "def_pts": 1.14,
+   "off_pts": 1.13,
+   "def_pts": 1.15,
    "parts": {
-    "Offense": 0.42,
-    "Defense": 1.14,
+    "Offense": 0.41,
+    "Defense": 1.15,
     "Special teams": 0.25,
     "Penalties": 0.09,
     "Quarterback": 0.72,
-    "Injuries": 0.31
+    "Injuries": 0.54
    },
    "buckets": {
     "o_drop": 0.01,
-    "o_rush": -0.15,
-    "d_drop": 0.34,
-    "d_rush": 0.41,
+    "o_rush": -0.16,
+    "d_drop": 0.33,
+    "d_rush": 0.43,
     "o_st": 0.35,
     "n_pen": 0.36,
-    "o_int": 0.22,
+    "o_int": 0.23,
     "d_int": -0.02
    },
    "traits": []
@@ -3537,12 +3537,12 @@
    "move": 0,
    "record": "8-7",
    "gp": 15,
-   "rating": 2.67,
+   "rating": 2.86,
    "score_rating": 3.89,
    "margin": 3.5,
-   "sos": 0.1,
-   "sos_rank": 13,
-   "sow": 0.54,
+   "sos": -0.1,
+   "sos_rank": 15,
+   "sow": 0.49,
    "sow_rank": 16,
    "sow_best": {
     "opp": "WAS",
@@ -3845,25 +3845,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 1.04,
+   "off_pts": 1.01,
    "def_pts": 2.21,
    "parts": {
-    "Offense": 0.82,
+    "Offense": 0.8,
     "Defense": 2.21,
     "Special teams": -0.5,
-    "Penalties": 0.02,
-    "Quarterback": 0.22,
-    "Injuries": -0.11
+    "Penalties": 0.03,
+    "Quarterback": 0.21,
+    "Injuries": 0.12
    },
    "buckets": {
-    "o_drop": 0.42,
-    "o_rush": 1.14,
+    "o_drop": 0.44,
+    "o_rush": 1.13,
     "d_drop": 0.5,
     "d_rush": 0.46,
     "o_st": -0.7,
     "n_pen": 0.1,
     "o_int": -0.63,
-    "d_int": 0.13
+    "d_int": 0.12
    },
    "traits": [
     [
@@ -3880,20 +3880,20 @@
    "move": -2,
    "record": "10-5",
    "gp": 15,
-   "rating": 2.61,
+   "rating": 2.83,
    "score_rating": 2.55,
    "margin": 2.9,
-   "sos": 0.8,
-   "sos_rank": 7,
-   "sow": 2.79,
+   "sos": 0.9,
+   "sos_rank": 6,
+   "sow": 2.83,
    "sow_rank": 7,
    "sow_best": {
     "opp": "CHI",
-    "value": 0.72
+    "value": 0.73
    },
    "sow_worst": {
     "opp": "WAS",
-    "value": -0.57
+    "value": -0.56
    },
    "off_avg": 17.2,
    "def_avg": 3.0,
@@ -4188,24 +4188,24 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -2.32,
+   "off_pts": -2.33,
    "def_pts": 4.0,
    "parts": {
     "Offense": -2.29,
     "Defense": 4.0,
     "Special teams": 0.89,
     "Penalties": 0.09,
-    "Quarterback": -0.03,
-    "Injuries": -0.04
+    "Quarterback": -0.04,
+    "Injuries": 0.18
    },
    "buckets": {
     "o_drop": -1.35,
-    "o_rush": -0.25,
+    "o_rush": -0.26,
     "d_drop": 3.02,
-    "d_rush": 0.24,
+    "d_rush": 0.25,
     "o_st": 1.25,
     "n_pen": 0.35,
-    "o_int": -0.39,
+    "o_int": -0.38,
     "d_int": -0.1
    },
    "traits": []
@@ -4218,20 +4218,20 @@
    "move": -1,
    "record": "8-7",
    "gp": 15,
-   "rating": 1.23,
+   "rating": 1.42,
    "score_rating": 2.04,
    "margin": 1.4,
-   "sos": 1.2,
+   "sos": 1.3,
    "sos_rank": 4,
-   "sow": 1.14,
+   "sow": 1.18,
    "sow_rank": 13,
    "sow_best": {
     "opp": "CHI",
-    "value": 0.61
+    "value": 0.62
    },
    "sow_worst": {
     "opp": "ATL",
-    "value": -0.74
+    "value": -0.76
    },
    "off_avg": 19.3,
    "def_avg": 14.3,
@@ -4526,23 +4526,23 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 2.05,
+   "off_pts": 2.02,
    "def_pts": -0.02,
    "parts": {
-    "Offense": 0.05,
+    "Offense": 0.03,
     "Defense": -0.02,
     "Special teams": -0.23,
     "Penalties": -0.1,
-    "Quarterback": 2.0,
-    "Injuries": -0.47
+    "Quarterback": 1.99,
+    "Injuries": -0.24
    },
    "buckets": {
-    "o_drop": 2.01,
-    "o_rush": -0.63,
+    "o_drop": 2.02,
+    "o_rush": -0.64,
     "d_drop": 0.41,
     "d_rush": -0.37,
-    "o_st": -0.32,
-    "n_pen": -0.42,
+    "o_st": -0.33,
+    "n_pen": -0.41,
     "o_int": 0.17,
     "d_int": 0.52
    },
@@ -4569,16 +4569,16 @@
    "move": 0,
    "record": "5-10",
    "gp": 15,
-   "rating": 0.9,
+   "rating": 0.47,
    "score_rating": -1.47,
    "margin": -1.0,
-   "sos": -1.1,
+   "sos": -1.2,
    "sos_rank": 30,
-   "sow": -2.97,
+   "sow": -3.0,
    "sow_rank": 27,
    "sow_best": {
     "opp": "HOU",
-    "value": 0.55
+    "value": 0.56
    },
    "sow_worst": {
     "opp": "ARI",
@@ -4877,25 +4877,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": 6.24,
-   "def_pts": -5.55,
+   "off_pts": 6.07,
+   "def_pts": -5.86,
    "parts": {
-    "Offense": 3.72,
-    "Defense": -5.55,
-    "Special teams": -0.14,
-    "Penalties": -0.03,
-    "Quarterback": 2.52,
-    "Injuries": 0.38
+    "Offense": 3.66,
+    "Defense": -5.86,
+    "Special teams": -0.09,
+    "Penalties": -0.02,
+    "Quarterback": 2.41,
+    "Injuries": 0.37
    },
    "buckets": {
-    "o_drop": 2.01,
-    "o_rush": 0.69,
-    "d_drop": -1.95,
-    "d_rush": -1.69,
-    "o_st": -0.2,
-    "n_pen": -0.13,
-    "o_int": 0.23,
-    "d_int": -0.8
+    "o_drop": 2.06,
+    "o_rush": 0.65,
+    "d_drop": -1.67,
+    "d_rush": -1.95,
+    "o_st": -0.12,
+    "n_pen": -0.07,
+    "o_int": 0.12,
+    "d_int": -0.78
    },
    "traits": [
     [
@@ -4909,708 +4909,27 @@
    ]
   },
   {
-   "team": "Tampa Bay Buccaneers",
-   "abbr": "TB",
-   "pos": 15,
-   "prev_pos": 18,
-   "move": 3,
-   "record": "6-9",
-   "gp": 15,
-   "rating": 0.39,
-   "score_rating": 0.11,
-   "margin": 0.7,
-   "sos": 0.1,
-   "sos_rank": 12,
-   "sow": -1.51,
-   "sow_rank": 20,
-   "sow_best": {
-    "opp": "CAR",
-    "value": 0.66
-   },
-   "sow_worst": {
-    "opp": "NO",
-    "value": -0.64
-   },
-   "off_avg": 20.7,
-   "def_avg": 12.2,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "19.8",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "292.7",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.315",
-     "rank": 26,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.7",
-     "rank": 27,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "26.8",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "127.8",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.8",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "32.3",
-     "rank": 18,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "164.8",
-     "rank": 30,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "36.8",
-     "rank": 23,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "33.3",
-     "rank": 26,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "17.8",
-     "rank": 23,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.8",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "7.3",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "54.8",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "23.0",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "299.5",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.407",
-     "rank": 22,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.8",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "22.2",
-     "rank": 3,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "75.5",
-     "rank": 2,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.3",
-     "rank": 2,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "33.2",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "224.0",
-     "rank": 20,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "33.8",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "57.1",
-     "rank": 23,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "17.8",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.3",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "1.2",
-     "rank": 28,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.0",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "-0.5",
-     "rank": 22,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Jalon Daniels",
-    "qb1rate": 63.4,
-    "qb1ypa": 5.1,
-    "qbrate": 71.6,
-    "qbsack": 10.2,
-    "hon": 3
-   },
-   "rating_model": "SAM team rating",
-   "rating_sd": 3.21,
-   "off_pts": -0.73,
-   "def_pts": 0.65,
-   "parts": {
-    "Offense": -0.17,
-    "Defense": 0.65,
-    "Special teams": -0.03,
-    "Penalties": -0.07,
-    "Quarterback": -0.57,
-    "Injuries": 0.57
-   },
-   "buckets": {
-    "o_drop": -0.56,
-    "o_rush": 0.37,
-    "d_drop": 0.31,
-    "d_rush": 0.06,
-    "o_st": -0.04,
-    "n_pen": -0.28,
-    "o_int": -0.67,
-    "d_int": 1.24
-   },
-   "traits": [
-    [
-     "Run-first offense",
-     "Runs more often than the situation calls for."
-    ]
-   ]
-  },
-  {
-   "team": "New York Jets",
-   "abbr": "NYJ",
-   "pos": 16,
-   "prev_pos": 20,
-   "move": 4,
-   "record": "6-9",
-   "gp": 15,
-   "rating": 0.13,
-   "score_rating": -2.01,
-   "margin": 0.5,
-   "sos": -1.1,
-   "sos_rank": 28,
-   "sow": -1.92,
-   "sow_rank": 22,
-   "sow_best": {
-    "opp": "NE",
-    "value": 0.42
-   },
-   "sow_worst": {
-    "opp": "MIA",
-    "value": -0.82
-   },
-   "off_avg": 22.4,
-   "def_avg": 12.5,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "18.7",
-     "rank": 27,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "290.7",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.317",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.7",
-     "rank": 27,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "26.3",
-     "rank": 16,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "94.5",
-     "rank": 23,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.7",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "29.5",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "196.2",
-     "rank": 22,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "35.1",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "50.0",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "17.3",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.7",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "8.7",
-     "rank": 29,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "74.5",
-     "rank": 30,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "20.3",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "308.0",
-     "rank": 11,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.314",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.7",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "29.3",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "123.0",
-     "rank": 23,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.7",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "32.0",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "185.0",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "37.7",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "40.0",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "20.0",
-     "rank": 18,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.3",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "3.4",
-     "rank": 2,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.2",
-     "rank": 30,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "0.7",
-     "rank": 6,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Geno Smith",
-    "qb1rate": 101.8,
-    "qb1ypa": 7.5,
-    "qbrate": 101.8,
-    "qbsack": 9.7,
-    "hon": 3
-   },
-   "rating_model": "SAM team rating",
-   "rating_sd": 3.21,
-   "off_pts": -1.08,
-   "def_pts": -0.31,
-   "parts": {
-    "Offense": -0.71,
-    "Defense": -0.31,
-    "Special teams": 0.58,
-    "Penalties": -0.13,
-    "Quarterback": -0.36,
-    "Injuries": 1.07
-   },
-   "buckets": {
-    "o_drop": -0.66,
-    "o_rush": -0.25,
-    "d_drop": 0.52,
-    "d_rush": -0.23,
-    "o_st": 0.81,
-    "n_pen": -0.54,
-    "o_int": 0.96,
-    "d_int": -0.68
-   },
-   "traits": []
-  },
-  {
    "team": "Washington Commanders",
    "abbr": "WAS",
-   "pos": 17,
+   "pos": 15,
    "prev_pos": 19,
-   "move": 2,
+   "move": 4,
    "record": "7-7-1",
    "gp": 15,
-   "rating": -0.14,
+   "rating": 0.05,
    "score_rating": -1.87,
    "margin": -0.9,
-   "sos": -1.6,
+   "sos": -1.5,
    "sos_rank": 32,
-   "sow": -0.68,
+   "sow": -0.67,
    "sow_rank": 18,
    "sow_best": {
     "opp": "CIN",
-    "value": 0.65
+    "value": 0.66
    },
    "sow_worst": {
     "opp": "ATL",
-    "value": -0.74
+    "value": -0.76
    },
    "off_avg": 15.5,
    "def_avg": 21.7,
@@ -5905,25 +5224,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -0.34,
-   "def_pts": 0.16,
+   "off_pts": -0.36,
+   "def_pts": 0.15,
    "parts": {
-    "Offense": -0.93,
-    "Defense": 0.16,
+    "Offense": -0.95,
+    "Defense": 0.15,
     "Special teams": 0.06,
     "Penalties": 0.0,
-    "Quarterback": 0.6,
-    "Injuries": -0.02
+    "Quarterback": 0.59,
+    "Injuries": 0.2
    },
    "buckets": {
-    "o_drop": -0.81,
-    "o_rush": -0.23,
-    "d_drop": -1.62,
+    "o_drop": -0.8,
+    "o_rush": -0.25,
+    "d_drop": -1.61,
     "d_rush": 0.14,
     "o_st": 0.08,
     "n_pen": 0.0,
     "o_int": 0.58,
-    "d_int": 0.2
+    "d_int": 0.19
    },
    "traits": [
     [
@@ -5933,23 +5252,361 @@
    ]
   },
   {
-   "team": "Houston Texans",
-   "abbr": "HOU",
-   "pos": 18,
-   "prev_pos": 17,
-   "move": -1,
+   "team": "New York Jets",
+   "abbr": "NYJ",
+   "pos": 16,
+   "prev_pos": 20,
+   "move": 4,
    "record": "6-9",
    "gp": 15,
-   "rating": -0.37,
+   "rating": 0.04,
+   "score_rating": -2.01,
+   "margin": 0.5,
+   "sos": -1.0,
+   "sos_rank": 29,
+   "sow": -1.9,
+   "sow_rank": 22,
+   "sow_best": {
+    "opp": "NE",
+    "value": 0.43
+   },
+   "sow_worst": {
+    "opp": "MIA",
+    "value": -0.81
+   },
+   "off_avg": 22.4,
+   "def_avg": 12.5,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "18.7",
+     "rank": 27,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "290.7",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.317",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.7",
+     "rank": 27,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "26.3",
+     "rank": 16,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "94.5",
+     "rank": 23,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.7",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "29.5",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "196.2",
+     "rank": 22,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "35.1",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "50.0",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "17.3",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.7",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "8.7",
+     "rank": 29,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "74.5",
+     "rank": 30,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "20.3",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "308.0",
+     "rank": 11,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.314",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.7",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "29.3",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "123.0",
+     "rank": 23,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.7",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "32.0",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "185.0",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "37.7",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "40.0",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "20.0",
+     "rank": 18,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.3",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "3.4",
+     "rank": 2,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.2",
+     "rank": 30,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "0.7",
+     "rank": 6,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Geno Smith",
+    "qb1rate": 101.8,
+    "qb1ypa": 7.5,
+    "qbrate": 101.8,
+    "qbsack": 9.7,
+    "hon": 3
+   },
+   "rating_model": "SAM team rating",
+   "rating_sd": 3.21,
+   "off_pts": -1.09,
+   "def_pts": -0.31,
+   "parts": {
+    "Offense": -0.72,
+    "Defense": -0.31,
+    "Special teams": 0.58,
+    "Penalties": -0.13,
+    "Quarterback": -0.37,
+    "Injuries": 1.0
+   },
+   "buckets": {
+    "o_drop": -0.66,
+    "o_rush": -0.25,
+    "d_drop": 0.51,
+    "d_rush": -0.22,
+    "o_st": 0.81,
+    "n_pen": -0.54,
+    "o_int": 0.97,
+    "d_int": -0.69
+   },
+   "traits": []
+  },
+  {
+   "team": "Houston Texans",
+   "abbr": "HOU",
+   "pos": 17,
+   "prev_pos": 17,
+   "move": 0,
+   "record": "6-9",
+   "gp": 15,
+   "rating": -0.14,
    "score_rating": 2.02,
    "margin": 2.1,
    "sos": -0.5,
    "sos_rank": 22,
-   "sow": -1.73,
+   "sow": -1.74,
    "sow_rank": 21,
    "sow_best": {
     "opp": "JAX",
-    "value": 0.69
+    "value": 0.68
    },
    "sow_worst": {
     "opp": "NYG",
@@ -6248,27 +5905,370 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -0.8,
-   "def_pts": 1.03,
+   "off_pts": -0.82,
+   "def_pts": 1.06,
    "parts": {
-    "Offense": -1.67,
-    "Defense": 1.03,
+    "Offense": -1.68,
+    "Defense": 1.06,
     "Special teams": -0.04,
     "Penalties": 0.05,
-    "Quarterback": 0.87,
-    "Injuries": -0.61
+    "Quarterback": 0.86,
+    "Injuries": -0.38
    },
    "buckets": {
-    "o_drop": 0.51,
-    "o_rush": -1.4,
-    "d_drop": 1.37,
-    "d_rush": 0.02,
-    "o_st": -0.05,
+    "o_drop": 0.52,
+    "o_rush": -1.41,
+    "d_drop": 1.35,
+    "d_rush": 0.05,
+    "o_st": -0.06,
     "n_pen": 0.19,
-    "o_int": 0.16,
+    "o_int": 0.18,
     "d_int": -0.66
    },
    "traits": []
+  },
+  {
+   "team": "Tampa Bay Buccaneers",
+   "abbr": "TB",
+   "pos": 18,
+   "prev_pos": 18,
+   "move": 0,
+   "record": "6-9",
+   "gp": 15,
+   "rating": -0.29,
+   "score_rating": 0.11,
+   "margin": 0.7,
+   "sos": 0.2,
+   "sos_rank": 11,
+   "sow": -1.48,
+   "sow_rank": 20,
+   "sow_best": {
+    "opp": "CAR",
+    "value": 0.68
+   },
+   "sow_worst": {
+    "opp": "NO",
+    "value": -0.63
+   },
+   "off_avg": 20.7,
+   "def_avg": 12.2,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "19.8",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "292.7",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.315",
+     "rank": 26,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.7",
+     "rank": 27,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "26.8",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "127.8",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.8",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "32.3",
+     "rank": 18,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "164.8",
+     "rank": 30,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "36.8",
+     "rank": 23,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "33.3",
+     "rank": 26,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "17.8",
+     "rank": 23,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.8",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "7.3",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "54.8",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "23.0",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "299.5",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.407",
+     "rank": 22,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.8",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "22.2",
+     "rank": 3,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "75.5",
+     "rank": 2,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.3",
+     "rank": 2,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "33.2",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "224.0",
+     "rank": 20,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "33.8",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "57.1",
+     "rank": 23,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "17.8",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.3",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "1.2",
+     "rank": 28,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.0",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "-0.5",
+     "rank": 22,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Jalon Daniels",
+    "qb1rate": 63.4,
+    "qb1ypa": 5.1,
+    "qbrate": 71.6,
+    "qbsack": 10.2,
+    "hon": 3
+   },
+   "rating_model": "SAM team rating",
+   "rating_sd": 3.21,
+   "off_pts": -0.75,
+   "def_pts": 0.66,
+   "parts": {
+    "Offense": -0.18,
+    "Defense": 0.66,
+    "Special teams": -0.04,
+    "Penalties": -0.07,
+    "Quarterback": -0.57,
+    "Injuries": -0.09
+   },
+   "buckets": {
+    "o_drop": -0.55,
+    "o_rush": 0.36,
+    "d_drop": 0.3,
+    "d_rush": 0.07,
+    "o_st": -0.05,
+    "n_pen": -0.28,
+    "o_int": -0.67,
+    "d_int": 1.24
+   },
+   "traits": [
+    [
+     "Run-first offense",
+     "Runs more often than the situation calls for."
+    ]
+   ]
   },
   {
    "team": "New England Patriots",
@@ -6278,12 +6278,12 @@
    "move": -4,
    "record": "8-7",
    "gp": 15,
-   "rating": -0.65,
+   "rating": -0.3,
    "score_rating": 0.88,
    "margin": -1.7,
    "sos": 1.9,
    "sos_rank": 3,
-   "sow": 1.43,
+   "sow": 1.44,
    "sow_rank": 12,
    "sow_best": {
     "opp": "BUF",
@@ -6586,46 +6586,384 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -2.33,
-   "def_pts": 0.62,
+   "off_pts": -2.34,
+   "def_pts": 0.64,
    "parts": {
     "Offense": -0.08,
-    "Defense": 0.62,
+    "Defense": 0.64,
     "Special teams": 0.18,
     "Penalties": -0.02,
-    "Quarterback": -2.25,
-    "Injuries": 0.88
+    "Quarterback": -2.26,
+    "Injuries": 1.24
    },
    "buckets": {
     "o_drop": 1.15,
-    "o_rush": -0.18,
-    "d_drop": -0.24,
-    "d_rush": 0.22,
-    "o_st": 0.26,
+    "o_rush": -0.19,
+    "d_drop": -0.25,
+    "d_rush": 0.24,
+    "o_st": 0.25,
     "n_pen": -0.08,
-    "o_int": -0.16,
+    "o_int": -0.15,
     "d_int": 0.01
+   },
+   "traits": []
+  },
+  {
+   "team": "Pittsburgh Steelers",
+   "abbr": "PIT",
+   "pos": 20,
+   "prev_pos": 16,
+   "move": -4,
+   "record": "8-6-1",
+   "gp": 15,
+   "rating": -1.54,
+   "score_rating": 0.28,
+   "margin": 0.7,
+   "sos": -0.1,
+   "sos_rank": 16,
+   "sow": 0.84,
+   "sow_rank": 15,
+   "sow_best": {
+    "opp": "CIN",
+    "value": 0.66
+   },
+   "sow_worst": {
+    "opp": "PHI",
+    "value": -0.67
+   },
+   "off_avg": 17.9,
+   "def_avg": 10.1,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "22.8",
+     "rank": 18,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "320.5",
+     "rank": 21,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.356",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "2.0",
+     "rank": 18,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "21.7",
+     "rank": 30,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "99.2",
+     "rank": 20,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.2",
+     "rank": 32,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "39.2",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "221.3",
+     "rank": 18,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "32.9",
+     "rank": 28,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "50.0",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "19.2",
+     "rank": 20,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.2",
+     "rank": 14,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "6.0",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "51.7",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "21.3",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "307.5",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.359",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.7",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "25.5",
+     "rank": 11,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "103.2",
+     "rank": 14,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.7",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "31.6",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "204.3",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "32.5",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "66.7",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "18.0",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.7",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "2.2",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.0",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "0.5",
+     "rank": 10,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Aaron Rodgers",
+    "qb1rate": 88.0,
+    "qb1ypa": 6.4,
+    "qbrate": 88.0,
+    "qbsack": 7.5,
+    "hon": 6
+   },
+   "rating_model": "SAM team rating",
+   "rating_sd": 3.21,
+   "off_pts": -4.98,
+   "def_pts": 3.09,
+   "parts": {
+    "Offense": -2.82,
+    "Defense": 3.09,
+    "Special teams": -0.06,
+    "Penalties": 0.12,
+    "Quarterback": -2.16,
+    "Injuries": 0.28
+   },
+   "buckets": {
+    "o_drop": -2.46,
+    "o_rush": -0.33,
+    "d_drop": 0.6,
+    "d_rush": 0.7,
+    "o_st": -0.08,
+    "n_pen": 0.5,
+    "o_int": -0.12,
+    "d_int": 0.52
    },
    "traits": []
   },
   {
    "team": "Baltimore Ravens",
    "abbr": "BAL",
-   "pos": 20,
+   "pos": 21,
    "prev_pos": 21,
-   "move": 1,
+   "move": 0,
    "record": "5-9-1",
    "gp": 15,
-   "rating": -1.38,
+   "rating": -2.01,
    "score_rating": -2.11,
    "margin": -3.5,
    "sos": -0.2,
-   "sos_rank": 19,
+   "sos_rank": 18,
    "sow": -2.13,
    "sow_rank": 23,
    "sow_best": {
     "opp": "DAL",
-    "value": 0.53
+    "value": 0.51
    },
    "sow_worst": {
     "opp": "LAC",
@@ -6924,363 +7262,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -0.24,
-   "def_pts": -0.86,
+   "off_pts": -0.26,
+   "def_pts": -0.84,
    "parts": {
-    "Offense": 0.28,
-    "Defense": -0.86,
+    "Offense": 0.27,
+    "Defense": -0.84,
     "Special teams": -0.28,
     "Penalties": -0.07,
-    "Quarterback": -0.52,
-    "Injuries": 0.07
+    "Quarterback": -0.53,
+    "Injuries": -0.56
    },
    "buckets": {
     "o_drop": -0.42,
-    "o_rush": 0.27,
-    "d_drop": 0.4,
-    "d_rush": 0.44,
+    "o_rush": 0.26,
+    "d_drop": 0.39,
+    "d_rush": 0.45,
     "o_st": -0.39,
-    "n_pen": -0.29,
-    "o_int": 0.23,
-    "d_int": -0.76
-   },
-   "traits": []
-  },
-  {
-   "team": "Pittsburgh Steelers",
-   "abbr": "PIT",
-   "pos": 21,
-   "prev_pos": 16,
-   "move": -5,
-   "record": "8-6-1",
-   "gp": 15,
-   "rating": -1.9,
-   "score_rating": 0.28,
-   "margin": 0.7,
-   "sos": -0.1,
-   "sos_rank": 17,
-   "sow": 0.82,
-   "sow_rank": 15,
-   "sow_best": {
-    "opp": "CIN",
-    "value": 0.65
-   },
-   "sow_worst": {
-    "opp": "PHI",
-    "value": -0.68
-   },
-   "off_avg": 17.9,
-   "def_avg": 10.1,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "22.8",
-     "rank": 18,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "320.5",
-     "rank": 21,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.356",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "2.0",
-     "rank": 18,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "21.7",
-     "rank": 30,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "99.2",
-     "rank": 20,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.2",
-     "rank": 32,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "39.2",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "221.3",
-     "rank": 18,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "32.9",
-     "rank": 28,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "50.0",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "19.2",
-     "rank": 20,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.2",
-     "rank": 14,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "6.0",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "51.7",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "21.3",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "307.5",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.359",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.7",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "25.5",
-     "rank": 11,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "103.2",
-     "rank": 14,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.7",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "31.6",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "204.3",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "32.5",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "66.7",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "18.0",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.7",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "2.2",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.0",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "0.5",
-     "rank": 10,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Aaron Rodgers",
-    "qb1rate": 88.0,
-    "qb1ypa": 6.4,
-    "qbrate": 88.0,
-    "qbsack": 7.5,
-    "hon": 6
-   },
-   "rating_model": "SAM team rating",
-   "rating_sd": 3.21,
-   "off_pts": -5.76,
-   "def_pts": 3.07,
-   "parts": {
-    "Offense": -2.82,
-    "Defense": 3.07,
-    "Special teams": -0.05,
-    "Penalties": 0.12,
-    "Quarterback": -2.94,
-    "Injuries": 0.72
-   },
-   "buckets": {
-    "o_drop": -2.46,
-    "o_rush": -0.33,
-    "d_drop": 0.61,
-    "d_rush": 0.68,
-    "o_st": -0.08,
-    "n_pen": 0.51,
-    "o_int": -0.12,
-    "d_int": 0.53
+    "n_pen": -0.3,
+    "o_int": 0.24,
+    "d_int": -0.77
    },
    "traits": []
   },
@@ -7292,20 +7292,20 @@
    "move": 0,
    "record": "8-7",
    "gp": 15,
-   "rating": -2.21,
+   "rating": -2.18,
    "score_rating": -2.29,
    "margin": -1.0,
-   "sos": -0.8,
+   "sos": -0.9,
    "sos_rank": 27,
-   "sow": 0.2,
+   "sow": 0.16,
    "sow_rank": 17,
    "sow_best": {
     "opp": "CIN",
-    "value": 0.65
+    "value": 0.66
    },
    "sow_worst": {
     "opp": "LV",
-    "value": -0.69
+    "value": -0.73
    },
    "off_avg": 25.3,
    "def_avg": 10.7,
@@ -7600,24 +7600,24 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -3.73,
-   "def_pts": 1.19,
+   "off_pts": -3.74,
+   "def_pts": 1.21,
    "parts": {
     "Offense": -1.95,
-    "Defense": 1.19,
-    "Special teams": -0.13,
+    "Defense": 1.21,
+    "Special teams": -0.14,
     "Penalties": -0.05,
     "Quarterback": -1.79,
-    "Injuries": 0.51
+    "Injuries": 0.54
    },
    "buckets": {
-    "o_drop": -1.17,
+    "o_drop": -1.18,
     "o_rush": -0.2,
-    "d_drop": 1.39,
-    "d_rush": -0.31,
+    "d_drop": 1.38,
+    "d_rush": -0.3,
     "o_st": -0.19,
     "n_pen": -0.21,
-    "o_int": 0.6,
+    "o_int": 0.61,
     "d_int": -0.44
    },
    "traits": []
@@ -7630,20 +7630,20 @@
    "move": 3,
    "record": "5-10",
    "gp": 15,
-   "rating": -2.73,
+   "rating": -2.21,
    "score_rating": -3.05,
    "margin": -3.0,
    "sos": -0.1,
-   "sos_rank": 16,
+   "sos_rank": 17,
    "sow": -2.52,
    "sow_rank": 24,
    "sow_best": {
     "opp": "TB",
-    "value": 0.57
+    "value": 0.55
    },
    "sow_worst": {
     "opp": "ATL",
-    "value": -0.74
+    "value": -0.76
    },
    "off_avg": 12.7,
    "def_avg": 23.3,
@@ -7938,15 +7938,15 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -0.09,
-   "def_pts": -2.0,
+   "off_pts": -0.1,
+   "def_pts": -1.99,
    "parts": {
-    "Offense": -0.28,
-    "Defense": -2.0,
-    "Special teams": -0.58,
+    "Offense": -0.29,
+    "Defense": -1.99,
+    "Special teams": -0.59,
     "Penalties": -0.01,
     "Quarterback": 0.19,
-    "Injuries": -0.05
+    "Injuries": 0.48
    },
    "buckets": {
     "o_drop": 0.11,
@@ -7968,20 +7968,20 @@
    "move": -1,
    "record": "8-5-1",
    "gp": 14,
-   "rating": -3.8,
+   "rating": -3.59,
    "score_rating": -1.91,
    "margin": -1.0,
    "sos": -0.7,
-   "sos_rank": 25,
-   "sow": 1.11,
+   "sos_rank": 24,
+   "sow": 1.12,
    "sow_rank": 14,
    "sow_best": {
     "opp": "JAX",
-    "value": 0.63
+    "value": 0.62
    },
    "sow_worst": {
     "opp": "NO",
-    "value": -0.64
+    "value": -0.63
    },
    "off_avg": 17.0,
    "def_avg": 15.7,
@@ -8276,718 +8276,42 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -1.78,
-   "def_pts": -0.06,
+   "off_pts": -1.8,
+   "def_pts": -0.05,
    "parts": {
-    "Offense": 0.11,
-    "Defense": -0.06,
-    "Special teams": -0.04,
+    "Offense": 0.1,
+    "Defense": -0.05,
+    "Special teams": -0.05,
     "Penalties": -0.01,
     "Quarterback": -1.9,
-    "Injuries": -1.89
+    "Injuries": -1.67
    },
    "buckets": {
-    "o_drop": 0.18,
-    "o_rush": -0.02,
-    "d_drop": -0.29,
-    "d_rush": 0.03,
-    "o_st": -0.06,
+    "o_drop": 0.19,
+    "o_rush": -0.03,
+    "d_drop": -0.3,
+    "d_rush": 0.05,
+    "o_st": -0.07,
     "n_pen": -0.06,
     "o_int": 0.11,
-    "d_int": 0.46
-   },
-   "traits": []
-  },
-  {
-   "team": "Las Vegas Raiders",
-   "abbr": "LV",
-   "pos": 25,
-   "prev_pos": 28,
-   "move": 3,
-   "record": "6-9",
-   "gp": 15,
-   "rating": -4.46,
-   "score_rating": -4.51,
-   "margin": -4.5,
-   "sos": 0.4,
-   "sos_rank": 9,
-   "sow": -1.35,
-   "sow_rank": 19,
-   "sow_best": {
-    "opp": "NYJ",
-    "value": 0.57
-   },
-   "sow_worst": {
-    "opp": "LAC",
-    "value": -0.72
-   },
-   "off_avg": 12.7,
-   "def_avg": 20.3,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "27.0",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "342.7",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.420",
-     "rank": 8,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "2.3",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "26.2",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "79.2",
-     "rank": 30,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.5",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "36.8",
-     "rank": 10,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "263.5",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "42.3",
-     "rank": 9,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "50.0",
-     "rank": 15,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "21.3",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.3",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "6.3",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "47.2",
-     "rank": 4,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "27.0",
-     "rank": 26,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "371.7",
-     "rank": 28,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.438",
-     "rank": 27,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "2.8",
-     "rank": 26,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "27.0",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "134.3",
-     "rank": 28,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.2",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "32.0",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "237.3",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "41.3",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "50.0",
-     "rank": 16,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "21.2",
-     "rank": 27,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.7",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "2.6",
-     "rank": 10,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.7",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "0.3",
-     "rank": 14,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Kirk Cousins",
-    "qb1rate": 98.0,
-    "qb1ypa": 7.4,
-    "qbrate": 98.0,
-    "qbsack": 3.6,
-    "hon": 2
-   },
-   "rating_model": "SAM team rating",
-   "rating_sd": 3.21,
-   "off_pts": -2.5,
-   "def_pts": -3.19,
-   "parts": {
-    "Offense": -1.02,
-    "Defense": -3.19,
-    "Special teams": 0.28,
-    "Penalties": 0.07,
-    "Quarterback": -1.48,
-    "Injuries": 0.87
-   },
-   "buckets": {
-    "o_drop": 0.03,
-    "o_rush": -1.23,
-    "d_drop": -2.64,
-    "d_rush": -0.46,
-    "o_st": 0.39,
-    "n_pen": 0.28,
-    "o_int": -0.02,
-    "d_int": -0.06
-   },
-   "traits": []
-  },
-  {
-   "team": "Tennessee Titans",
-   "abbr": "TEN",
-   "pos": 26,
-   "prev_pos": 25,
-   "move": -1,
-   "record": "3-12",
-   "gp": 15,
-   "rating": -4.76,
-   "score_rating": -6.6,
-   "margin": -7.3,
-   "sos": -0.3,
-   "sos_rank": 20,
-   "sow": -4.6,
-   "sow_rank": 31,
-   "sow_best": {
-    "opp": "WAS",
-    "value": 0.43
-   },
-   "sow_worst": {
-    "opp": "PHI",
-    "value": -0.78
-   },
-   "off_avg": 25.1,
-   "def_avg": 17.4,
-   "stats": [
-    {
-     "slug": "points-per-game",
-     "label": "Points per game",
-     "side": "O",
-     "unit": "",
-     "value": "14.0",
-     "rank": 31,
-     "behind": true
-    },
-    {
-     "slug": "yards-per-game",
-     "label": "Yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "236.3",
-     "rank": 32,
-     "behind": true
-    },
-    {
-     "slug": "points-per-play",
-     "label": "Points per play",
-     "side": "O",
-     "unit": "",
-     "value": "0.264",
-     "rank": 30,
-     "behind": true
-    },
-    {
-     "slug": "touchdowns-per-game",
-     "label": "Touchdowns per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.0",
-     "rank": 32,
-     "behind": true
-    },
-    {
-     "slug": "rush-attempts-per-game",
-     "label": "Rushes per game",
-     "side": "O",
-     "unit": "",
-     "value": "21.8",
-     "rank": 29,
-     "behind": true
-    },
-    {
-     "slug": "rush-yards-per-game",
-     "label": "Rush yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "82.8",
-     "rank": 27,
-     "behind": true
-    },
-    {
-     "slug": "rush-touchdowns-per-game",
-     "label": "Rush TDs per game",
-     "side": "O",
-     "unit": "",
-     "value": "0.5",
-     "rank": 25,
-     "behind": true
-    },
-    {
-     "slug": "pass-attempts-per-game",
-     "label": "Pass attempts per game",
-     "side": "O",
-     "unit": "",
-     "value": "29.5",
-     "rank": 24,
-     "behind": true
-    },
-    {
-     "slug": "net-pass-yards-per-game",
-     "label": "Net pass yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "153.5",
-     "rank": 32,
-     "behind": true
-    },
-    {
-     "slug": "third-down-pct",
-     "label": "3rd-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "34.8",
-     "rank": 26,
-     "behind": true
-    },
-    {
-     "slug": "fourth-down-pct",
-     "label": "4th-down conversion %",
-     "side": "O",
-     "unit": "%",
-     "value": "33.3",
-     "rank": 26,
-     "behind": true
-    },
-    {
-     "slug": "first-downs-per-game",
-     "label": "First downs per game",
-     "side": "O",
-     "unit": "",
-     "value": "14.8",
-     "rank": 31,
-     "behind": true
-    },
-    {
-     "slug": "giveaways-per-game",
-     "label": "Giveaways per game",
-     "side": "O",
-     "unit": "",
-     "value": "1.3",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "penalties-per-game",
-     "label": "Penalties per game",
-     "side": "O",
-     "unit": "",
-     "value": "6.3",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "penalty-yards-per-game",
-     "label": "Penalty yards per game",
-     "side": "O",
-     "unit": "",
-     "value": "50.3",
-     "rank": 7,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-game",
-     "label": "Points allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "21.5",
-     "rank": 13,
-     "behind": true
-    },
-    {
-     "slug": "opp-yards-per-game",
-     "label": "Yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "343.0",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "opp-points-per-play",
-     "label": "Points allowed per play",
-     "side": "D",
-     "unit": "",
-     "value": "0.341",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "opp-touchdowns-per-game",
-     "label": "TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.7",
-     "rank": 5,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-attempts-per-game",
-     "label": "Opponent rushes per game",
-     "side": "D",
-     "unit": "",
-     "value": "31.8",
-     "rank": 31,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-yards-per-game",
-     "label": "Rush yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "122.5",
-     "rank": 21,
-     "behind": true
-    },
-    {
-     "slug": "opp-rush-touchdowns-per-game",
-     "label": "Rush TDs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "1.0",
-     "rank": 16,
-     "behind": true
-    },
-    {
-     "slug": "opp-pass-attempts-per-game",
-     "label": "Opponent pass attempts per game",
-     "side": "D",
-     "unit": "",
-     "value": "29.2",
-     "rank": 6,
-     "behind": true
-    },
-    {
-     "slug": "opp-net-pass-yards-per-game",
-     "label": "Net pass yards allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "220.5",
-     "rank": 17,
-     "behind": true
-    },
-    {
-     "slug": "opp-third-down-pct",
-     "label": "Opponent 3rd-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "40.0",
-     "rank": 16,
-     "behind": true
-    },
-    {
-     "slug": "opp-fourth-down-pct",
-     "label": "Opponent 4th-down %",
-     "side": "D",
-     "unit": "%",
-     "value": "71.4",
-     "rank": 28,
-     "behind": true
-    },
-    {
-     "slug": "opp-first-downs-per-game",
-     "label": "First downs allowed per game",
-     "side": "D",
-     "unit": "",
-     "value": "20.2",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "takeaways-per-game",
-     "label": "Takeaways per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.8",
-     "rank": 27,
-     "behind": true
-    },
-    {
-     "slug": "sacks-per-game",
-     "label": "Sacks per game (defense)",
-     "side": "D",
-     "unit": "",
-     "value": "2.0",
-     "rank": 19,
-     "behind": true
-    },
-    {
-     "slug": "takeaway-interceptions-per-game",
-     "label": "Interceptions per game",
-     "side": "D",
-     "unit": "",
-     "value": "0.7",
-     "rank": 12,
-     "behind": true
-    },
-    {
-     "slug": "turnover-margin-per-game",
-     "label": "Turnover margin per game",
-     "side": "T",
-     "unit": "",
-     "value": "-0.5",
-     "rank": 22,
-     "behind": true
-    }
-   ],
-   "player": {
-    "qb1": "Cameron Ward",
-    "qb1rate": 75.0,
-    "qb1ypa": 5.6,
-    "qbrate": 75.0,
-    "qbsack": 5.3,
-    "hon": 8
-   },
-   "rating_model": "SAM team rating",
-   "rating_sd": 3.21,
-   "off_pts": -1.73,
-   "def_pts": -2.96,
-   "parts": {
-    "Offense": -2.12,
-    "Defense": -2.96,
-    "Special teams": -0.05,
-    "Penalties": 0.12,
-    "Quarterback": 0.39,
-    "Injuries": -0.13
-   },
-   "buckets": {
-    "o_drop": -1.27,
-    "o_rush": -0.68,
-    "d_drop": -2.75,
-    "d_rush": -0.53,
-    "o_st": -0.06,
-    "n_pen": 0.48,
-    "o_int": 0.42,
-    "d_int": -0.37
+    "d_int": 0.45
    },
    "traits": []
   },
   {
    "team": "Indianapolis Colts",
    "abbr": "IND",
-   "pos": 27,
+   "pos": 25,
    "prev_pos": 24,
-   "move": -3,
+   "move": -1,
    "record": "4-11",
    "gp": 15,
-   "rating": -4.78,
+   "rating": -4.57,
    "score_rating": -3.82,
    "margin": -5.8,
    "sos": -0.8,
    "sos_rank": 26,
-   "sow": -3.84,
+   "sow": -3.83,
    "sow_rank": 29,
    "sow_best": {
     "opp": "WAS",
@@ -9290,22 +8614,22 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -1.07,
-   "def_pts": -2.65,
+   "off_pts": -1.09,
+   "def_pts": -2.64,
    "parts": {
-    "Offense": -0.18,
-    "Defense": -2.65,
-    "Special teams": -0.05,
+    "Offense": -0.19,
+    "Defense": -2.64,
+    "Special teams": -0.06,
     "Penalties": 0.11,
-    "Quarterback": -0.89,
-    "Injuries": -1.12
+    "Quarterback": -0.9,
+    "Injuries": -0.89
    },
    "buckets": {
-    "o_drop": -2.32,
-    "o_rush": 1.11,
-    "d_drop": 0.37,
-    "d_rush": -0.87,
-    "o_st": -0.07,
+    "o_drop": -2.31,
+    "o_rush": 1.1,
+    "d_drop": 0.36,
+    "d_rush": -0.86,
+    "o_st": -0.08,
     "n_pen": 0.44,
     "o_int": -1.2,
     "d_int": -0.81
@@ -9318,23 +8642,361 @@
    ]
   },
   {
+   "team": "Tennessee Titans",
+   "abbr": "TEN",
+   "pos": 26,
+   "prev_pos": 25,
+   "move": -1,
+   "record": "3-12",
+   "gp": 15,
+   "rating": -4.81,
+   "score_rating": -6.6,
+   "margin": -7.3,
+   "sos": -0.4,
+   "sos_rank": 20,
+   "sow": -4.65,
+   "sow_rank": 31,
+   "sow_best": {
+    "opp": "WAS",
+    "value": 0.44
+   },
+   "sow_worst": {
+    "opp": "PHI",
+    "value": -0.78
+   },
+   "off_avg": 25.1,
+   "def_avg": 17.4,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "14.0",
+     "rank": 31,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "236.3",
+     "rank": 32,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.264",
+     "rank": 30,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.0",
+     "rank": 32,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "21.8",
+     "rank": 29,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "82.8",
+     "rank": 27,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.5",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "29.5",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "153.5",
+     "rank": 32,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "34.8",
+     "rank": 26,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "33.3",
+     "rank": 26,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "14.8",
+     "rank": 31,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.3",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "6.3",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "50.3",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "21.5",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "343.0",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.341",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.7",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "31.8",
+     "rank": 31,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "122.5",
+     "rank": 21,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.0",
+     "rank": 16,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "29.2",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "220.5",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "40.0",
+     "rank": 16,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "71.4",
+     "rank": 28,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "20.2",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.8",
+     "rank": 27,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "2.0",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.7",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "-0.5",
+     "rank": 22,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Cameron Ward",
+    "qb1rate": 75.0,
+    "qb1ypa": 5.6,
+    "qbrate": 75.0,
+    "qbsack": 5.3,
+    "hon": 8
+   },
+   "rating_model": "SAM team rating",
+   "rating_sd": 3.21,
+   "off_pts": -1.75,
+   "def_pts": -2.93,
+   "parts": {
+    "Offense": -2.13,
+    "Defense": -2.93,
+    "Special teams": -0.05,
+    "Penalties": 0.12,
+    "Quarterback": 0.38,
+    "Injuries": -0.19
+   },
+   "buckets": {
+    "o_drop": -1.26,
+    "o_rush": -0.69,
+    "d_drop": -2.77,
+    "d_rush": -0.5,
+    "o_st": -0.08,
+    "n_pen": 0.48,
+    "o_int": 0.43,
+    "d_int": -0.38
+   },
+   "traits": []
+  },
+  {
    "team": "Los Angeles Chargers",
    "abbr": "LAC",
-   "pos": 28,
+   "pos": 27,
    "prev_pos": 27,
-   "move": -1,
+   "move": 0,
    "record": "3-12",
    "gp": 15,
    "rating": -5.37,
    "score_rating": -4.42,
    "margin": -7.7,
-   "sos": 0.3,
-   "sos_rank": 10,
-   "sow": -4.32,
+   "sos": 0.1,
+   "sos_rank": 12,
+   "sow": -4.41,
    "sow_rank": 30,
    "sow_best": {
     "opp": "BAL",
-    "value": 0.52
+    "value": 0.5
    },
    "sow_worst": {
     "opp": "ARI",
@@ -9633,25 +9295,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -3.69,
+   "off_pts": -3.7,
    "def_pts": -1.14,
    "parts": {
-    "Offense": -2.95,
+    "Offense": -2.96,
     "Defense": -1.14,
     "Special teams": -0.35,
     "Penalties": 0.02,
-    "Quarterback": -0.73,
-    "Injuries": -0.22
+    "Quarterback": -0.74,
+    "Injuries": -0.2
    },
    "buckets": {
-    "o_drop": -2.05,
+    "o_drop": -2.04,
     "o_rush": -0.66,
     "d_drop": -1.42,
     "d_rush": 0.18,
-    "o_st": -0.49,
+    "o_st": -0.5,
     "n_pen": 0.08,
     "o_int": -0.48,
-    "d_int": 0.36
+    "d_int": 0.35
    },
    "traits": [
     [
@@ -9661,6 +9323,344 @@
    ]
   },
   {
+   "team": "Las Vegas Raiders",
+   "abbr": "LV",
+   "pos": 28,
+   "prev_pos": 28,
+   "move": 0,
+   "record": "6-9",
+   "gp": 15,
+   "rating": -5.67,
+   "score_rating": -4.51,
+   "margin": -4.5,
+   "sos": 0.5,
+   "sos_rank": 9,
+   "sow": -1.31,
+   "sow_rank": 19,
+   "sow_best": {
+    "opp": "NYJ",
+    "value": 0.56
+   },
+   "sow_worst": {
+    "opp": "LAC",
+    "value": -0.72
+   },
+   "off_avg": 12.7,
+   "def_avg": 20.3,
+   "stats": [
+    {
+     "slug": "points-per-game",
+     "label": "Points per game",
+     "side": "O",
+     "unit": "",
+     "value": "27.0",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "yards-per-game",
+     "label": "Yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "342.7",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "points-per-play",
+     "label": "Points per play",
+     "side": "O",
+     "unit": "",
+     "value": "0.420",
+     "rank": 8,
+     "behind": true
+    },
+    {
+     "slug": "touchdowns-per-game",
+     "label": "Touchdowns per game",
+     "side": "O",
+     "unit": "",
+     "value": "2.3",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "rush-attempts-per-game",
+     "label": "Rushes per game",
+     "side": "O",
+     "unit": "",
+     "value": "26.2",
+     "rank": 17,
+     "behind": true
+    },
+    {
+     "slug": "rush-yards-per-game",
+     "label": "Rush yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "79.2",
+     "rank": 30,
+     "behind": true
+    },
+    {
+     "slug": "rush-touchdowns-per-game",
+     "label": "Rush TDs per game",
+     "side": "O",
+     "unit": "",
+     "value": "0.5",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "pass-attempts-per-game",
+     "label": "Pass attempts per game",
+     "side": "O",
+     "unit": "",
+     "value": "36.8",
+     "rank": 10,
+     "behind": true
+    },
+    {
+     "slug": "net-pass-yards-per-game",
+     "label": "Net pass yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "263.5",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "third-down-pct",
+     "label": "3rd-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "42.3",
+     "rank": 9,
+     "behind": true
+    },
+    {
+     "slug": "fourth-down-pct",
+     "label": "4th-down conversion %",
+     "side": "O",
+     "unit": "%",
+     "value": "50.0",
+     "rank": 15,
+     "behind": true
+    },
+    {
+     "slug": "first-downs-per-game",
+     "label": "First downs per game",
+     "side": "O",
+     "unit": "",
+     "value": "21.3",
+     "rank": 7,
+     "behind": true
+    },
+    {
+     "slug": "giveaways-per-game",
+     "label": "Giveaways per game",
+     "side": "O",
+     "unit": "",
+     "value": "1.3",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "penalties-per-game",
+     "label": "Penalties per game",
+     "side": "O",
+     "unit": "",
+     "value": "6.3",
+     "rank": 6,
+     "behind": true
+    },
+    {
+     "slug": "penalty-yards-per-game",
+     "label": "Penalty yards per game",
+     "side": "O",
+     "unit": "",
+     "value": "47.2",
+     "rank": 4,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-game",
+     "label": "Points allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "27.0",
+     "rank": 26,
+     "behind": true
+    },
+    {
+     "slug": "opp-yards-per-game",
+     "label": "Yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "371.7",
+     "rank": 28,
+     "behind": true
+    },
+    {
+     "slug": "opp-points-per-play",
+     "label": "Points allowed per play",
+     "side": "D",
+     "unit": "",
+     "value": "0.438",
+     "rank": 27,
+     "behind": true
+    },
+    {
+     "slug": "opp-touchdowns-per-game",
+     "label": "TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "2.8",
+     "rank": 26,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-attempts-per-game",
+     "label": "Opponent rushes per game",
+     "side": "D",
+     "unit": "",
+     "value": "27.0",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-yards-per-game",
+     "label": "Rush yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "134.3",
+     "rank": 28,
+     "behind": true
+    },
+    {
+     "slug": "opp-rush-touchdowns-per-game",
+     "label": "Rush TDs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.2",
+     "rank": 25,
+     "behind": true
+    },
+    {
+     "slug": "opp-pass-attempts-per-game",
+     "label": "Opponent pass attempts per game",
+     "side": "D",
+     "unit": "",
+     "value": "32.0",
+     "rank": 13,
+     "behind": true
+    },
+    {
+     "slug": "opp-net-pass-yards-per-game",
+     "label": "Net pass yards allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "237.3",
+     "rank": 24,
+     "behind": true
+    },
+    {
+     "slug": "opp-third-down-pct",
+     "label": "Opponent 3rd-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "41.3",
+     "rank": 19,
+     "behind": true
+    },
+    {
+     "slug": "opp-fourth-down-pct",
+     "label": "Opponent 4th-down %",
+     "side": "D",
+     "unit": "%",
+     "value": "50.0",
+     "rank": 16,
+     "behind": true
+    },
+    {
+     "slug": "opp-first-downs-per-game",
+     "label": "First downs allowed per game",
+     "side": "D",
+     "unit": "",
+     "value": "21.2",
+     "rank": 27,
+     "behind": true
+    },
+    {
+     "slug": "takeaways-per-game",
+     "label": "Takeaways per game",
+     "side": "D",
+     "unit": "",
+     "value": "1.7",
+     "rank": 5,
+     "behind": true
+    },
+    {
+     "slug": "sacks-per-game",
+     "label": "Sacks per game (defense)",
+     "side": "D",
+     "unit": "",
+     "value": "2.6",
+     "rank": 10,
+     "behind": true
+    },
+    {
+     "slug": "takeaway-interceptions-per-game",
+     "label": "Interceptions per game",
+     "side": "D",
+     "unit": "",
+     "value": "0.7",
+     "rank": 12,
+     "behind": true
+    },
+    {
+     "slug": "turnover-margin-per-game",
+     "label": "Turnover margin per game",
+     "side": "T",
+     "unit": "",
+     "value": "0.3",
+     "rank": 14,
+     "behind": true
+    }
+   ],
+   "player": {
+    "qb1": "Kirk Cousins",
+    "qb1rate": 98.0,
+    "qb1ypa": 7.4,
+    "qbrate": 98.0,
+    "qbsack": 3.6,
+    "hon": 2
+   },
+   "rating_model": "SAM team rating",
+   "rating_sd": 3.21,
+   "off_pts": -2.5,
+   "def_pts": -3.18,
+   "parts": {
+    "Offense": -1.02,
+    "Defense": -3.18,
+    "Special teams": 0.28,
+    "Penalties": 0.07,
+    "Quarterback": -1.48,
+    "Injuries": -0.33
+   },
+   "buckets": {
+    "o_drop": 0.03,
+    "o_rush": -1.23,
+    "d_drop": -2.64,
+    "d_rush": -0.46,
+    "o_st": 0.39,
+    "n_pen": 0.28,
+    "o_int": -0.02,
+    "d_int": -0.07
+   },
+   "traits": []
+  },
+  {
    "team": "Atlanta Falcons",
    "abbr": "ATL",
    "pos": 29,
@@ -9668,7 +9668,7 @@
    "move": 0,
    "record": "4-11",
    "gp": 15,
-   "rating": -6.37,
+   "rating": -6.96,
    "score_rating": -4.46,
    "margin": -7.3,
    "sos": 2.0,
@@ -9677,11 +9677,11 @@
    "sow_rank": 25,
    "sow_best": {
     "opp": "SF",
-    "value": 0.66
+    "value": 0.64
    },
    "sow_worst": {
     "opp": "BAL",
-    "value": -0.6
+    "value": -0.62
    },
    "off_avg": 16.9,
    "def_avg": 19.0,
@@ -9976,21 +9976,21 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -4.92,
+   "off_pts": -4.94,
    "def_pts": -1.28,
    "parts": {
-    "Offense": -2.5,
+    "Offense": -2.51,
     "Defense": -1.28,
     "Special teams": -0.43,
     "Penalties": 0.01,
-    "Quarterback": -2.42,
-    "Injuries": 0.25
+    "Quarterback": -2.43,
+    "Injuries": -0.33
    },
    "buckets": {
     "o_drop": -1.92,
     "o_rush": -0.32,
     "d_drop": -0.42,
-    "d_rush": -0.35,
+    "d_rush": -0.34,
     "o_st": -0.6,
     "n_pen": 0.04,
     "o_int": -0.94,
@@ -10011,20 +10011,20 @@
    "move": 1,
    "record": "4-11",
    "gp": 15,
-   "rating": -8.0,
+   "rating": -7.8,
    "score_rating": -4.49,
    "margin": -7.3,
-   "sos": 0.0,
-   "sos_rank": 14,
-   "sow": -3.74,
+   "sos": 0.1,
+   "sos_rank": 13,
+   "sow": -3.71,
    "sow_rank": 28,
    "sow_best": {
     "opp": "DAL",
-    "value": 0.59
+    "value": 0.58
    },
    "sow_worst": {
-    "opp": "IND",
-    "value": -0.7
+    "opp": "ARI",
+    "value": -0.71
    },
    "off_avg": 23.3,
    "def_avg": 22.7,
@@ -10319,25 +10319,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -6.31,
-   "def_pts": -1.19,
+   "off_pts": -6.34,
+   "def_pts": -1.17,
    "parts": {
-    "Offense": -3.7,
-    "Defense": -1.19,
-    "Special teams": 0.26,
+    "Offense": -3.71,
+    "Defense": -1.17,
+    "Special teams": 0.25,
     "Penalties": 0.1,
-    "Quarterback": -2.62,
-    "Injuries": -0.86
+    "Quarterback": -2.63,
+    "Injuries": -0.64
    },
    "buckets": {
-    "o_drop": -3.09,
-    "o_rush": -1.07,
-    "d_drop": -0.44,
-    "d_rush": 0.01,
+    "o_drop": -3.07,
+    "o_rush": -1.09,
+    "d_drop": -0.45,
+    "d_rush": 0.02,
     "o_st": 0.36,
     "n_pen": 0.42,
-    "o_int": 0.31,
-    "d_int": -0.93
+    "o_int": 0.32,
+    "d_int": -0.94
    },
    "traits": []
   },
@@ -10349,20 +10349,20 @@
    "move": -1,
    "record": "4-11",
    "gp": 15,
-   "rating": -8.77,
+   "rating": -8.9,
    "score_rating": -8.09,
    "margin": -12.5,
-   "sos": 1.1,
+   "sos": 1.2,
    "sos_rank": 5,
-   "sow": -2.93,
+   "sow": -2.9,
    "sow_rank": 26,
    "sow_best": {
     "opp": "LAR",
-    "value": 0.64
+    "value": 0.65
    },
    "sow_worst": {
-    "opp": "WAS",
-    "value": -0.57
+    "opp": "NYJ",
+    "value": -0.56
    },
    "off_avg": 17.4,
    "def_avg": 20.2,
@@ -10657,24 +10657,24 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -4.79,
+   "off_pts": -4.82,
    "def_pts": -3.82,
    "parts": {
-    "Offense": -1.88,
+    "Offense": -1.9,
     "Defense": -3.82,
-    "Special teams": -0.16,
+    "Special teams": -0.17,
     "Penalties": -0.13,
-    "Quarterback": -2.91,
-    "Injuries": 0.13
+    "Quarterback": -2.92,
+    "Injuries": 0.03
    },
    "buckets": {
-    "o_drop": -1.92,
-    "o_rush": -0.03,
+    "o_drop": -1.9,
+    "o_rush": -0.05,
     "d_drop": -2.29,
     "d_rush": 0.09,
     "o_st": -0.23,
-    "n_pen": -0.52,
-    "o_int": -1.17,
+    "n_pen": -0.51,
+    "o_int": -1.16,
     "d_int": -0.59
    },
    "traits": []
@@ -10687,7 +10687,7 @@
    "move": 0,
    "record": "1-14",
    "gp": 15,
-   "rating": -9.58,
+   "rating": -9.4,
    "score_rating": -6.98,
    "margin": -10.9,
    "sos": 2.1,
@@ -10696,7 +10696,7 @@
    "sow_rank": 32,
    "sow_best": {
     "opp": "NYJ",
-    "value": 0.57
+    "value": 0.56
    },
    "sow_worst": {
     "opp": "LAC",
@@ -10995,25 +10995,25 @@
    },
    "rating_model": "SAM team rating",
    "rating_sd": 3.21,
-   "off_pts": -6.18,
-   "def_pts": -1.32,
+   "off_pts": -6.19,
+   "def_pts": -1.31,
    "parts": {
-    "Offense": -4.48,
-    "Defense": -1.32,
+    "Offense": -4.49,
+    "Defense": -1.31,
     "Special teams": -1.09,
     "Penalties": 0.14,
     "Quarterback": -1.7,
-    "Injuries": -1.13
+    "Injuries": -0.94
    },
    "buckets": {
     "o_drop": -2.8,
-    "o_rush": -1.05,
+    "o_rush": -1.06,
     "d_drop": -1.58,
-    "d_rush": -0.0,
-    "o_st": -1.52,
+    "d_rush": 0.0,
+    "o_st": -1.53,
     "n_pen": 0.58,
-    "o_int": 0.28,
-    "d_int": 0.02
+    "o_int": 0.29,
+    "d_int": 0.01
    },
    "traits": [
     [
@@ -11026,7 +11026,7 @@
  "upcoming": [
   {
    "id": "2026_16_NYG_DET",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 16,
    "day": "2026-12-28",
@@ -11035,7 +11035,7 @@
    "neutral": false,
    "home_margin": 9.9,
    "home_win": 0.771,
-   "line": 6.5,
+   "line": 7.0,
    "results_margin": 8.1,
    "lineup_margin": 10.6,
    "model": "SAM",
@@ -11046,8 +11046,8 @@
     "miss": 0.63
    },
    "sam_market": {
-    "margin": 7.3,
-    "win": 0.744,
+    "margin": 7.7,
+    "win": 0.755,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -11079,28 +11079,28 @@
   },
   {
    "id": "2026_17_BAL_CIN",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2026-12-31",
    "away": "BAL",
    "home": "CIN",
    "neutral": false,
-   "home_margin": 10.6,
-   "home_win": 0.786,
-   "line": 7.0,
+   "home_margin": 11.4,
+   "home_win": 0.804,
+   "line": 8.5,
    "results_margin": 6.5,
-   "lineup_margin": 8.8,
+   "lineup_margin": 10.1,
    "model": "SAM",
    "factors": {
-    "rate": 7.32,
+    "rate": 7.33,
     "home": 2.24,
     "qb": 0.0,
-    "miss": 1.06
+    "miss": 1.87
    },
    "sam_market": {
-    "margin": 7.8,
-    "win": 0.76,
+    "margin": 9.2,
+    "win": 0.796,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -11113,52 +11113,56 @@
      ]
     },
     "BAL": {
-     "points": -2.5,
+     "points": -3.8,
      "qb": 0.0,
-     "injuries": -2.5,
+     "injuries": -3.8,
      "notes": [
       "Nate Wiggins (CB, missed last game)",
-      "Trey Hendrickson (LB, missed last game)",
-      "Tavius Robinson (LB, missed last game)",
-      "Emery Jones (G, missed last game)",
-      "Jovaughn Gwyn (OL, missed last game)"
+      "Rashod Bateman (WR, missed last game)",
+      "Mike Green (LB, missed last game)",
+      "Jaylinn Hawkins (S, missed last game)",
+      "Trey Hendrickson (LB, missed last game)"
      ]
     }
    }
   },
   {
    "id": "2026_17_WAS_JAX",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-02",
    "away": "WAS",
    "home": "JAX",
    "neutral": false,
-   "home_margin": 8.8,
-   "home_win": 0.744,
-   "line": null,
+   "home_margin": 8.1,
+   "home_win": 0.729,
+   "line": 7.0,
    "results_margin": 10.9,
-   "lineup_margin": 10.5,
+   "lineup_margin": 9.3,
    "model": "SAM",
    "factors": {
-    "rate": 6.57,
+    "rate": 6.54,
     "home": 2.24,
     "qb": 0.0,
-    "miss": -0.01
+    "miss": -0.63
    },
-   "sam_market": null,
+   "sam_market": {
+    "margin": 7.3,
+    "win": 0.744,
+    "weight_on_sam": 0.231
+   },
    "lineup": {
     "JAX": {
-     "points": -1.6,
+     "points": -2.8,
      "qb": 0.0,
-     "injuries": -1.6,
+     "injuries": -2.8,
      "notes": [
-      "Robert Hainsey (OL, missed last game)",
+      "Cole Van Lanen (OL, missed last game)",
+      "Travis Hunter (WR, missed last game)",
       "Jarrian Jones (CB, missed last game)",
       "Walker Little (OL, missed last game)",
-      "Anton Harrison (OL, missed last game)",
-      "Eric Murray (S, missed last game)"
+      "Anton Harrison (OL, missed last game)"
      ]
     },
     "WAS": {
@@ -11177,24 +11181,24 @@
   },
   {
    "id": "2026_17_KC_LAC",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-02",
    "away": "KC",
    "home": "LAC",
    "neutral": false,
-   "home_margin": -9.8,
-   "home_win": 0.233,
+   "home_margin": -9.7,
+   "home_win": 0.234,
    "line": -7.5,
    "results_margin": -7.6,
-   "lineup_margin": -9.3,
+   "lineup_margin": -9.0,
    "model": "SAM",
    "factors": {
     "rate": -11.01,
     "home": 2.24,
     "qb": 0.0,
-    "miss": -0.98
+    "miss": -0.95
    },
    "sam_market": {
     "margin": -8.0,
@@ -11203,23 +11207,24 @@
    },
    "lineup": {
     "LAC": {
-     "points": -2.3,
+     "points": -2.5,
      "qb": 0.0,
-     "injuries": -2.3,
+     "injuries": -2.5,
      "notes": [
       "Cole Strange (G, missed last game)",
       "Tre Harris (WR, missed last game)",
       "Daiyan Henley (LB, missed last game)",
-      "Rashawn Slater (T, missed last game)",
-      "Alex Harkey (G, missed last game)"
+      "Travis Burke (T, missed last game)",
+      "Rashawn Slater (T, missed last game)"
      ]
     },
     "KC": {
-     "points": -0.6,
+     "points": -1.1,
      "qb": 0.0,
-     "injuries": -0.6,
+     "injuries": -1.1,
      "notes": [
-      "Jaylon Moore (OL, missed last game)",
+      "Felix Anudike-Uzomah (DE, missed last game)",
+      "Joshua Ezeudu (OL, missed last game)",
       "Tyquan Thornton (WR, missed last game)",
       "Fred Johnson (G, missed last game)"
      ]
@@ -11228,92 +11233,94 @@
   },
   {
    "id": "2026_17_NO_ATL",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "NO",
    "home": "ATL",
    "neutral": false,
-   "home_margin": -1.4,
-   "home_win": 0.46,
+   "home_margin": -2.4,
+   "home_win": 0.429,
    "line": -3.0,
    "results_margin": 0.6,
-   "lineup_margin": 1.3,
+   "lineup_margin": -1.3,
    "model": "SAM",
    "factors": {
     "rate": -3.99,
     "home": 2.24,
     "qb": 0.11,
-    "miss": 0.29
+    "miss": -0.77
    },
    "sam_market": {
-    "margin": -2.6,
-    "win": 0.407,
+    "margin": -2.9,
+    "win": 0.398,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "ATL": {
-     "points": -0.8,
+     "points": -2.7,
      "qb": 0.2,
-     "injuries": -1.0,
+     "injuries": -2.9,
      "notes": [
       "Daniel Jones starting instead of the usual QB (+0.2)",
+      "Drake London (WR, missed last game)",
+      "Bijan Robinson (RB, missed last game)",
+      "C.J. Henderson (CB, missed last game)",
       "Ryan Neuzil (OL, now with BAL)",
-      "Jessie Bates III (S, now with JAX)",
-      "Divine Deablo (LB, missed last game)"
+      "Jessie Bates III (S, now with JAX)"
      ]
     },
     "NO": {
-     "points": -1.5,
+     "points": -0.8,
      "qb": 0.0,
-     "injuries": -1.5,
+     "injuries": -0.8,
      "notes": [
-      "Pete Werner (LB, missed last game)",
       "Justin Reid (S, released)",
       "Asim Richards (OL, missed last game)",
       "Martin Emerson (CB, missed last game)",
-      "Nathan Shepherd (DL, missed last game)"
+      "Nathan Shepherd (DL, missed last game)",
+      "Jeremiah Wright (G, missed last game)"
      ]
     }
    }
   },
   {
    "id": "2026_17_SEA_CAR",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "SEA",
    "home": "CAR",
    "neutral": false,
-   "home_margin": 0.7,
-   "home_win": 0.522,
+   "home_margin": 1.1,
+   "home_win": 0.533,
    "line": -3.5,
    "results_margin": -3.2,
-   "lineup_margin": -3.9,
+   "lineup_margin": -3.1,
    "model": "SAM",
    "factors": {
-    "rate": -1.41,
+    "rate": -1.4,
     "home": 2.24,
     "qb": 0.0,
-    "miss": -0.1
+    "miss": 0.27
    },
    "sam_market": {
-    "margin": -2.5,
-    "win": 0.41,
+    "margin": -2.4,
+    "win": 0.413,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "CAR": {
-     "points": -2.5,
+     "points": -1.7,
      "qb": 0.0,
-     "injuries": -2.5,
+     "injuries": -1.7,
      "notes": [
-      "Devin Lloyd (LB, missed last game)",
       "Darren Waller (TE, missed last game)",
       "Patrick Jones II (LB, missed last game)",
       "Akayleb Evans (CB, missed last game)",
+      "Marco Wilson (CB, missed last game)",
       "Jaycee Horn (CB, missed last game)"
      ]
     },
@@ -11333,39 +11340,39 @@
   },
   {
    "id": "2026_17_IND_CLE",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "IND",
    "home": "CLE",
    "neutral": false,
-   "home_margin": 4.5,
-   "home_win": 0.633,
-   "line": 5.5,
+   "home_margin": 4.4,
+   "home_win": 0.628,
+   "line": 4.5,
    "results_margin": 3.5,
-   "lineup_margin": 5.4,
+   "lineup_margin": 4.4,
    "model": "SAM",
    "factors": {
-    "rate": 0.95,
+    "rate": 0.96,
     "home": 2.24,
     "qb": -0.21,
-    "miss": 1.56
+    "miss": 1.37
    },
    "sam_market": {
-    "margin": 5.3,
-    "win": 0.683,
+    "margin": 4.5,
+    "win": 0.656,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "CLE": {
-     "points": -2.3,
+     "points": -3.3,
      "qb": -1.0,
-     "injuries": -1.2,
+     "injuries": -2.2,
      "notes": [
       "Shedeur Sanders starting instead of the usual QB (-1.0)",
-      "Carson Schwesinger (LB, missed last game)",
-      "Quinshon Judkins (RB, missed last game)"
+      "Tyson Campbell (CB, missed last game)",
+      "Carson Schwesinger (LB, missed last game)"
      ]
     },
     "IND": {
@@ -11385,33 +11392,38 @@
   },
   {
    "id": "2026_17_NYG_DAL",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "NYG",
    "home": "DAL",
    "neutral": false,
-   "home_margin": 5.9,
-   "home_win": 0.67,
-   "line": null,
+   "home_margin": 5.2,
+   "home_win": 0.652,
+   "line": 2.5,
    "results_margin": 2.4,
-   "lineup_margin": 4.2,
+   "lineup_margin": 4.3,
    "model": "SAM",
    "factors": {
-    "rate": 2.45,
+    "rate": 2.04,
     "home": 2.24,
     "qb": 0.0,
-    "miss": 1.18
+    "miss": 0.96
    },
-   "sam_market": null,
+   "sam_market": {
+    "margin": 3.1,
+    "win": 0.611,
+    "weight_on_sam": 0.231
+   },
    "lineup": {
     "DAL": {
-     "points": -1.3,
+     "points": -1.2,
      "qb": 0.0,
-     "injuries": -1.3,
+     "injuries": -1.2,
      "notes": [
       "DaRon Bland (CB, missed last game)",
+      "Malik Hooker (S, missed last game)",
       "T.J. Bass (G, missed last game)",
       "Jake Ferguson (TE, missed last game)"
      ]
@@ -11432,7 +11444,7 @@
   },
   {
    "id": "2026_17_BUF_MIA",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -11443,13 +11455,13 @@
    "home_win": 0.107,
    "line": -14.5,
    "results_margin": -11.7,
-   "lineup_margin": -12.8,
+   "lineup_margin": -13.9,
    "model": "SAM",
    "factors": {
     "rate": -17.06,
     "home": 2.24,
     "qb": 0.0,
-    "miss": -1.8
+    "miss": -1.83
    },
    "sam_market": {
     "margin": -15.0,
@@ -11458,14 +11470,14 @@
    },
    "lineup": {
     "MIA": {
-     "points": -1.9,
+     "points": -3.0,
      "qb": 0.0,
-     "injuries": -1.9,
+     "injuries": -3.0,
      "notes": [
+      "Jonah Savaiinaea (G, missed last game)",
       "Chris Johnson (CB, missed last game)",
-      "Dante Trader (S, missed last game)",
+      "Julius Brents (CB, missed last game)",
       "Malik Washington (WR, missed last game)",
-      "Ollie Gordon (RB, missed last game)",
       "Zach Sieler (DL, missed last game)"
      ]
     },
@@ -11482,36 +11494,37 @@
   },
   {
    "id": "2026_17_MIN_NYJ",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "MIN",
    "home": "NYJ",
    "neutral": false,
-   "home_margin": -0.3,
-   "home_win": 0.49,
+   "home_margin": -0.6,
+   "home_win": 0.482,
    "line": -4.5,
    "results_margin": -2.6,
-   "lineup_margin": -0.4,
+   "lineup_margin": -0.8,
    "model": "SAM",
    "factors": {
-    "rate": -3.63,
+    "rate": -3.64,
     "home": 2.24,
     "qb": 0.0,
-    "miss": 1.06
+    "miss": 0.78
    },
    "sam_market": {
-    "margin": -3.5,
-    "win": 0.375,
+    "margin": -3.6,
+    "win": 0.373,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "NYJ": {
-     "points": -0.0,
+     "points": -0.4,
      "qb": 0.0,
-     "injuries": -0.0,
+     "injuries": -0.4,
      "notes": [
+      "Dylan Parham (OL, missed last game)",
       "Jarvis Brownlee (DB, now with NYG)"
      ]
     },
@@ -11531,36 +11544,38 @@
   },
   {
    "id": "2026_17_LA_TB",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "LAR",
    "home": "TB",
    "neutral": false,
-   "home_margin": -0.1,
-   "home_win": 0.497,
+   "home_margin": -0.9,
+   "home_win": 0.472,
    "line": -4.5,
    "results_margin": -1.8,
-   "lineup_margin": 0.0,
+   "lineup_margin": -0.4,
    "model": "SAM",
    "factors": {
-    "rate": -2.99,
+    "rate": -2.98,
     "home": 2.24,
     "qb": 0.0,
-    "miss": 0.65
+    "miss": -0.19
    },
    "sam_market": {
-    "margin": -3.5,
-    "win": 0.377,
+    "margin": -3.7,
+    "win": 0.37,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "TB": {
-     "points": -0.4,
+     "points": -0.8,
      "qb": 0.0,
-     "injuries": -0.4,
+     "injuries": -0.8,
      "notes": [
+      "Tristan Wirfs (T, missed last game)",
+      "Vita Vea (NT, missed last game)",
       "Bucky Irving (RB, missed last game)",
       "Antoine Winfield Jr. (S, missed last game)",
       "Benjamin Morrison (CB, missed last game)"
@@ -11582,49 +11597,51 @@
   },
   {
    "id": "2026_17_PIT_TEN",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "PIT",
    "home": "TEN",
    "neutral": false,
-   "home_margin": 0.7,
-   "home_win": 0.521,
+   "home_margin": -0.5,
+   "home_win": 0.486,
    "line": -1.5,
    "results_margin": -4.9,
-   "lineup_margin": -3.8,
+   "lineup_margin": -5.8,
    "model": "SAM",
    "factors": {
-    "rate": -2.03,
+    "rate": -2.83,
     "home": 2.24,
-    "qb": 1.3,
-    "miss": -0.82
+    "qb": 0.57,
+    "miss": -0.45
    },
    "sam_market": {
-    "margin": -1.0,
-    "win": 0.464,
+    "margin": -1.3,
+    "win": 0.455,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "TEN": {
-     "points": -1.5,
+     "points": -2.1,
      "qb": 0.0,
-     "injuries": -1.5,
+     "injuries": -2.1,
      "notes": [
+      "Carnell Tate (WR, missed last game)",
       "Alontae Taylor (CB, missed last game)",
       "Amani Hooker (S, now with BUF)",
       "Jeffery Simmons (DT, now with CHI)",
-      "Wan'Dale Robinson (WR, missed last game)",
-      "Chandler Zavala (G, missed last game)"
+      "Wan'Dale Robinson (WR, missed last game)"
      ]
     },
     "PIT": {
-     "points": -2.6,
-     "qb": -2.1,
-     "injuries": -0.5,
+     "points": -1.2,
+     "qb": -0.9,
+     "injuries": -0.2,
      "notes": [
-      "Will Howard starting instead of the usual QB (-2.1)",
+      "Drew Allar starting instead of the usual QB (-0.9)",
+      "Pat Freiermuth (TE, missed last game)",
+      "Keeanu Benton (DT, missed last game)",
       "Mason McCormick (G, missed last game)",
       "Rayshawn Jenkins (S, now with BAL)",
       "Dylan Cook (T, missed last game)"
@@ -11634,50 +11651,53 @@
   },
   {
    "id": "2026_17_LV_ARI",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "LV",
    "home": "ARI",
    "neutral": false,
-   "home_margin": -2.5,
-   "home_win": 0.426,
-   "line": -5.5,
+   "home_margin": -1.5,
+   "home_win": 0.456,
+   "line": -6.0,
    "results_margin": -1.6,
-   "lineup_margin": -2.8,
+   "lineup_margin": -2.3,
    "model": "SAM",
    "factors": {
-    "rate": -3.6,
+    "rate": -3.63,
     "home": 2.24,
     "qb": -0.42,
-    "miss": -0.71
+    "miss": 0.34
    },
    "sam_market": {
-    "margin": -4.8,
-    "win": 0.333,
+    "margin": -5.0,
+    "win": 0.328,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "ARI": {
-     "points": -3.0,
+     "points": -3.6,
      "qb": -1.8,
-     "injuries": -1.2,
+     "injuries": -1.8,
      "notes": [
       "Carson Beck starting instead of the usual QB (-1.8)",
+      "Hjalte Froholdt (OL, missed last game)",
       "Michael Wilson (WR, missed last game)",
-      "Andrew Wingard (S, missed last game)",
+      "Jayden Williams (OL, missed last game)",
       "Wydett Williams (S, missed last game)",
-      "Kendrick Bourne (WR, missed last game)",
-      "Paris Johnson (OL, missed last game)"
+      "Kendrick Bourne (WR, missed last game)"
      ]
     },
     "LV": {
-     "points": -1.8,
+     "points": -2.9,
      "qb": -1.1,
-     "injuries": -0.7,
+     "injuries": -1.8,
      "notes": [
       "Fernando Mendoza starting instead of the usual QB (-1.1)",
+      "Jeremy Chinn (S, missed last game)",
+      "Maxx Crosby (DE, missed last game)",
+      "Michael Mayer (TE, missed last game)",
       "Darien Porter (CB, missed last game)",
       "Jackson Powers-Johnson (G, missed last game)"
      ]
@@ -11686,7 +11706,7 @@
   },
   {
    "id": "2026_17_DET_CHI",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -11700,7 +11720,7 @@
    "lineup_margin": 3.0,
    "model": "SAM",
    "factors": {
-    "rate": 0.88,
+    "rate": 0.89,
     "home": 2.24,
     "qb": 0.0,
     "miss": 0.34
@@ -11739,39 +11759,41 @@
   },
   {
    "id": "2026_17_PHI_SF",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "PHI",
    "home": "SF",
    "neutral": false,
-   "home_margin": 17.9,
-   "home_win": 0.909,
+   "home_margin": 17.1,
+   "home_win": 0.899,
    "line": 17.5,
    "results_margin": 12.9,
-   "lineup_margin": 16.5,
+   "lineup_margin": 15.1,
    "model": "SAM",
    "factors": {
     "rate": 14.52,
     "home": 2.24,
     "qb": 0.26,
-    "miss": 0.88
+    "miss": 0.05
    },
    "sam_market": {
-    "margin": 17.6,
-    "win": 0.944,
+    "margin": 17.4,
+    "win": 0.942,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "SF": {
-     "points": -0.5,
+     "points": -1.9,
      "qb": 0.0,
-     "injuries": -0.5,
+     "injuries": -1.9,
      "notes": [
+      "Dominick Puni (OL, missed last game)",
       "Deommodore Lenoir (DB, missed last game)",
       "Colton McKivitz (OL, missed last game)",
-      "Malik Mustapha (S, missed last game)"
+      "Malik Mustapha (S, missed last game)",
+      "Mike Evans (WR, missed last game)"
      ]
     },
     "PHI": {
@@ -11791,38 +11813,37 @@
   },
   {
    "id": "2026_17_DEN_NE",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "DEN",
    "home": "NE",
    "neutral": false,
-   "home_margin": -3.4,
-   "home_win": 0.4,
-   "line": -3.5,
+   "home_margin": -3.3,
+   "home_win": 0.403,
+   "line": -3.0,
    "results_margin": 0.1,
-   "lineup_margin": -1.9,
+   "lineup_margin": -1.7,
    "model": "SAM",
    "factors": {
     "rate": -4.2,
     "home": 2.24,
     "qb": -1.99,
-    "miss": 0.54
+    "miss": 0.67
    },
    "sam_market": {
-    "margin": -3.5,
-    "win": 0.377,
+    "margin": -3.1,
+    "win": 0.391,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "NE": {
-     "points": -3.8,
+     "points": -3.6,
      "qb": -3.3,
-     "injuries": -0.5,
+     "injuries": -0.3,
      "notes": [
       "Tommy DeVito starting instead of the usual QB (-3.3)",
-      "Walter Rouse (OL, missed last game)",
       "A.J. Brown (WR, missed last game)",
       "Greg Van Roten (OL, missed last game)",
       "Michael Onwenu (OL, missed last game)"
@@ -11843,7 +11864,7 @@
   },
   {
    "id": "2026_17_HOU_GB",
-   "made": "2026-12-28T04:54:21+00:00",
+   "made": "2026-12-28T15:39:27+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-04",
@@ -11851,20 +11872,20 @@
    "home": "GB",
    "neutral": false,
    "home_margin": 3.8,
-   "home_win": 0.613,
-   "line": 4.5,
+   "home_win": 0.612,
+   "line": 3.5,
    "results_margin": 2.0,
    "lineup_margin": 2.3,
    "model": "SAM",
    "factors": {
-    "rate": 1.47,
+    "rate": 1.44,
     "home": 2.24,
     "qb": 0.0,
     "miss": 0.13
    },
    "sam_market": {
-    "margin": 4.3,
-    "win": 0.652,
+    "margin": 3.6,
+    "win": 0.626,
     "weight_on_sam": 0.231
    },
    "lineup": {

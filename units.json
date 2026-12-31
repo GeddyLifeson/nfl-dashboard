@@ -12,7 +12,7 @@
    "rank": 2,
    "team": "Buffalo Bills",
    "abbr": "BUF",
-   "epa_per_play": 0.115
+   "epa_per_play": 0.114
   },
   {
    "rank": 3,
@@ -350,7 +350,7 @@
    "rank": 26,
    "team": "Indianapolis Colts",
    "abbr": "IND",
-   "epa_per_play_allowed": 0.049
+   "epa_per_play_allowed": 0.05
   },
   {
    "rank": 27,
@@ -404,7 +404,7 @@
    "team": "CIN",
    "dropbacks": 513,
    "epa_per_db": 0.185,
-   "cpoe": 6.8
+   "cpoe": 6.7
   },
   {
    "rank": 3,
@@ -452,7 +452,7 @@
    "team": "JAX",
    "dropbacks": 404,
    "epa_per_db": 0.132,
-   "cpoe": 0.5
+   "cpoe": 0.3
   },
   {
    "rank": 9,
@@ -468,7 +468,7 @@
    "team": "CHI",
    "dropbacks": 390,
    "epa_per_db": 0.111,
-   "cpoe": 3.4
+   "cpoe": 3.5
   },
   {
    "rank": 11,
@@ -492,7 +492,7 @@
    "team": "MIN",
    "dropbacks": 497,
    "epa_per_db": 0.083,
-   "cpoe": 1.6
+   "cpoe": 1.4
   },
   {
    "rank": 14,
@@ -500,7 +500,7 @@
    "team": "LAR",
    "dropbacks": 483,
    "epa_per_db": 0.076,
-   "cpoe": 0.3
+   "cpoe": 0.4
   },
   {
    "rank": 15,
@@ -564,7 +564,7 @@
    "team": "PHI",
    "dropbacks": 161,
    "epa_per_db": 0.022,
-   "cpoe": -1.2
+   "cpoe": -1.7
   },
   {
    "rank": 23,
@@ -580,7 +580,7 @@
    "team": "NO",
    "dropbacks": 388,
    "epa_per_db": -0.007,
-   "cpoe": -0.3
+   "cpoe": -0.4
   },
   {
    "rank": 25,
@@ -588,7 +588,7 @@
    "team": "TEN",
    "dropbacks": 417,
    "epa_per_db": -0.011,
-   "cpoe": -0.6
+   "cpoe": -0.7
   },
   {
    "rank": 26,
@@ -612,7 +612,7 @@
    "team": "BAL",
    "dropbacks": 492,
    "epa_per_db": -0.021,
-   "cpoe": -1.2
+   "cpoe": -1.1
   },
   {
    "rank": 29,
@@ -676,7 +676,7 @@
    "team": "LAC",
    "dropbacks": 373,
    "epa_per_db": -0.11,
-   "cpoe": -3.1
+   "cpoe": -3.0
   },
   {
    "rank": 37,
@@ -684,7 +684,7 @@
    "team": "MIA",
    "dropbacks": 238,
    "epa_per_db": -0.114,
-   "cpoe": -5.3
+   "cpoe": -5.7
   },
   {
    "rank": 38,
@@ -708,7 +708,7 @@
    "team": "PHI",
    "dropbacks": 136,
    "epa_per_db": -0.155,
-   "cpoe": -2.9
+   "cpoe": -2.7
   },
   {
    "rank": 41,
@@ -724,7 +724,7 @@
    "team": "ATL",
    "dropbacks": 353,
    "epa_per_db": -0.182,
-   "cpoe": -5.3
+   "cpoe": -5.4
   },
   {
    "rank": 43,

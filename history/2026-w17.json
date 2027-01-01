@@ -3,9 +3,9 @@
  "week": 17,
  "ranks": {
   "BUF": 1,
-  "CIN": 2,
-  "KC": 3,
-  "SF": 4,
+  "SF": 2,
+  "CIN": 3,
+  "KC": 4,
   "CHI": 5,
   "JAX": 6,
   "DET": 7,
@@ -18,14 +18,14 @@
   "GB": 14,
   "NYJ": 15,
   "DAL": 16,
-  "WAS": 17,
-  "TB": 18,
+  "TB": 17,
+  "WAS": 18,
   "HOU": 19,
   "PIT": 20,
   "CLE": 21,
   "BAL": 22,
-  "NYG": 23,
-  "NO": 24,
+  "NO": 23,
+  "NYG": 24,
   "IND": 25,
   "TEN": 26,
   "LAC": 27,
@@ -36,88 +36,88 @@
   "MIA": 32
  },
  "ratings": {
-  "BUF": 9.26,
-  "CIN": 7.02,
-  "KC": 6.59,
-  "SF": 6.28,
-  "CHI": 5.7,
-  "JAX": 5.63,
-  "DET": 4.81,
-  "SEA": 4.76,
-  "CAR": 4.0,
-  "NE": 3.41,
-  "DEN": 2.88,
-  "LAR": 2.83,
-  "MIN": 2.73,
-  "GB": 1.71,
-  "NYJ": 0.15,
-  "DAL": 0.13,
-  "WAS": 0.0,
-  "TB": -0.27,
-  "HOU": -0.45,
-  "PIT": -1.79,
-  "CLE": -2.43,
-  "BAL": -2.47,
-  "NYG": -2.94,
-  "NO": -3.35,
-  "IND": -4.62,
-  "TEN": -4.87,
-  "LAC": -5.38,
-  "LV": -5.43,
-  "ATL": -6.85,
-  "PHI": -8.07,
-  "ARI": -8.81,
-  "MIA": -10.15
+  "BUF": 9.32,
+  "SF": 6.34,
+  "CIN": 6.13,
+  "KC": 5.97,
+  "CHI": 5.75,
+  "JAX": 5.48,
+  "DET": 5.25,
+  "SEA": 4.82,
+  "CAR": 4.06,
+  "NE": 3.46,
+  "DEN": 2.94,
+  "LAR": 2.89,
+  "MIN": 2.78,
+  "GB": 1.76,
+  "NYJ": 0.2,
+  "DAL": 0.19,
+  "TB": -0.22,
+  "WAS": -0.27,
+  "HOU": -0.39,
+  "PIT": -1.74,
+  "CLE": -2.38,
+  "BAL": -3.12,
+  "NO": -3.29,
+  "NYG": -3.89,
+  "IND": -4.56,
+  "TEN": -4.81,
+  "LAC": -5.16,
+  "LV": -5.38,
+  "ATL": -6.38,
+  "PHI": -7.66,
+  "ARI": -8.76,
+  "MIA": -9.34
  },
  "upcoming": [
   {
    "id": "2026_17_WAS_JAX",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-02",
    "away": "WAS",
    "home": "JAX",
    "neutral": false,
-   "home_margin": 8.1,
-   "home_win": 0.727,
+   "home_margin": 8.2,
+   "home_win": 0.73,
    "line": 6.5,
    "results_margin": 10.9,
-   "lineup_margin": 9.3,
+   "lineup_margin": 9.4,
    "model": "SAM",
    "factors": {
     "rate": 6.48,
     "home": 2.24,
     "qb": 0.0,
-    "miss": -0.63
+    "miss": -0.52
    },
    "sam_market": {
     "margin": 6.9,
-    "win": 0.732,
+    "win": 0.733,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "JAX": {
-     "points": -2.8,
+     "points": -2.9,
      "qb": 0.0,
-     "injuries": -2.8,
+     "injuries": -2.9,
      "notes": [
       "Cole Van Lanen (OL, missed last game)",
-      "Travis Hunter (WR, missed last game)",
+      "Brian Thomas (WR, Out)",
       "Jarrian Jones (CB, missed last game)",
       "Walker Little (OL, missed last game)",
       "Anton Harrison (OL, missed last game)"
      ]
     },
     "WAS": {
-     "points": -1.2,
+     "points": -1.4,
      "qb": 0.0,
-     "injuries": -1.2,
+     "injuries": -1.4,
      "notes": [
-      "Quan Martin (S, missed last game)",
-      "Treylon Burks (WR, missed last game)",
-      "Charles Omenihu (DE, missed last game)",
+      "Quan Martin (S, Out)",
+      "Treylon Burks (WR, Out)",
       "Daron Payne (DT, missed last game)",
+      "Brandon Coleman (T, Questionable)",
       "Javon Kinlaw (DT, missed last game)"
      ]
     }
@@ -125,89 +125,90 @@
   },
   {
    "id": "2026_17_KC_LAC",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-02",
    "away": "KC",
    "home": "LAC",
    "neutral": false,
-   "home_margin": -9.9,
-   "home_win": 0.229,
+   "home_margin": -9.1,
+   "home_win": 0.248,
    "line": -7.5,
    "results_margin": -7.6,
-   "lineup_margin": -9.2,
+   "lineup_margin": -7.5,
    "model": "SAM",
    "factors": {
     "rate": -10.99,
     "home": 2.24,
     "qb": 0.0,
-    "miss": -1.18
+    "miss": -0.38
    },
    "sam_market": {
-    "margin": -8.1,
-    "win": 0.234,
+    "margin": -7.9,
+    "win": 0.239,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "LAC": {
-     "points": -2.5,
+     "points": -2.1,
      "qb": 0.0,
-     "injuries": -2.5,
+     "injuries": -2.1,
      "notes": [
       "Cole Strange (G, missed last game)",
-      "Tre Harris (WR, missed last game)",
-      "Daiyan Henley (LB, missed last game)",
+      "Daiyan Henley (LB, Out)",
       "Travis Burke (T, missed last game)",
-      "Rashawn Slater (T, missed last game)"
+      "Rashawn Slater (T, missed last game)",
+      "Alex Harkey (G, missed last game)"
      ]
     },
     "KC": {
-     "points": -0.9,
+     "points": -2.2,
      "qb": 0.0,
-     "injuries": -0.9,
+     "injuries": -2.2,
      "notes": [
-      "Felix Anudike-Uzomah (DE, missed last game)",
+      "Xavier Worthy (WR, Out)",
+      "Felix Anudike-Uzomah (DE, Out)",
       "Tyquan Thornton (WR, missed last game)",
-      "Fred Johnson (G, missed last game)"
+      "R Mason Thomas (DE, Questionable)",
+      "Jadon Canady (DB, Out)"
      ]
     }
    }
   },
   {
    "id": "2026_17_NO_ATL",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "NO",
    "home": "ATL",
    "neutral": false,
-   "home_margin": -1.0,
-   "home_win": 0.472,
+   "home_margin": -0.6,
+   "home_win": 0.484,
    "line": -2.5,
    "results_margin": 0.6,
-   "lineup_margin": -0.0,
+   "lineup_margin": 0.8,
    "model": "SAM",
    "factors": {
     "rate": -3.1,
     "home": 2.24,
     "qb": 0.35,
-    "miss": -0.43
+    "miss": -0.03
    },
    "sam_market": {
-    "margin": -2.1,
-    "win": 0.423,
+    "margin": -2.0,
+    "win": 0.427,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "ATL": {
-     "points": -1.8,
+     "points": -1.0,
      "qb": 0.2,
-     "injuries": -2.0,
+     "injuries": -1.2,
      "notes": [
       "Daniel Jones starting instead of the usual QB (+0.2)",
-      "Drake London (WR, missed last game)",
       "Ryan Neuzil (OL, now with BAL)",
       "Jessie Bates III (S, now with JAX)",
       "Divine Deablo (LB, missed last game)"
@@ -230,7 +231,7 @@
   },
   {
    "id": "2026_17_SEA_CAR",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -283,7 +284,7 @@
   },
   {
    "id": "2026_17_IND_CLE",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -335,28 +336,28 @@
   },
   {
    "id": "2026_17_NYG_DAL",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "NYG",
    "home": "DAL",
    "neutral": false,
-   "home_margin": 5.1,
-   "home_win": 0.647,
+   "home_margin": 6.0,
+   "home_win": 0.673,
    "line": 3.0,
    "results_margin": 2.4,
-   "lineup_margin": 4.3,
+   "lineup_margin": 6.0,
    "model": "SAM",
    "factors": {
     "rate": 2.23,
     "home": 2.24,
     "qb": 0.0,
-    "miss": 0.58
+    "miss": 1.54
    },
    "sam_market": {
-    "margin": 3.5,
-    "win": 0.623,
+    "margin": 3.7,
+    "win": 0.63,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -372,57 +373,57 @@
      ]
     },
     "NYG": {
-     "points": -3.1,
+     "points": -4.8,
      "qb": 0.0,
-     "injuries": -3.1,
+     "injuries": -4.8,
      "notes": [
+      "Jon Runyan Jr. (G, missed last game)",
       "Deonte Banks (CB, missed last game)",
       "Bryan Hudson (C, missed last game)",
-      "Tremaine Edmunds (LB, missed last game)",
-      "Paulson Adebo (CB, missed last game)",
-      "Jason Pinnock (S, now with GB)"
+      "Greg Newsome II (CB, missed last game)",
+      "Darnell Mooney (WR, missed last game)"
      ]
     }
    }
   },
   {
    "id": "2026_17_BUF_MIA",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "BUF",
    "home": "MIA",
    "neutral": false,
-   "home_margin": -18.1,
-   "home_win": 0.088,
+   "home_margin": -17.4,
+   "home_win": 0.097,
    "line": -16.5,
    "results_margin": -11.7,
-   "lineup_margin": -15.5,
+   "lineup_margin": -14.2,
    "model": "SAM",
    "factors": {
     "rate": -17.56,
     "home": 2.24,
     "qb": -0.94,
-    "miss": -1.83
+    "miss": -1.1
    },
    "sam_market": {
-    "margin": -16.9,
-    "win": 0.064,
+    "margin": -16.7,
+    "win": 0.066,
     "weight_on_sam": 0.231
    },
    "lineup": {
     "MIA": {
-     "points": -4.6,
+     "points": -3.3,
      "qb": -1.5,
-     "injuries": -3.0,
+     "injuries": -1.7,
      "notes": [
       "Kyle McCord starting instead of the usual QB (-1.5)",
-      "Jonah Savaiinaea (G, missed last game)",
       "Chris Johnson (CB, missed last game)",
-      "Julius Brents (CB, missed last game)",
       "Malik Washington (WR, missed last game)",
-      "Zach Sieler (DL, missed last game)"
+      "Zach Sieler (DL, missed last game)",
+      "Jordan Phillips (DL, missed last game)",
+      "Zeek Biggers (DL, missed last game)"
      ]
     },
     "BUF": {
@@ -438,7 +439,7 @@
   },
   {
    "id": "2026_17_MIN_NYJ",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -487,7 +488,7 @@
   },
   {
    "id": "2026_17_LA_TB",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -540,7 +541,7 @@
   },
   {
    "id": "2026_17_PIT_TEN",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -549,7 +550,7 @@
    "neutral": false,
    "home_margin": -0.5,
    "home_win": 0.486,
-   "line": -3.0,
+   "line": -2.5,
    "results_margin": -4.9,
    "lineup_margin": -5.8,
    "model": "SAM",
@@ -560,8 +561,8 @@
     "miss": -0.45
    },
    "sam_market": {
-    "margin": -2.4,
-    "win": 0.414,
+    "margin": -2.0,
+    "win": 0.428,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -594,7 +595,7 @@
   },
   {
    "id": "2026_17_LV_ARI",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -649,28 +650,28 @@
   },
   {
    "id": "2026_17_DET_CHI",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "DET",
    "home": "CHI",
    "neutral": false,
-   "home_margin": 3.3,
-   "home_win": 0.597,
-   "line": 5.5,
+   "home_margin": 2.9,
+   "home_win": 0.586,
+   "line": 6.0,
    "results_margin": 2.2,
-   "lineup_margin": 3.5,
+   "lineup_margin": 3.0,
    "model": "SAM",
    "factors": {
     "rate": 0.92,
     "home": 2.24,
     "qb": 0.0,
-    "miss": 0.12
+    "miss": -0.25
    },
    "sam_market": {
-    "margin": 5.0,
-    "win": 0.673,
+    "margin": 5.3,
+    "win": 0.683,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -687,43 +688,43 @@
      ]
     },
     "DET": {
-     "points": -3.0,
+     "points": -2.5,
      "qb": 0.0,
-     "injuries": -3.0,
+     "injuries": -2.5,
      "notes": [
       "Penei Sewell (T, missed last game)",
-      "Blake Miller (T, missed last game)",
       "Isaac TeSlaa (WR, missed last game)",
       "Aidan Hutchinson (DE, missed last game)",
-      "Jack Campbell (LB, missed last game)"
+      "Jack Campbell (LB, missed last game)",
+      "Ben Bartch (OL, missed last game)"
      ]
     }
    }
   },
   {
    "id": "2026_17_PHI_SF",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
    "away": "PHI",
    "home": "SF",
    "neutral": false,
-   "home_margin": 17.1,
-   "home_win": 0.899,
+   "home_margin": 16.7,
+   "home_win": 0.894,
    "line": 15.5,
    "results_margin": 12.9,
-   "lineup_margin": 15.1,
+   "lineup_margin": 14.1,
    "model": "SAM",
    "factors": {
     "rate": 14.51,
     "home": 2.24,
     "qb": 0.26,
-    "miss": 0.05
+    "miss": -0.3
    },
    "sam_market": {
-    "margin": 15.9,
-    "win": 0.923,
+    "margin": 15.8,
+    "win": 0.922,
     "weight_on_sam": 0.231
    },
    "lineup": {
@@ -740,23 +741,23 @@
      ]
     },
     "PHI": {
-     "points": -4.1,
+     "points": -3.1,
      "qb": -0.4,
-     "injuries": -3.7,
+     "injuries": -2.7,
      "notes": [
       "Tanner McKee starting instead of the usual QB (-0.4)",
-      "Riq Woolen (CB, missed last game)",
       "Darius Cooper (WR, missed last game)",
       "Zack Baun (LB, missed last game)",
       "Jalyx Hunt (LB, missed last game)",
-      "Dontayvion Wicks (WR, missed last game)"
+      "Dontayvion Wicks (WR, missed last game)",
+      "Jordan Davis (DT, now with JAX)"
      ]
     }
    }
   },
   {
    "id": "2026_17_DEN_NE",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-03",
@@ -806,7 +807,7 @@
   },
   {
    "id": "2026_17_HOU_GB",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 17,
    "day": "2027-01-04",
@@ -859,7 +860,7 @@
   },
   {
    "id": "2026_18_SF_ARI",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -909,37 +910,37 @@
   },
   {
    "id": "2026_18_PIT_BAL",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
    "away": "PIT",
    "home": "BAL",
    "neutral": false,
-   "home_margin": 2.2,
-   "home_win": 0.564,
+   "home_margin": 1.5,
+   "home_win": 0.545,
    "line": null,
    "results_margin": -0.4,
-   "lineup_margin": -3.0,
+   "lineup_margin": -3.1,
    "model": "SAM",
    "factors": {
     "rate": 0.16,
     "home": 2.24,
     "qb": 0.57,
-    "miss": -0.8
+    "miss": -1.47
    },
    "sam_market": null,
    "lineup": {
     "BAL": {
-     "points": -3.8,
+     "points": -3.9,
      "qb": 0.0,
-     "injuries": -3.8,
+     "injuries": -3.9,
      "notes": [
-      "Nate Wiggins (CB, missed last game)",
+      "Kyle Hamilton (S, missed last game)",
+      "Ronnie Stanley (T, missed last game)",
+      "Marlon Humphrey (CB, missed last game)",
       "Rashod Bateman (WR, missed last game)",
-      "Mike Green (LB, missed last game)",
-      "Jaylinn Hawkins (S, missed last game)",
-      "Trey Hendrickson (LB, missed last game)"
+      "Mike Green (LB, missed last game)"
      ]
     },
     "PIT": {
@@ -959,7 +960,7 @@
   },
   {
    "id": "2026_18_NYJ_BUF",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1002,7 +1003,7 @@
   },
   {
    "id": "2026_18_ATL_CAR",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1052,32 +1053,34 @@
   },
   {
    "id": "2026_18_CLE_CIN",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
    "away": "CLE",
    "home": "CIN",
    "neutral": false,
-   "home_margin": 12.4,
-   "home_win": 0.823,
+   "home_margin": 11.5,
+   "home_win": 0.804,
    "line": null,
    "results_margin": 6.7,
-   "lineup_margin": 9.8,
+   "lineup_margin": 8.0,
    "model": "SAM",
    "factors": {
     "rate": 8.69,
     "home": 2.24,
     "qb": 0.64,
-    "miss": 0.82
+    "miss": -0.08
    },
    "sam_market": null,
    "lineup": {
     "CIN": {
-     "points": -0.2,
+     "points": -2.0,
      "qb": 0.0,
-     "injuries": -0.2,
+     "injuries": -2.0,
      "notes": [
+      "Daxton Hill (CB, missed last game)",
+      "Dalton Risner (G, missed last game)",
       "Jalen Davis (CB, missed last game)"
      ]
     },
@@ -1095,7 +1098,7 @@
   },
   {
    "id": "2026_18_LAC_DEN",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1143,7 +1146,7 @@
   },
   {
    "id": "2026_18_DET_GB",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1192,7 +1195,7 @@
   },
   {
    "id": "2026_18_TEN_HOU",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1241,7 +1244,7 @@
   },
   {
    "id": "2026_18_JAX_IND",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1291,7 +1294,7 @@
   },
   {
    "id": "2026_18_LV_KC",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1340,7 +1343,7 @@
   },
   {
    "id": "2026_18_SEA_LA",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1389,7 +1392,7 @@
   },
   {
    "id": "2026_18_CHI_MIN",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1438,7 +1441,7 @@
   },
   {
    "id": "2026_18_MIA_NE",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1486,7 +1489,7 @@
   },
   {
    "id": "2026_18_TB_NO",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1536,7 +1539,7 @@
   },
   {
    "id": "2026_18_PHI_NYG",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",
@@ -1586,7 +1589,7 @@
   },
   {
    "id": "2026_18_DAL_WAS",
-   "made": "2027-01-01T05:52:21+00:00",
+   "made": "2027-01-01T14:41:29+00:00",
    "late": false,
    "week": 18,
    "day": "2027-01-10",

@@ -254,3 +254,4 @@
 {"table": "games", "source": "https://github.com/nflverse/nfldata/raw/master/data/games.csv", "fetched": "2027-01-01", "sha256": "c2c2d5c132d703ec", "rows": 1631, "played": 1600}
 {"table": "games", "source": "https://github.com/nflverse/nfldata/raw/master/data/games.csv", "fetched": "2027-01-01", "sha256": "07cac41fe32280c6", "rows": 1631, "played": 1600}
 {"table": "games", "source": "https://github.com/nflverse/nfldata/raw/master/data/games.csv", "fetched": "2027-01-01", "sha256": "d23d1c4876649db2", "rows": 1631, "played": 1600}
+{"table": "games", "source": "https://github.com/nflverse/nfldata/raw/master/data/games.csv", "fetched": "2027-01-02", "sha256": "ef55e2848ffc9540", "rows": 1631, "played": 1600}
